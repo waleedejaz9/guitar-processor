@@ -1,0 +1,23 @@
+{
+ "pack_version": 1,
+ "name": "Tele Worship",
+ "description": "Six patches for a Sunday set on the Squier Tele: two banks, cleans on bank 1, the bigger sounds on bank 2. CTRL is the 'lift' switch on every patch; the built-in pedal sweeps delay or reverb where noted.",
+ "guitar": "squier-tele-affinity",
+ "firmware": "4.0",
+ "bpm": 72,
+ "start_bank": 1,
+ "patches": [
+  {"recipe": "recipe/library/worship/worship-rhythm-clean.json", "name": "WP Rhythm",
+   "use": "Verses and strummed chords; CTRL = push for the chorus"},
+  {"recipe": "recipe/examples/tele-worship-ambient-clean.json", "name": "WP Ambient",
+   "use": "Picked arpeggios and pads; pedal = more reverb"},
+  {"recipe": "recipe/library/worship/worship-dotted-lead.json", "name": "WP Dotted",
+   "use": "Dotted-eighth lines and melodies; CTRL = solo boost, pedal = more delay"},
+  {"recipe": "recipe/library/worship/worship-shimmer-swells.json", "name": "WP Swells",
+   "use": "Intros, outros, prayer time; volume swells into shimmer"},
+  {"recipe": "recipe/library/worship/worship-crunch-build.json", "name": "WP Crunch",
+   "use": "Bridges and big choruses; CTRL = drive on top"},
+  {"recipe": "recipe/library/worship/gospel-jazz-clean.json", "name": "WP Gospel",
+   "use": "Gospel/jazz chord work on the neck pickup; CTRL = chorus"}
+ ]
+}

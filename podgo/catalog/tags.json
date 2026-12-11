@@ -1,0 +1,2717 @@
+{
+ "HD2_AmpA30FawnBrt": {
+  "type": "amp",
+  "family": "vox-ac",
+  "group": "chime-class-a",
+  "gain": 2,
+  "voicing": [
+   "chime",
+   "bright"
+  ]
+ },
+ "HD2_AmpA30FawnNrm": {
+  "type": "amp",
+  "family": "vox-ac",
+  "group": "chime-class-a",
+  "gain": 1,
+  "voicing": [
+   "chime",
+   "warm"
+  ]
+ },
+ "HD2_AmpANGLMeteor": {
+  "type": "amp",
+  "family": "engl",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "tight",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpAgua51": {
+  "type": "amp",
+  "family": "aguilar",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpAguaSledge": {
+  "type": "amp",
+  "family": "aguilar",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpArchetypeClean": {
+  "type": "amp",
+  "family": "prs-archon",
+  "group": "clean-boutique",
+  "gain": 0,
+  "voicing": [
+   "full"
+  ]
+ },
+ "HD2_AmpArchetypeLead": {
+  "type": "amp",
+  "family": "prs-archon",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "tight",
+   "saturated"
+  ]
+ },
+ "HD2_AmpBrit2203": {
+  "type": "amp",
+  "family": "marshall-jcm800",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpBrit2204": {
+  "type": "amp",
+  "family": "marshall-jcm800",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpBritJ45Brt": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "bright",
+   "vintage"
+  ]
+ },
+ "HD2_AmpBritJ45Nrm": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "vintage"
+  ]
+ },
+ "HD2_AmpBritP75Brt": {
+  "type": "amp",
+  "family": "park",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "bright",
+   "raw"
+  ]
+ },
+ "HD2_AmpBritP75Nrm": {
+  "type": "amp",
+  "family": "park",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "raw"
+  ]
+ },
+ "HD2_AmpBritPlexiBrt": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "bright"
+  ]
+ },
+ "HD2_AmpBritPlexiJump": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "full"
+  ]
+ },
+ "HD2_AmpBritPlexiNrm": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "warm"
+  ]
+ },
+ "HD2_AmpBritTremBrt": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "bright",
+   "vintage"
+  ]
+ },
+ "HD2_AmpBritTremJump": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "vintage"
+  ]
+ },
+ "HD2_AmpBritTremNrm": {
+  "type": "amp",
+  "family": "marshall-plexi",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "warm",
+   "vintage"
+  ]
+ },
+ "HD2_AmpBusyOneCh1": {
+  "type": "amp",
+  "family": "pearce",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpBusyOneCh2": {
+  "type": "amp",
+  "family": "pearce",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpBusyOneJump": {
+  "type": "amp",
+  "family": "pearce",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpCali400Ch1": {
+  "type": "amp",
+  "family": "mesa-bass",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpCali400Ch2": {
+  "type": "amp",
+  "family": "mesa-bass",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpCaliBass": {
+  "type": "amp",
+  "family": "mesa-bass",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpCaliIVLead": {
+  "type": "amp",
+  "family": "mesa-mark",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "tight",
+   "saturated"
+  ]
+ },
+ "HD2_AmpCaliIVR1": {
+  "type": "amp",
+  "family": "mesa-mark",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_AmpCaliIVR2": {
+  "type": "amp",
+  "family": "mesa-mark",
+  "group": "hot-rod",
+  "gain": 2,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpCaliRectifire": {
+  "type": "amp",
+  "family": "mesa-rectifier",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "thick",
+   "scooped",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpCaliTexasCh1": {
+  "type": "amp",
+  "family": "mesa-lonestar",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "warm",
+   "headroom"
+  ]
+ },
+ "HD2_AmpCaliTexasCh2": {
+  "type": "amp",
+  "family": "mesa-lonestar",
+  "group": "smooth-boutique",
+  "gain": 2,
+  "voicing": [
+   "smooth"
+  ]
+ },
+ "HD2_AmpCartographer": {
+  "type": "amp",
+  "family": "ben-adrian",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "tight",
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpDasBenzinLead": {
+  "type": "amp",
+  "family": "diezel",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "thick",
+   "saturated"
+  ]
+ },
+ "HD2_AmpDasBenzinMega": {
+  "type": "amp",
+  "family": "diezel",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "tight",
+   "thick"
+  ]
+ },
+ "HD2_AmpDelSol300": {
+  "type": "amp",
+  "family": "sunn-coliseum",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpDerailedIngrid": {
+  "type": "amp",
+  "family": "trainwreck",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpDividedDuo": {
+  "type": "amp",
+  "family": "divided-by-13",
+  "group": "chime-class-a",
+  "gain": 2,
+  "voicing": [
+   "chime",
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpEssexA15": {
+  "type": "amp",
+  "family": "vox-ac",
+  "group": "chime-class-a",
+  "gain": 1,
+  "voicing": [
+   "chime"
+  ]
+ },
+ "HD2_AmpEssexA30": {
+  "type": "amp",
+  "family": "vox-ac",
+  "group": "chime-class-a",
+  "gain": 2,
+  "voicing": [
+   "chime",
+   "bright"
+  ]
+ },
+ "HD2_AmpFullertonBrt": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "bright",
+   "raw"
+  ]
+ },
+ "HD2_AmpFullertonJump": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "thick"
+  ]
+ },
+ "HD2_AmpFullertonNrm": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "vintage"
+  ]
+ },
+ "HD2_AmpGCougar800": {
+  "type": "amp",
+  "family": "gallien-krueger",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpGSG100": {
+  "type": "amp",
+  "family": "grammatico",
+  "group": "clean-boutique",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "headroom"
+  ]
+ },
+ "HD2_AmpGermanMahadeva": {
+  "type": "amp",
+  "family": "bogner-shiva",
+  "group": "hot-rod",
+  "gain": 2,
+  "voicing": [
+   "warm",
+   "smooth"
+  ]
+ },
+ "HD2_AmpGermanUbersonic": {
+  "type": "amp",
+  "family": "bogner-uberschall",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "tight",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpGermanXtraBlue": {
+  "type": "amp",
+  "family": "bogner-ecstasy",
+  "group": "hot-rod",
+  "gain": 2,
+  "voicing": [
+   "smooth"
+  ]
+ },
+ "HD2_AmpGermanXtraRed": {
+  "type": "amp",
+  "family": "bogner-ecstasy",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "saturated",
+   "smooth"
+  ]
+ },
+ "HD2_AmpGrammaticoBrt": {
+  "type": "amp",
+  "family": "grammatico",
+  "group": "clean-boutique",
+  "gain": 1,
+  "voicing": [
+   "bright",
+   "headroom"
+  ]
+ },
+ "HD2_AmpGrammaticoJump": {
+  "type": "amp",
+  "family": "grammatico",
+  "group": "clean-boutique",
+  "gain": 1,
+  "voicing": [
+   "full",
+   "headroom"
+  ]
+ },
+ "HD2_AmpGrammaticoNrm": {
+  "type": "amp",
+  "family": "grammatico",
+  "group": "clean-boutique",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "headroom"
+  ]
+ },
+ "HD2_AmpInterstateZed": {
+  "type": "amp",
+  "family": "dr-z",
+  "group": "chime-class-a",
+  "gain": 1,
+  "voicing": [
+   "chime",
+   "warm"
+  ]
+ },
+ "HD2_AmpJazzRivet120": {
+  "type": "amp",
+  "family": "roland-jc",
+  "group": "clean-solid-state",
+  "gain": 0,
+  "voicing": [
+   "hi-fi",
+   "bright"
+  ]
+ },
+ "HD2_AmpLine62204Mod": {
+  "type": "amp",
+  "family": "line6-2204-mod",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "mid-forward",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpLine6Aristocrat": {
+  "type": "amp",
+  "family": "line6-aristocrat",
+  "group": "smooth-boutique",
+  "gain": 2,
+  "voicing": [
+   "smooth"
+  ]
+ },
+ "HD2_AmpLine6Badonk": {
+  "type": "amp",
+  "family": "line6-badonk",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "thick",
+   "scooped"
+  ]
+ },
+ "HD2_AmpLine6Carillon": {
+  "type": "amp",
+  "family": "line6-carillon",
+  "group": "chime-class-a",
+  "gain": 1,
+  "voicing": [
+   "chime"
+  ]
+ },
+ "HD2_AmpLine6Clarity": {
+  "type": "amp",
+  "family": "line6-clarity",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "hi-fi",
+   "headroom"
+  ]
+ },
+ "HD2_AmpLine6Doom": {
+  "type": "amp",
+  "family": "line6-doom",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "thick"
+  ]
+ },
+ "HD2_AmpLine6Elektrik": {
+  "type": "amp",
+  "family": "line6-elektrik",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "aggressive"
+  ]
+ },
+ "HD2_AmpLine6Elmsley": {
+  "type": "amp",
+  "family": "line6-elmsley",
+  "group": "clean-boutique",
+  "gain": 1,
+  "voicing": [
+   "bright"
+  ]
+ },
+ "HD2_AmpLine6Epic": {
+  "type": "amp",
+  "family": "line6-epic",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "saturated"
+  ]
+ },
+ "HD2_AmpLine6Fatality": {
+  "type": "amp",
+  "family": "line6-fatality",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "tight",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpLine6Kinetic": {
+  "type": "amp",
+  "family": "line6-kinetic",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "tight"
+  ]
+ },
+ "HD2_AmpLine6Litigator": {
+  "type": "amp",
+  "family": "line6-litigator",
+  "group": "smooth-boutique",
+  "gain": 2,
+  "voicing": [
+   "smooth"
+  ]
+ },
+ "HD2_AmpLine6Oblivion": {
+  "type": "amp",
+  "family": "line6-oblivion",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "aggressive"
+  ]
+ },
+ "HD2_AmpLine6Ventoux": {
+  "type": "amp",
+  "family": "line6-ventoux",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpLine6Voltage": {
+  "type": "amp",
+  "family": "line6-voltage",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_AmpMailOrderTwin": {
+  "type": "amp",
+  "family": "silvertone",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "vintage"
+  ]
+ },
+ "HD2_AmpMandarin80": {
+  "type": "amp",
+  "family": "orange",
+  "group": "crunch-british",
+  "gain": 2,
+  "voicing": [
+   "mid-forward",
+   "thick"
+  ]
+ },
+ "HD2_AmpMandarinBass200": {
+  "type": "amp",
+  "family": "orange-bass",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpMandarinRocker": {
+  "type": "amp",
+  "family": "orange",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "thick",
+   "saturated"
+  ]
+ },
+ "HD2_AmpMatchstickCh1": {
+  "type": "amp",
+  "family": "matchless",
+  "group": "chime-class-a",
+  "gain": 1,
+  "voicing": [
+   "chime"
+  ]
+ },
+ "HD2_AmpMatchstickCh2": {
+  "type": "amp",
+  "family": "matchless",
+  "group": "chime-class-a",
+  "gain": 2,
+  "voicing": [
+   "chime",
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpMatchstickJump": {
+  "type": "amp",
+  "family": "matchless",
+  "group": "chime-class-a",
+  "gain": 2,
+  "voicing": [
+   "chime",
+   "full"
+  ]
+ },
+ "HD2_AmpMoonBrt": {
+  "type": "amp",
+  "family": "sunn",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "bright"
+  ]
+ },
+ "HD2_AmpMoonJump": {
+  "type": "amp",
+  "family": "sunn",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "thick"
+  ]
+ },
+ "HD2_AmpMoonNrm": {
+  "type": "amp",
+  "family": "sunn",
+  "group": "crunch-vintage-american",
+  "gain": 1,
+  "voicing": [
+   "raw",
+   "thick"
+  ]
+ },
+ "HD2_AmpPVPanama": {
+  "type": "amp",
+  "family": "peavey-5150",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "tight",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpPlacaterClean": {
+  "type": "amp",
+  "family": "friedman-be",
+  "group": "clean-boutique",
+  "gain": 0,
+  "voicing": [
+   "full"
+  ]
+ },
+ "HD2_AmpPlacaterDirty": {
+  "type": "amp",
+  "family": "friedman-be",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "tight",
+   "mid-forward",
+   "saturated"
+  ]
+ },
+ "HD2_AmpRevvGenPurple": {
+  "type": "amp",
+  "family": "revv",
+  "group": "high-gain-modern",
+  "gain": 3,
+  "voicing": [
+   "tight"
+  ]
+ },
+ "HD2_AmpRevvGenRed": {
+  "type": "amp",
+  "family": "revv",
+  "group": "high-gain-modern",
+  "gain": 4,
+  "voicing": [
+   "tight",
+   "aggressive"
+  ]
+ },
+ "HD2_AmpSVBeastBrt": {
+  "type": "amp",
+  "family": "ampeg-svt",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpSVBeastNrm": {
+  "type": "amp",
+  "family": "ampeg-svt",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpSVT4Pro": {
+  "type": "amp",
+  "family": "ampeg-svt",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpSoloLeadClean": {
+  "type": "amp",
+  "family": "soldano",
+  "group": "clean-boutique",
+  "gain": 0,
+  "voicing": [
+   "full"
+  ]
+ },
+ "HD2_AmpSoloLeadCrunch": {
+  "type": "amp",
+  "family": "soldano",
+  "group": "hot-rod",
+  "gain": 2,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpSoloLeadOD": {
+  "type": "amp",
+  "family": "soldano",
+  "group": "hot-rod",
+  "gain": 3,
+  "voicing": [
+   "smooth",
+   "saturated"
+  ]
+ },
+ "HD2_AmpSoupPro": {
+  "type": "amp",
+  "family": "supro",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "mid-forward"
+  ]
+ },
+ "HD2_AmpStoneAge185": {
+  "type": "amp",
+  "family": "gibson-eh185",
+  "group": "crunch-vintage-american",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "vintage"
+  ]
+ },
+ "HD2_AmpTucknGo": {
+  "type": "amp",
+  "family": "ampeg-b15",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpTweedBluesBrt": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "bright",
+   "loose"
+  ]
+ },
+ "HD2_AmpTweedBluesNrm": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 1,
+  "voicing": [
+   "warm",
+   "loose"
+  ]
+ },
+ "HD2_AmpUSDeluxeNrm": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 1,
+  "voicing": [
+   "sparkle",
+   "warm"
+  ]
+ },
+ "HD2_AmpUSDeluxeVib": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 1,
+  "voicing": [
+   "sparkle",
+   "warm"
+  ]
+ },
+ "HD2_AmpUSDoubleNrm": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "headroom",
+   "sparkle",
+   "bright"
+  ]
+ },
+ "HD2_AmpUSDoubleVib": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "headroom",
+   "sparkle",
+   "bright"
+  ]
+ },
+ "HD2_AmpUSDripmanNorm": {
+  "type": "amp",
+  "family": "fender-bassman",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_AmpUSPrincess": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "sparkle",
+   "bright"
+  ]
+ },
+ "HD2_AmpUSSmallTweed": {
+  "type": "amp",
+  "family": "fender-tweed",
+  "group": "crunch-vintage-american",
+  "gain": 1,
+  "voicing": [
+   "raw",
+   "vintage"
+  ]
+ },
+ "HD2_AmpUSSuperNorm": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "sparkle",
+   "headroom"
+  ]
+ },
+ "HD2_AmpUSSuperVib": {
+  "type": "amp",
+  "family": "fender-blackface",
+  "group": "clean-american",
+  "gain": 0,
+  "voicing": [
+   "sparkle",
+   "headroom"
+  ]
+ },
+ "HD2_AmpVoltageQueen": {
+  "type": "amp",
+  "family": "victoria",
+  "group": "crunch-vintage-american",
+  "gain": 2,
+  "voicing": [
+   "raw",
+   "vintage"
+  ]
+ },
+ "HD2_AmpWhoWatt100": {
+  "type": "amp",
+  "family": "hiwatt",
+  "group": "crunch-british",
+  "gain": 1,
+  "voicing": [
+   "headroom",
+   "full"
+  ]
+ },
+ "HD2_AmpWoodyBlue": {
+  "type": "amp",
+  "family": "acoustic-360",
+  "group": "bass-amp",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_Cab1x10PrincessCopperhead": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "1x10"
+ },
+ "HD2_Cab1x12BlueBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "1x12",
+  "speaker": "Celestion Alnico Blue"
+ },
+ "HD2_Cab1x12CaliExt": {
+  "type": "cab",
+  "family": "mesa-mark",
+  "group": "cab-american",
+  "size": "1x12",
+  "speaker": "Electro-Voice EVM12L"
+ },
+ "HD2_Cab1x12CaliIV": {
+  "type": "cab",
+  "family": "mesa-mark",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12Celest12H": {
+  "type": "cab",
+  "family": "divided-by-13",
+  "group": "cab-class-a",
+  "size": "1x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_Cab1x12DelSol": {
+  "type": "cab",
+  "family": "sunn-coliseum",
+  "group": "bass-cab",
+  "size": "1x12",
+  "instrument": "bass"
+ },
+ "HD2_Cab1x12FieldCoil": {
+  "type": "cab",
+  "family": "gibson-eh185",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12Fullerton5C3": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12Grammatico5E3": {
+  "type": "cab",
+  "family": "grammatico",
+  "group": "cab-boutique",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12Lead80": {
+  "type": "cab",
+  "family": "bogner-shiva",
+  "group": "cab-boutique",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12MatchG25": {
+  "type": "cab",
+  "family": "matchless",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_Cab1x12MatchH30": {
+  "type": "cab",
+  "family": "matchless",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_Cab1x12PrincessBlue": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_Cab1x12USDeluxe": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "1x12",
+  "speaker": "Oxford"
+ },
+ "HD2_Cab1x15TucknGo": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "1x15",
+  "instrument": "bass"
+ },
+ "HD2_Cab1x18DelSol": {
+  "type": "cab",
+  "family": "sunn-coliseum",
+  "group": "bass-cab",
+  "size": "1x18",
+  "instrument": "bass"
+ },
+ "HD2_Cab1x18WoodyBlue": {
+  "type": "cab",
+  "family": "acoustic-360",
+  "group": "bass-cab",
+  "size": "1x18",
+  "instrument": "bass"
+ },
+ "HD2_Cab1x6x9SoupProEllipse": {
+  "type": "cab",
+  "family": "supro",
+  "group": "cab-american",
+  "size": "1x6x9"
+ },
+ "HD2_Cab1x8SmallTweed": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "1x8"
+ },
+ "HD2_Cab2x12BlueBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Alnico Blue"
+ },
+ "HD2_Cab2x12DoubleC12N": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "2x12",
+  "speaker": "Jensen C12N"
+ },
+ "HD2_Cab2x12Interstate": {
+  "type": "cab",
+  "family": "dr-z",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_Cab2x12JazzRivet": {
+  "type": "cab",
+  "family": "roland-jc",
+  "group": "cab-solid-state",
+  "size": "2x12"
+ },
+ "HD2_Cab2x12MailC12Q": {
+  "type": "cab",
+  "family": "silvertone",
+  "group": "cab-american",
+  "size": "2x12",
+  "speaker": "Jensen C12Q"
+ },
+ "HD2_Cab2x12SilverBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Alnico Silver"
+ },
+ "HD2_Cab2x15Brute": {
+  "type": "cab",
+  "family": "mesa-bass",
+  "group": "bass-cab",
+  "size": "2x15",
+  "instrument": "bass"
+ },
+ "HD2_Cab4X12CaliV30": {
+  "type": "cab",
+  "family": "mesa-rectifier",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_Cab4x10Rhino": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "4x10",
+  "instrument": "bass"
+ },
+ "HD2_Cab4x10TweedP10R": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "4x10",
+  "speaker": "Jensen P10R"
+ },
+ "HD2_Cab4x121960T75": {
+  "type": "cab",
+  "family": "marshall-jcm800",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12T-75"
+ },
+ "HD2_Cab4x12Blackback30": {
+  "type": "cab",
+  "family": "park",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_Cab4x12Greenback20": {
+  "type": "cab",
+  "family": "marshall-plexi",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_Cab4x12Greenback25": {
+  "type": "cab",
+  "family": "marshall-plexi",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_Cab4x12MandarinEM": {
+  "type": "cab",
+  "family": "orange",
+  "group": "cab-british",
+  "size": "4x12"
+ },
+ "HD2_Cab4x12SoloLeadEM": {
+  "type": "cab",
+  "family": "soldano",
+  "group": "cab-high-gain",
+  "size": "4x12"
+ },
+ "HD2_Cab4x12UberT75": {
+  "type": "cab",
+  "family": "bogner-ecstasy",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion G12T-75"
+ },
+ "HD2_Cab4x12UberV30": {
+  "type": "cab",
+  "family": "bogner-ecstasy",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_Cab4x12WhoWatt100": {
+  "type": "cab",
+  "family": "hiwatt",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Fane"
+ },
+ "HD2_Cab4x12XXLV30": {
+  "type": "cab",
+  "family": "engl",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_Cab6x10CaliPower": {
+  "type": "cab",
+  "family": "mesa-bass",
+  "group": "bass-cab",
+  "size": "6x10",
+  "instrument": "bass"
+ },
+ "HD2_Cab8x10SVBeast": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "8x10",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_1x10USPrincess": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "1x10"
+ },
+ "HD2_CabMicIr_1x12BlueBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "1x12",
+  "speaker": "Celestion Alnico Blue"
+ },
+ "HD2_CabMicIr_1x12CaliEXT": {
+  "type": "cab",
+  "family": "mesa-mark",
+  "group": "cab-american",
+  "size": "1x12",
+  "speaker": "Electro-Voice EVM12L"
+ },
+ "HD2_CabMicIr_1x12CaliIV": {
+  "type": "cab",
+  "family": "mesa-mark",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_CabMicIr_1x12Epicenter": {
+  "type": "cab",
+  "family": "epifani",
+  "group": "bass-cab",
+  "size": "1x12",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_1x12Fullerton": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "1x12"
+ },
+ "HD2_CabMicIr_1x12Grammatico": {
+  "type": "cab",
+  "family": "grammatico",
+  "group": "cab-boutique",
+  "size": "1x12"
+ },
+ "HD2_CabMicIr_1x12OpenCast": {
+  "type": "cab",
+  "family": "boutique",
+  "group": "cab-boutique",
+  "size": "1x12",
+  "speaker": "Electro-Voice EVM12L"
+ },
+ "HD2_CabMicIr_1x12OpenCream": {
+  "type": "cab",
+  "family": "boutique",
+  "group": "cab-boutique",
+  "size": "1x12",
+  "speaker": "Celestion G12M-65 Creamback"
+ },
+ "HD2_CabMicIr_1x12USDeluxe": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "1x12",
+  "speaker": "Oxford"
+ },
+ "HD2_CabMicIr_1x15AmpegB15": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "1x15",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_1x8SmallTweed": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "1x8"
+ },
+ "HD2_CabMicIr_2x12BlueBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Alnico Blue"
+ },
+ "HD2_CabMicIr_2x12DoubleC12N": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "2x12",
+  "speaker": "Jensen C12N"
+ },
+ "HD2_CabMicIr_2x12Interstate": {
+  "type": "cab",
+  "family": "dr-z",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_2x12JazzRivet": {
+  "type": "cab",
+  "family": "roland-jc",
+  "group": "cab-solid-state",
+  "size": "2x12"
+ },
+ "HD2_CabMicIr_2x12MailC12Q": {
+  "type": "cab",
+  "family": "silvertone",
+  "group": "cab-american",
+  "size": "2x12",
+  "speaker": "Jensen C12Q"
+ },
+ "HD2_CabMicIr_2x12Mandarin": {
+  "type": "cab",
+  "family": "orange",
+  "group": "cab-british",
+  "size": "2x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_2x12MatchG25": {
+  "type": "cab",
+  "family": "matchless",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_CabMicIr_2x12MatchH30": {
+  "type": "cab",
+  "family": "matchless",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_CabMicIr_2x12SilverBell": {
+  "type": "cab",
+  "family": "vox-ac",
+  "group": "cab-class-a",
+  "size": "2x12",
+  "speaker": "Celestion Alnico Silver"
+ },
+ "HD2_CabMicIr_2x15Brute": {
+  "type": "cab",
+  "family": "mesa-bass",
+  "group": "bass-cab",
+  "size": "2x15",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_2x15USDripman": {
+  "type": "cab",
+  "family": "fender-bassman",
+  "group": "bass-cab",
+  "size": "2x15",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_4x10AmpegPro": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "4x10",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_4x10Garden": {
+  "type": "cab",
+  "family": "eden",
+  "group": "bass-cab",
+  "size": "4x10",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_4x10TweedP10R": {
+  "type": "cab",
+  "family": "fender-tweed",
+  "group": "cab-american",
+  "size": "4x10",
+  "speaker": "Jensen P10R"
+ },
+ "HD2_CabMicIr_4x10USSuper": {
+  "type": "cab",
+  "family": "fender-blackface",
+  "group": "cab-american",
+  "size": "4x10"
+ },
+ "HD2_CabMicIr_4x121960AT75": {
+  "type": "cab",
+  "family": "marshall-jcm800",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12T-75"
+ },
+ "HD2_CabMicIr_4x12BlackbackH30": {
+  "type": "cab",
+  "family": "park",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_CabMicIr_4x12BritV30": {
+  "type": "cab",
+  "family": "marshall-jcm800",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_4x12CaliV30": {
+  "type": "cab",
+  "family": "mesa-rectifier",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_4x12CartogC90": {
+  "type": "cab",
+  "family": "ben-adrian",
+  "group": "cab-high-gain",
+  "size": "4x12"
+ },
+ "HD2_CabMicIr_4x12CartogGuv": {
+  "type": "cab",
+  "family": "ben-adrian",
+  "group": "cab-high-gain",
+  "size": "4x12"
+ },
+ "HD2_CabMicIr_4x12Greenback20": {
+  "type": "cab",
+  "family": "marshall-plexi",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_CabMicIr_4x12Greenback25": {
+  "type": "cab",
+  "family": "marshall-plexi",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion Greenback"
+ },
+ "HD2_CabMicIr_4x12Greenback30": {
+  "type": "cab",
+  "family": "marshall-plexi",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12H-30"
+ },
+ "HD2_CabMicIr_4x12MOONT75": {
+  "type": "cab",
+  "family": "sunn",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Celestion G12T-75"
+ },
+ "HD2_CabMicIr_4x12Mandarin": {
+  "type": "cab",
+  "family": "orange",
+  "group": "cab-british",
+  "size": "4x12"
+ },
+ "HD2_CabMicIr_4x12SoloLeadEM": {
+  "type": "cab",
+  "family": "soldano",
+  "group": "cab-high-gain",
+  "size": "4x12"
+ },
+ "HD2_CabMicIr_4x12UberT75": {
+  "type": "cab",
+  "family": "bogner-ecstasy",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion G12T-75"
+ },
+ "HD2_CabMicIr_4x12UberV30": {
+  "type": "cab",
+  "family": "bogner-ecstasy",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_4x12WhoWatt100": {
+  "type": "cab",
+  "family": "hiwatt",
+  "group": "cab-british",
+  "size": "4x12",
+  "speaker": "Fane"
+ },
+ "HD2_CabMicIr_4x12XXLV30": {
+  "type": "cab",
+  "family": "engl",
+  "group": "cab-high-gain",
+  "size": "4x12",
+  "speaker": "Celestion Vintage 30"
+ },
+ "HD2_CabMicIr_6x10CaliPower": {
+  "type": "cab",
+  "family": "mesa-bass",
+  "group": "bass-cab",
+  "size": "6x10",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_8x10SVTAV": {
+  "type": "cab",
+  "family": "ampeg",
+  "group": "bass-cab",
+  "size": "8x10",
+  "instrument": "bass"
+ },
+ "HD2_CabMicIr_SoupProEllipse": {
+  "type": "cab",
+  "family": "supro",
+  "group": "cab-american",
+  "size": "1x6x9"
+ },
+ "HD2_CaliQStereo": {
+  "type": "graphic-eq",
+  "family": "mesa-5-band"
+ },
+ "HD2_Chorus4VoiceStereo": {
+  "type": "chorus",
+  "family": "ensemble-chorus"
+ },
+ "HD2_Chorus70sChorusStereo": {
+  "type": "chorus",
+  "family": "boss-ce1"
+ },
+ "HD2_ChorusAmpegLiquifierStereo": {
+  "type": "chorus",
+  "family": "ampeg-liquifier"
+ },
+ "HD2_ChorusPlastiChorusStereo": {
+  "type": "chorus",
+  "family": "arion-sch1"
+ },
+ "HD2_ChorusStereo": {
+  "type": "chorus",
+  "family": "stereo-chorus"
+ },
+ "HD2_ChorusTrinityChorusStereo": {
+  "type": "chorus",
+  "family": "tri-chorus"
+ },
+ "HD2_Compressor3BandCompMono": {
+  "type": "compressor",
+  "family": "multiband-compressor"
+ },
+ "HD2_CompressorAutoSwellMono": {
+  "type": "auto-swell",
+  "family": "auto-swell"
+ },
+ "HD2_CompressorDeluxeCompMono": {
+  "type": "compressor",
+  "family": "studio-compressor"
+ },
+ "HD2_CompressorKinkyCompMono": {
+  "type": "compressor",
+  "family": "xotic-sp"
+ },
+ "HD2_CompressorLAStudioCompMono": {
+  "type": "compressor",
+  "family": "la-2a"
+ },
+ "HD2_CompressorOptoCompMono": {
+  "type": "compressor",
+  "family": "opto-comp"
+ },
+ "HD2_CompressorRedSqueezeMono": {
+  "type": "compressor",
+  "family": "dyna-comp"
+ },
+ "HD2_CompressorRochesterCompMono": {
+  "type": "compressor",
+  "family": "ashly-clx52"
+ },
+ "HD2_DL4AnalogDelayStereo": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DL4AnalogDelayStereoMod": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DL4AutoVolStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DL4DigDelay": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DL4DigDelayWithMod": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DL4DynamicDelayStereo": {
+  "type": "delay",
+  "family": "rack"
+ },
+ "HD2_DL4EchoPlatterStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DL4LowResDelay": {
+  "type": "delay",
+  "family": "lofi-delay"
+ },
+ "HD2_DL4MultiheadStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DL4PingPong": {
+  "type": "delay",
+  "family": "ping-pong"
+ },
+ "HD2_DL4Reverse": {
+  "type": "delay",
+  "family": "reverse"
+ },
+ "HD2_DL4StereoDelay": {
+  "type": "delay",
+  "family": "dual"
+ },
+ "HD2_DL4SweepEchoStereo": {
+  "type": "delay",
+  "family": "filter-delay"
+ },
+ "HD2_DL4TapeEchoStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DL4TubeEchoStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DM4BassOctaver": {
+  "type": "octave",
+  "family": "sub-octave",
+  "instrument": "bass"
+ },
+ "HD2_DM4BlueComp": {
+  "type": "compressor",
+  "family": "boss-cs"
+ },
+ "HD2_DM4BlueCompTreb": {
+  "type": "compressor",
+  "family": "boss-cs"
+ },
+ "HD2_DM4BoostComp": {
+  "type": "boost",
+  "family": "mxr-micro-amp",
+  "gain": 1
+ },
+ "HD2_DM4BuzzSaw": {
+  "type": "fuzz",
+  "family": "maestro-fz1",
+  "gain": 3,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DM4ClassicDistortion": {
+  "type": "distortion",
+  "family": "rat",
+  "gain": 3,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DM4ColorDrive": {
+  "type": "overdrive",
+  "family": "colorsound-overdriver",
+  "gain": 2
+ },
+ "HD2_DM4FacialFuzz": {
+  "type": "fuzz",
+  "family": "fuzz-face",
+  "gain": 3,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_DM4FuzzPi": {
+  "type": "fuzz",
+  "family": "big-muff",
+  "gain": 4,
+  "voicing": [
+   "thick"
+  ]
+ },
+ "HD2_DM4HeavyDistortion": {
+  "type": "distortion",
+  "family": "boss-mt2",
+  "gain": 4,
+  "voicing": [
+   "scooped"
+  ]
+ },
+ "HD2_DM4JetFuzz": {
+  "type": "fuzz",
+  "family": "jet-fuzz",
+  "gain": 3
+ },
+ "HD2_DM4JumboFuzz": {
+  "type": "fuzz",
+  "family": "tone-bender",
+  "gain": 3
+ },
+ "HD2_DM4Line6Distortion": {
+  "type": "distortion",
+  "family": "line6-distortion",
+  "gain": 3
+ },
+ "HD2_DM4Line6Drive": {
+  "type": "overdrive",
+  "family": "colorsound-overdriver",
+  "gain": 2
+ },
+ "HD2_DM4OctaveFuzz": {
+  "type": "fuzz",
+  "family": "octavia",
+  "gain": 3
+ },
+ "HD2_DM4Overdrive": {
+  "type": "overdrive",
+  "family": "dod-250",
+  "gain": 2,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DM4RedComp": {
+  "type": "compressor",
+  "family": "dyna-comp"
+ },
+ "HD2_DM4Screamer": {
+  "type": "overdrive",
+  "family": "tube-screamer",
+  "gain": 1,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_DM4SubOctFuzz": {
+  "type": "fuzz",
+  "family": "sub-octave-fuzz",
+  "gain": 4
+ },
+ "HD2_DM4TubeComp": {
+  "type": "compressor",
+  "family": "la-2a"
+ },
+ "HD2_DM4TubeDrive": {
+  "type": "overdrive",
+  "family": "tube-driver",
+  "gain": 2,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_DM4VettaComp": {
+  "type": "compressor",
+  "family": "studio-compressor"
+ },
+ "HD2_DM4VettaJuice": {
+  "type": "compressor",
+  "family": "studio-compressor"
+ },
+ "HD2_DelayADTStereo": {
+  "type": "delay",
+  "family": "slapback"
+ },
+ "HD2_DelayAdriaticDelayStereo": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DelayBucketBrigadeStereo": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DelayCrissCrossStereo": {
+  "type": "delay",
+  "family": "dual"
+ },
+ "HD2_DelayDoubleDoubleStereo": {
+  "type": "chorus",
+  "family": "doubler"
+ },
+ "HD2_DelayDualDelayStereo": {
+  "type": "delay",
+  "family": "dual"
+ },
+ "HD2_DelayDuckedDelayStereo": {
+  "type": "delay",
+  "family": "rack"
+ },
+ "HD2_DelayElephantManStereo": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DelayHarmonyDelayStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DelayModChorusEchoStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DelayMultiPassStereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "HD2_DelayMultitap4Stereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "HD2_DelayMultitap6Stereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "HD2_DelayPingPongStereo": {
+  "type": "delay",
+  "family": "ping-pong"
+ },
+ "HD2_DelayPitchStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DelayReverseDelayStereo": {
+  "type": "delay",
+  "family": "reverse"
+ },
+ "HD2_DelaySimpleDelayStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DelaySweepEchoStereo": {
+  "type": "delay",
+  "family": "filter-delay"
+ },
+ "HD2_DelaySwellAdriaticStereo": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "HD2_DelaySwellVintageDigitalStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "HD2_DelayTransistorTapeStereo": {
+  "type": "delay",
+  "family": "tape"
+ },
+ "HD2_DelayVintageDigitalStereoV2": {
+  "type": "delay",
+  "family": "rack"
+ },
+ "HD2_DistAlpacaRougeMono": {
+  "type": "overdrive",
+  "family": "red-llama",
+  "gain": 2,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_DistAmpegScramblerODMono": {
+  "type": "bass-drive",
+  "family": "ampeg-scrambler",
+  "gain": 2,
+  "instrument": "bass"
+ },
+ "HD2_DistArbitratorFuzzMono": {
+  "type": "fuzz",
+  "family": "fuzz-face",
+  "gain": 3,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_DistBallisticFuzzMono": {
+  "type": "fuzz",
+  "family": "icbm-fuzz",
+  "gain": 4
+ },
+ "HD2_DistBitcrusherMono": {
+  "type": "bitcrusher",
+  "family": "bitcrusher"
+ },
+ "HD2_DistCompulsiveDriveMono": {
+  "type": "overdrive",
+  "family": "fulltone-ocd",
+  "gain": 2,
+  "voicing": [
+   "thick"
+  ]
+ },
+ "HD2_DistDarkDoveFuzzMono": {
+  "type": "fuzz",
+  "family": "big-muff",
+  "gain": 4,
+  "voicing": [
+   "thick",
+   "dark"
+  ]
+ },
+ "HD2_DistDeezOneModMono": {
+  "type": "distortion",
+  "family": "boss-ds",
+  "gain": 3,
+  "voicing": [
+   "aggressive"
+  ]
+ },
+ "HD2_DistDeezOneVintageMono": {
+  "type": "distortion",
+  "family": "boss-ds",
+  "gain": 3,
+  "voicing": [
+   "aggressive"
+  ]
+ },
+ "HD2_DistDerangedMasterMono": {
+  "type": "boost",
+  "family": "rangemaster",
+  "gain": 1,
+  "voicing": [
+   "bright"
+  ]
+ },
+ "HD2_DistDhyanaDriveMono": {
+  "type": "overdrive",
+  "family": "dumble-in-a-box",
+  "gain": 2,
+  "voicing": [
+   "smooth"
+  ]
+ },
+ "HD2_DistHedgehogD9Mono": {
+  "type": "distortion",
+  "family": "maxon-sd9",
+  "gain": 2,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_DistHeirApparentMono": {
+  "type": "overdrive",
+  "family": "prince-of-tone",
+  "gain": 2,
+  "voicing": [
+   "transparent"
+  ]
+ },
+ "HD2_DistHorizonDriveMono": {
+  "type": "overdrive",
+  "family": "precision-drive",
+  "gain": 1,
+  "voicing": [
+   "tight"
+  ]
+ },
+ "HD2_DistIndustrialFuzzMono": {
+  "type": "fuzz",
+  "family": "fuzz-factory",
+  "gain": 4,
+  "voicing": [
+   "aggressive"
+  ]
+ },
+ "HD2_DistKWBMono": {
+  "type": "distortion",
+  "family": "kowloon-walled-bunny",
+  "gain": 3
+ },
+ "HD2_DistKinkyBoostMono": {
+  "type": "boost",
+  "family": "xotic-ep",
+  "gain": 1,
+  "voicing": [
+   "bright"
+  ]
+ },
+ "HD2_DistMegaphoneMono": {
+  "type": "lofi-filter",
+  "family": "telephone"
+ },
+ "HD2_DistMinotaurMono": {
+  "type": "overdrive",
+  "family": "klon",
+  "gain": 1,
+  "voicing": [
+   "transparent",
+   "mid-forward"
+  ]
+ },
+ "HD2_DistObsidian7000Mono": {
+  "type": "bass-drive",
+  "family": "darkglass-b7k",
+  "gain": 3,
+  "instrument": "bass"
+ },
+ "HD2_DistPillarsMono": {
+  "type": "overdrive",
+  "family": "eqd-plumes",
+  "gain": 1,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_DistPocketFuzzMono": {
+  "type": "fuzz",
+  "family": "jordan-boss-tone",
+  "gain": 3
+ },
+ "HD2_DistRamsHeadMono": {
+  "type": "fuzz",
+  "family": "big-muff",
+  "gain": 4,
+  "voicing": [
+   "thick"
+  ]
+ },
+ "HD2_DistRatatouilleDistMono": {
+  "type": "distortion",
+  "family": "rat",
+  "gain": 3,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DistRegalBassDIMono": {
+  "type": "bass-drive",
+  "family": "noble-di",
+  "gain": 1,
+  "instrument": "bass"
+ },
+ "HD2_DistScream808Mono": {
+  "type": "overdrive",
+  "family": "tube-screamer",
+  "gain": 1,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_DistStuporODMono": {
+  "type": "overdrive",
+  "family": "boss-od",
+  "gain": 1,
+  "voicing": [
+   "mid-forward"
+  ]
+ },
+ "HD2_DistSwedishChainsawMono": {
+  "type": "distortion",
+  "family": "boss-hm2",
+  "gain": 4,
+  "voicing": [
+   "scooped",
+   "aggressive"
+  ]
+ },
+ "HD2_DistTeemahMono": {
+  "type": "overdrive",
+  "family": "timmy",
+  "gain": 1,
+  "voicing": [
+   "transparent"
+  ]
+ },
+ "HD2_DistThrifterFuzzMono": {
+  "type": "fuzz",
+  "family": "line6-thrifter",
+  "gain": 3
+ },
+ "HD2_DistTopSecretODMono": {
+  "type": "overdrive",
+  "family": "dod-250",
+  "gain": 2,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DistTriangleFuzzMono": {
+  "type": "fuzz",
+  "family": "big-muff",
+  "gain": 4,
+  "voicing": [
+   "thick"
+  ]
+ },
+ "HD2_DistTycoctaviaFuzzMono": {
+  "type": "fuzz",
+  "family": "octavia",
+  "gain": 3
+ },
+ "HD2_DistValveDriverMono": {
+  "type": "overdrive",
+  "family": "tube-driver",
+  "gain": 2,
+  "voicing": [
+   "warm"
+  ]
+ },
+ "HD2_DistVerminDistMono": {
+  "type": "distortion",
+  "family": "rat",
+  "gain": 3,
+  "voicing": [
+   "raw"
+  ]
+ },
+ "HD2_DistWringerFuzzMono": {
+  "type": "fuzz",
+  "family": "boss-fz2",
+  "gain": 3
+ },
+ "HD2_DistXenomorphFuzzMono": {
+  "type": "fuzz",
+  "family": "harmonic-antagonizer",
+  "gain": 4
+ },
+ "HD2_DistZeroAmpBassDIMono": {
+  "type": "bass-drive",
+  "family": "sansamp-bass",
+  "gain": 2,
+  "instrument": "bass"
+ },
+ "HD2_EQGraphic10BandStereo": {
+  "type": "graphic-eq",
+  "family": "10-band-eq"
+ },
+ "HD2_EQLowCutHighCutStereo": {
+  "type": "parametric-eq",
+  "family": "cut-filter"
+ },
+ "HD2_EQLowShelfHighShelfStereo": {
+  "type": "parametric-eq",
+  "family": "shelf-eq"
+ },
+ "HD2_EQParametricStereo": {
+  "type": "parametric-eq",
+  "family": "parametric-eq"
+ },
+ "HD2_EQSimple3BandStereo": {
+  "type": "parametric-eq",
+  "family": "simple-eq"
+ },
+ "HD2_EQSimpleTiltStereo": {
+  "type": "parametric-eq",
+  "family": "tilt-eq"
+ },
+ "HD2_EQ_STATIC_CaliQStereo": {
+  "type": "graphic-eq",
+  "family": "mesa-5-band"
+ },
+ "HD2_EQ_STATIC_Graphic10BandStereo": {
+  "type": "graphic-eq",
+  "family": "10-band-eq"
+ },
+ "HD2_EQ_STATIC_LowCutHighCutStereo": {
+  "type": "parametric-eq",
+  "family": "cut-filter"
+ },
+ "HD2_EQ_STATIC_LowShelfHighShelfStereo": {
+  "type": "parametric-eq",
+  "family": "shelf-eq"
+ },
+ "HD2_EQ_STATIC_ParametricStereo": {
+  "type": "parametric-eq",
+  "family": "parametric-eq"
+ },
+ "HD2_EQ_STATIC_Simple3BandStereo": {
+  "type": "parametric-eq",
+  "family": "simple-eq"
+ },
+ "HD2_EQ_STATIC_SimpleTiltStereo": {
+  "type": "parametric-eq",
+  "family": "tilt-eq"
+ },
+ "HD2_FM4CometTrails": {
+  "type": "envelope-filter",
+  "family": "comet-trails"
+ },
+ "HD2_FM4ObiWah": {
+  "type": "step-filter",
+  "family": "sample-hold"
+ },
+ "HD2_FM4QFilter": {
+  "type": "wah",
+  "family": "fixed-wah"
+ },
+ "HD2_FM4Seeker": {
+  "type": "step-filter",
+  "family": "seek-wah"
+ },
+ "HD2_FM4SlowFilter": {
+  "type": "auto-wah",
+  "family": "slow-filter"
+ },
+ "HD2_FM4SpinCycle": {
+  "type": "auto-wah",
+  "family": "wah-antiwah"
+ },
+ "HD2_FM4Throbber": {
+  "type": "step-filter",
+  "family": "filter-factory"
+ },
+ "HD2_FM4TronDown": {
+  "type": "envelope-filter",
+  "family": "mu-tron"
+ },
+ "HD2_FM4TronUp": {
+  "type": "envelope-filter",
+  "family": "mu-tron"
+ },
+ "HD2_FM4VTron": {
+  "type": "envelope-filter",
+  "family": "mu-tron"
+ },
+ "HD2_FM4VoiceBox": {
+  "type": "envelope-filter",
+  "family": "talk-box-filter"
+ },
+ "HD2_FilterAshevillePattrnStereo": {
+  "type": "step-filter",
+  "family": "moog-murf"
+ },
+ "HD2_FilterAutoFilterStereo": {
+  "type": "auto-wah",
+  "family": "auto-filter"
+ },
+ "HD2_FilterMutantFilterStereo": {
+  "type": "envelope-filter",
+  "family": "mu-tron"
+ },
+ "HD2_FilterMysterFilterStereo": {
+  "type": "auto-wah",
+  "family": "korg-a3"
+ },
+ "HD2_FlangerCourtesanFlangeStereo": {
+  "type": "flanger",
+  "family": "electric-mistress"
+ },
+ "HD2_FlangerDynamixFlangerStereo": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_FlangerGrayFlangerStereo": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_FlangerHarmonicFlangerStereo": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_GateHardGateMono": {
+  "type": "noise-gate",
+  "family": "noise-gate"
+ },
+ "HD2_GateHorizonGateMono": {
+  "type": "noise-gate",
+  "family": "noise-gate"
+ },
+ "HD2_GateNoiseGateMono": {
+  "type": "noise-gate",
+  "family": "noise-gate"
+ },
+ "HD2_M1380AFlanger": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_M13ACFlanger": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_M13TwoVoiceHarmony": {
+  "type": "harmonizer",
+  "family": "harmonizer"
+ },
+ "HD2_MM4AnalogChorus": {
+  "type": "chorus",
+  "family": "boss-ce1"
+ },
+ "HD2_MM4AnalogFlanger": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_MM4BarberpolePhaser": {
+  "type": "phaser",
+  "family": "barberpole"
+ },
+ "HD2_MM4BiasTremolo": {
+  "type": "tremolo",
+  "family": "tremolo"
+ },
+ "HD2_MM4Dimension": {
+  "type": "chorus",
+  "family": "dimension-chorus"
+ },
+ "HD2_MM4DualPhaser": {
+  "type": "phaser",
+  "family": "bi-phase"
+ },
+ "HD2_MM4FrequencyShifter": {
+  "type": "ring-mod",
+  "family": "frequency-shifter"
+ },
+ "HD2_MM4JetFlanger": {
+  "type": "flanger",
+  "family": "flanger"
+ },
+ "HD2_MM4OptoTremolo": {
+  "type": "tremolo",
+  "family": "opto-tremolo"
+ },
+ "HD2_MM4PannedPhaser": {
+  "type": "phaser-pan",
+  "family": "phaser-pan"
+ },
+ "HD2_MM4Panner": {
+  "type": "tremolo",
+  "family": "panner"
+ },
+ "HD2_MM4PatternTrem": {
+  "type": "tremolo",
+  "family": "slicer"
+ },
+ "HD2_MM4Phaser": {
+  "type": "phaser",
+  "family": "mxr-phase90"
+ },
+ "HD2_MM4PitchVibrato": {
+  "type": "vibrato",
+  "family": "boss-vb"
+ },
+ "HD2_MM4RingModulator": {
+  "type": "ring-mod",
+  "family": "ring-mod"
+ },
+ "HD2_MM4RotaryDrum": {
+  "type": "rotary",
+  "family": "vibratone"
+ },
+ "HD2_MM4RotaryDrumHorn": {
+  "type": "rotary",
+  "family": "leslie"
+ },
+ "HD2_MM4ScriptPhase": {
+  "type": "phaser",
+  "family": "mxr-phase90"
+ },
+ "HD2_MM4TriChorus": {
+  "type": "chorus",
+  "family": "tri-chorus"
+ },
+ "HD2_MM4UVibe": {
+  "type": "univibe",
+  "family": "univibe"
+ },
+ "HD2_PhaserDeluxePhaserStereo": {
+  "type": "phaser",
+  "family": "phaser"
+ },
+ "HD2_PhaserPebblePhaserStereo": {
+  "type": "phaser",
+  "family": "small-stone"
+ },
+ "HD2_PhaserScriptModPhaseStereo": {
+  "type": "phaser",
+  "family": "mxr-phase90"
+ },
+ "HD2_PhaserUbiquitousVibeStereo": {
+  "type": "univibe",
+  "family": "univibe"
+ },
+ "HD2_PitchDualPitchMono": {
+  "type": "harmonizer",
+  "family": "harmonizer"
+ },
+ "HD2_PitchPitchWhamMono": {
+  "type": "pitch-shift",
+  "family": "whammy"
+ },
+ "HD2_PitchSimplePitchMono": {
+  "type": "pitch-shift",
+  "family": "pitch-shift"
+ },
+ "HD2_PitchTwinHarmonyMono": {
+  "type": "harmonizer",
+  "family": "harmonizer"
+ },
+ "HD2_RetroReelStereo": {
+  "type": "vibrato",
+  "family": "tape-wobble"
+ },
+ "HD2_Reverb63SpringStereo": {
+  "type": "reverb",
+  "family": "spring"
+ },
+ "HD2_ReverbCaveStereo": {
+  "type": "reverb",
+  "family": "hall"
+ },
+ "HD2_ReverbChamberStereo": {
+  "type": "reverb",
+  "family": "room"
+ },
+ "HD2_ReverbDoubleTankStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "HD2_ReverbDuckingStereo": {
+  "type": "reverb",
+  "family": "hall"
+ },
+ "HD2_ReverbEchoStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "HD2_ReverbGanymedeStereo": {
+  "type": "reverb",
+  "family": "modulated"
+ },
+ "HD2_ReverbGlitzStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "HD2_ReverbHallStereo": {
+  "type": "reverb",
+  "family": "hall"
+ },
+ "HD2_ReverbHxSpringStereo": {
+  "type": "reverb",
+  "family": "spring"
+ },
+ "HD2_ReverbOctoStereo": {
+  "type": "reverb",
+  "family": "shimmer"
+ },
+ "HD2_ReverbParticleStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "HD2_ReverbPlateStereo": {
+  "type": "reverb",
+  "family": "plate"
+ },
+ "HD2_ReverbPlateauxStereo": {
+  "type": "reverb",
+  "family": "shimmer"
+ },
+ "HD2_ReverbRoomStereo": {
+  "type": "reverb",
+  "family": "room"
+ },
+ "HD2_ReverbSearchlightsStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "HD2_ReverbSpringStereo": {
+  "type": "reverb",
+  "family": "spring"
+ },
+ "HD2_ReverbTileStereo": {
+  "type": "reverb",
+  "family": "room"
+ },
+ "HD2_RingModulatorAMRingModStereo": {
+  "type": "ring-mod",
+  "family": "ring-mod"
+ },
+ "HD2_RingModulatorPitchRingModStereo": {
+  "type": "ring-mod",
+  "family": "ring-mod"
+ },
+ "HD2_Rotary122RotaryStereo": {
+  "type": "rotary",
+  "family": "leslie"
+ },
+ "HD2_Rotary145RotaryStereo": {
+  "type": "rotary",
+  "family": "leslie"
+ },
+ "HD2_Rotary3RotorStereo": {
+  "type": "rotary",
+  "family": "ra-200"
+ },
+ "HD2_RotaryVibeRotaryStereo": {
+  "type": "rotary",
+  "family": "vibratone"
+ },
+ "HD2_Tremolo60sBiasTremStereo": {
+  "type": "tremolo",
+  "family": "tremolo"
+ },
+ "HD2_TremoloHarmonicStereo": {
+  "type": "tremolo",
+  "family": "harmonic-tremolo"
+ },
+ "HD2_TremoloOpticalTremStereo": {
+  "type": "tremolo",
+  "family": "opto-tremolo"
+ },
+ "HD2_TremoloPatternStereo": {
+  "type": "tremolo",
+  "family": "slicer"
+ },
+ "HD2_TremoloTremoloStereo": {
+  "type": "tremolo",
+  "family": "tremolo"
+ },
+ "HD2_VibratoBubbleVibratoStereo": {
+  "type": "vibrato",
+  "family": "boss-vb"
+ },
+ "HD2_WahChromeCustomStereo": {
+  "type": "wah",
+  "family": "vox-wah"
+ },
+ "HD2_WahChromeStereo": {
+  "type": "wah",
+  "family": "vox-wah"
+ },
+ "HD2_WahColorfulStereo": {
+  "type": "wah",
+  "family": "colorsound-wah"
+ },
+ "HD2_WahConductorStereo": {
+  "type": "wah",
+  "family": "maestro-boomerang"
+ },
+ "HD2_WahFasselStereo": {
+  "type": "wah",
+  "family": "crybaby"
+ },
+ "HD2_WahTeardrop310Stereo": {
+  "type": "wah",
+  "family": "crybaby"
+ },
+ "HD2_WahTeardropBassQStereo": {
+  "type": "wah",
+  "family": "crybaby",
+  "instrument": "bass"
+ },
+ "HD2_WahThroatyStereo": {
+  "type": "wah",
+  "family": "rmc-wah"
+ },
+ "HD2_WahUKWah846Stereo": {
+  "type": "wah",
+  "family": "vox-wah"
+ },
+ "HD2_WahVettaWahStereo": {
+  "type": "wah",
+  "family": "line6-wah"
+ },
+ "HD2_WahWeeperStereo": {
+  "type": "wah",
+  "family": "crybaby"
+ },
+ "KillerZ": {
+  "type": "distortion",
+  "family": "boss-mt2",
+  "gain": 4,
+  "voicing": [
+   "scooped",
+   "aggressive"
+  ]
+ },
+ "L6BubbleEcho": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "L6PhazeEko": {
+  "type": "delay",
+  "family": "analog"
+ },
+ "L6SPB_AcousGtrSimStereo": {
+  "type": "acoustic-sim",
+  "family": "acoustic-sim"
+ },
+ "Line6BronzeMaster": {
+  "type": "bass-drive",
+  "family": "brassmaster",
+  "gain": 3,
+  "instrument": "bass"
+ },
+ "SampleAndHold": {
+  "type": "step-filter",
+  "family": "sample-hold"
+ },
+ "Saturn5RingMod": {
+  "type": "ring-mod",
+  "family": "ring-mod"
+ },
+ "Sweeper": {
+  "type": "auto-wah",
+  "family": "sweeper"
+ },
+ "TapeEater": {
+  "type": "lofi-filter",
+  "family": "tape-eater"
+ },
+ "VIC_DelayGlitchStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "VIC_DelayRatchetStereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "VIC_DelayStutterEditStereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "VIC_DynPlateStereo": {
+  "type": "reverb",
+  "family": "plate"
+ },
+ "VIC_FlexoVibeStereo": {
+  "type": "univibe",
+  "family": "univibe"
+ },
+ "VIC_PitchBoctaverMono": {
+  "type": "octave",
+  "family": "sub-octave"
+ },
+ "VIC_ReverbDynAmbienceStereo": {
+  "type": "reverb",
+  "family": "ambient"
+ },
+ "VIC_ReverbDynRoomStereo": {
+  "type": "reverb",
+  "family": "room"
+ },
+ "VIC_ReverbRotatingStereo": {
+  "type": "reverb",
+  "family": "hall"
+ },
+ "VIC_ReverbShimmerStereo": {
+  "type": "reverb",
+  "family": "shimmer"
+ },
+ "Victoria_EuclideanDelayStereo": {
+  "type": "delay",
+  "family": "multi-tap"
+ },
+ "Victoria_ShufflingDelayStereo": {
+  "type": "delay",
+  "family": "digital"
+ },
+ "Warble_Matic": {
+  "type": "vibrato",
+  "family": "tape-wobble"
+ }
+}

@@ -1,0 +1,3831 @@
+{
+ "device": "Zoom G1on / G1Xon",
+ "source": "E_G1on_G1Xon_FX-list_0.pdf (Zoom, 2014)",
+ "about": "Effects as listed in Zoom's FX list. Index = position in this list (1-based), which is NOT the pedal's internal effect ID; see ids.json. 'pedal': the parameter can be assigned to the expression pedal (G1Xon). Ranges use ~ for 'to'.",
+ "chain_slots": 5,
+ "models": [
+  {
+   "index": 1,
+   "name": "Comp",
+   "category": "Dynamics/Filter",
+   "description": "This compressor in the style of the MXR Dyna Comp.",
+   "params": [
+    {
+     "name": "Sense",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "ATTCK",
+     "range": "Slow,Fast",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "compressor",
+    "family": "dyna-comp",
+    "voicing": [
+     "compressed",
+     "vintage"
+    ]
+   },
+   "based_on": "MXR Dyna Comp"
+  },
+  {
+   "index": 2,
+   "name": "160 Comp",
+   "category": "Dynamics/Filter",
+   "description": "This compressor is in the style of the dbx 160A.",
+   "params": [
+    {
+     "name": "THRSH",
+     "range": "-60~0",
+     "pedal": false
+    },
+    {
+     "name": "Ratio",
+     "range": "1.0~10.0",
+     "pedal": false
+    },
+    {
+     "name": "Gain",
+     "range": "0~20",
+     "pedal": false
+    },
+    {
+     "name": "Knee",
+     "range": "Hard,Soft",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "compressor",
+    "family": "studio-compressor",
+    "voicing": [
+     "transparent"
+    ]
+   },
+   "based_on": "dbx 160A"
+  },
+  {
+   "index": 3,
+   "name": "SlowATTCK",
+   "category": "Dynamics/Filter",
+   "description": "This effect slows the attack of each note, resulting in a violin-like performance.",
+   "params": [
+    {
+     "name": "Time",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Curve",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "auto-swell",
+    "family": "auto-swell"
+   }
+  },
+  {
+   "index": 4,
+   "name": "ZNR",
+   "category": "Dynamics/Filter",
+   "description": "ZOOM's unique noise reduction cuts noise during pauses in playing without affecting the tone.",
+   "params": [
+    {
+     "name": "THRSH",
+     "range": "1~25",
+     "pedal": true
+    },
+    {
+     "name": "DETCT",
+     "range": "GtrIn,EfxIn",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "noise-gate",
+    "family": "noise-gate"
+   }
+  },
+  {
+   "index": 5,
+   "name": "NoiseGate",
+   "category": "Dynamics/Filter",
+   "description": "This is a noise gate that cuts the sound during playing pauses.",
+   "params": [
+    {
+     "name": "THRSH",
+     "range": "1~25",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "noise-gate",
+    "family": "noise-gate"
+   }
+  },
+  {
+   "index": 6,
+   "name": "GraphicEQ",
+   "category": "Dynamics/Filter",
+   "description": "This unit has a 6 band equalizer.",
+   "params": [
+    {
+     "name": "160Hz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "400Hz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "800Hz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "3.2kHz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "6.4kHz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "12kHz",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "graphic-eq",
+    "family": "6-band-eq"
+   }
+  },
+  {
+   "index": 7,
+   "name": "ParaEQ",
+   "category": "Dynamics/Filter",
+   "description": "This is a 2-band parametric equalizer.",
+   "params": [
+    {
+     "name": "Freq1",
+     "range": "20Hz~20kHz",
+     "pedal": false
+    },
+    {
+     "name": "Q1",
+     "range": "0.5,1,2,4,8,16",
+     "pedal": false
+    },
+    {
+     "name": "Gain1",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "Freq2",
+     "range": "20Hz~20kHz",
+     "pedal": false
+    },
+    {
+     "name": "Q2",
+     "range": "0.5,1,2,4,8,16",
+     "pedal": false
+    },
+    {
+     "name": "Gain2",
+     "range": "-12~12",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "parametric-eq",
+    "family": "parametric-eq"
+   }
+  },
+  {
+   "index": 8,
+   "name": "AutoWah",
+   "category": "Dynamics/Filter",
+   "description": "This effect varies wah in accordance with picking intensity.",
+   "params": [
+    {
+     "name": "Sense",
+     "range": "-10~-1,1~10",
+     "pedal": true
+    },
+    {
+     "name": "Reso",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "auto-wah",
+    "family": "auto-wah"
+   }
+  },
+  {
+   "index": 9,
+   "name": "Cry",
+   "category": "Dynamics/Filter",
+   "description": "This effect varies the sound like a talking modulator.",
+   "params": [
+    {
+     "name": "Range",
+     "range": "1~10",
+     "pedal": true
+    },
+    {
+     "name": "Reso",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Sense",
+     "range": "-10~-1,1~10",
+     "pedal": true
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "envelope-filter",
+    "family": "talk-box-filter"
+   }
+  },
+  {
+   "index": 10,
+   "name": "M-Filter",
+   "category": "Dynamics/Filter",
+   "description": "This envelope filter has the flavor of a MOOG MF-101 Low Pass Filter and can be set in a wide range.",
+   "params": [
+    {
+     "name": "Freq",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Sense",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Reso",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Type",
+     "range": "HPF,BPF,LPF",
+     "pedal": false
+    },
+    {
+     "name": "Chara",
+     "range": "2Pole,4Pole",
+     "pedal": false
+    },
+    {
+     "name": "VLCTY",
+     "range": "Fast,Slow",
+     "pedal": false
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "envelope-filter",
+    "family": "moog-mf101"
+   },
+   "based_on": "Moog MF-101 Low Pass Filter"
+  },
+  {
+   "index": 11,
+   "name": "SeqFLTR",
+   "category": "Dynamics/Filter",
+   "description": "The sequence filter has the flavor of a Z.Vex Seek-Wah.",
+   "params": [
+    {
+     "name": "Step",
+     "range": "2~8",
+     "pedal": false
+    },
+    {
+     "name": "PTTRN",
+     "range": "1~8",
+     "pedal": false
+    },
+    {
+     "name": "Speed",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Shape",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Reso",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "step-filter",
+    "family": "step-filter"
+   },
+   "based_on": "Z.Vex Seek-Wah"
+  },
+  {
+   "index": 12,
+   "name": "Booster",
+   "category": "Overdrive/Distortion",
+   "description": "The booster increases signal gain to make the sound more powerful.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "boost",
+    "family": "clean-boost",
+    "gain": 0,
+    "voicing": [
+     "transparent"
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "name": "OverDrive",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the BOSS OD-1, the compact effect box that was the first to take the \"overdrive\" title.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "overdrive",
+    "family": "boss-od",
+    "gain": 2,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "based_on": "BOSS OD-1"
+  },
+  {
+   "index": 14,
+   "name": "T Scream",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the Ibanez TS808, which is loved by many guitarists as a booster and has inspired numerous clones.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "overdrive",
+    "family": "tube-screamer",
+    "gain": 2,
+    "voicing": [
+     "mid-forward",
+     "smooth"
+    ]
+   },
+   "based_on": "Ibanez TS808 Tube Screamer"
+  },
+  {
+   "index": 15,
+   "name": "Governor",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the Guv'nor distortion effect from Marshall.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "distortion",
+    "family": "marshall-in-a-box",
+    "gain": 3,
+    "voicing": [
+     "aggressive"
+    ]
+   },
+   "based_on": "Marshall Guv'nor"
+  },
+  {
+   "index": 16,
+   "name": "Dist+",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the MXR distortion+ effect that made distortion popular worldwide.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "distortion",
+    "family": "mxr-distortion-plus",
+    "gain": 3,
+    "voicing": [
+     "raw",
+     "vintage"
+    ]
+   },
+   "based_on": "MXR Distortion+"
+  },
+  {
+   "index": 17,
+   "name": "Squeak",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the popular Pro Co RAT famous for its edgy distortion sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "distortion",
+    "family": "rat",
+    "gain": 3,
+    "voicing": [
+     "aggressive",
+     "raw"
+    ]
+   },
+   "based_on": "Pro Co RAT"
+  },
+  {
+   "index": 18,
+   "name": "FuzzSmile",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the Fuzz Face, which has made rock history with its humorous panel design and smashing sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "fuzz",
+    "family": "fuzz-face",
+    "gain": 3,
+    "voicing": [
+     "vintage",
+     "loose"
+    ]
+   },
+   "based_on": "Dallas Arbiter Fuzz Face"
+  },
+  {
+   "index": 19,
+   "name": "GreatMuff",
+   "category": "Overdrive/Distortion",
+   "description": "Simulation of the Electro-Harmonix Big Muff, which is loved by famous artists around the world for its fat, sweet fuzz sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "fuzz",
+    "family": "big-muff",
+    "gain": 4,
+    "voicing": [
+     "thick",
+     "scooped"
+    ]
+   },
+   "based_on": "Electro-Harmonix Big Muff"
+  },
+  {
+   "index": 20,
+   "name": "Z Clean",
+   "category": "Overdrive/Distortion",
+   "description": "ZOOM original unadorned clean sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "boost",
+    "family": "zoom-clean",
+    "gain": 1,
+    "voicing": [
+     "transparent"
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "name": "Lead",
+   "category": "Overdrive/Distortion",
+   "description": "Lead a bright and smooth distortion sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "distortion",
+    "family": "zoom-lead",
+    "gain": 3,
+    "voicing": [
+     "bright",
+     "smooth"
+    ]
+   }
+  },
+  {
+   "index": 22,
+   "name": "ExtremeDS",
+   "category": "Overdrive/Distortion",
+   "description": "This distortion effect boasts the highest gain in the world.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "distortion",
+    "family": "zoom-extreme",
+    "gain": 4,
+    "voicing": [
+     "saturated",
+     "aggressive"
+    ]
+   }
+  },
+  {
+   "index": 23,
+   "name": "Aco.Sim",
+   "category": "Overdrive/Distortion",
+   "description": "This effect changes the tone of an electric guitar to make it sound like an acoustic guitar.",
+   "params": [
+    {
+     "name": "Top",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Body",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "acoustic-sim",
+    "family": "acoustic-sim"
+   }
+  },
+  {
+   "index": 24,
+   "name": "FD COMBO",
+   "category": "Amp",
+   "description": "Modeled sound of a Fender Twin Reverb ('65), which is loved by guitarists in various genres.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "fender-blackface",
+    "group": "clean-american",
+    "gain": 0,
+    "voicing": [
+     "sparkle",
+     "headroom",
+     "bright"
+    ]
+   },
+   "based_on": "Fender Twin Reverb ('65)"
+  },
+  {
+   "index": 25,
+   "name": "DELUXE-R",
+   "category": "Amp",
+   "description": "This models the sound of a Fender Deluxe Reverb made in 1965.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "fender-blackface",
+    "group": "clean-american",
+    "gain": 1,
+    "voicing": [
+     "sparkle",
+     "warm"
+    ]
+   },
+   "based_on": "Fender Deluxe Reverb (1965)"
+  },
+  {
+   "index": 26,
+   "name": "FD VIBRO",
+   "category": "Amp",
+   "description": "Modeled sound of a '63 Fender Vibroverb.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "fender-brownface",
+    "group": "clean-american",
+    "gain": 1,
+    "voicing": [
+     "warm",
+     "vintage"
+    ]
+   },
+   "based_on": "Fender Vibroverb ('63)"
+  },
+  {
+   "index": 27,
+   "name": "US BLUES",
+   "category": "Amp",
+   "description": "Crunch sound of a Fender Tweed Bassman.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "fender-tweed",
+    "group": "crunch-vintage-american",
+    "gain": 2,
+    "voicing": [
+     "warm",
+     "loose",
+     "vintage"
+    ]
+   },
+   "based_on": "Fender Tweed Bassman"
+  },
+  {
+   "index": 28,
+   "name": "VX COMBO",
+   "category": "Amp",
+   "description": "Modeled sound of a British combo amplifier representing the 1960s Liverpool sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "vox-ac",
+    "group": "chime-class-a",
+    "gain": 1,
+    "voicing": [
+     "chime",
+     "bright"
+    ]
+   },
+   "based_on": "VOX AC30 (Top Boost)"
+  },
+  {
+   "index": 29,
+   "name": "VX JMI",
+   "category": "Amp",
+   "description": "This simulates the sound of an early model of a class-A British combo amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "vox-ac",
+    "group": "chime-class-a",
+    "gain": 1,
+    "voicing": [
+     "chime",
+     "vintage"
+    ]
+   },
+   "based_on": "early VOX AC30 (JMI)"
+  },
+  {
+   "index": 30,
+   "name": "BG CRUNCH",
+   "category": "Amp",
+   "description": "Crunch sound of a Mesa Boogie MkIII combo amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "mesa-mark",
+    "group": "hot-rod",
+    "gain": 2,
+    "voicing": [
+     "mid-forward",
+     "tight"
+    ]
+   },
+   "based_on": "Mesa/Boogie Mark III"
+  },
+  {
+   "index": 31,
+   "name": "MATCH 30",
+   "category": "Amp",
+   "description": "Modeled sound of a DC-30 (channel 1), the Matchless flagship combo amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "matchless",
+    "group": "chime-class-a",
+    "gain": 1,
+    "voicing": [
+     "chime",
+     "full"
+    ]
+   },
+   "based_on": "Matchless DC-30 (channel 1)"
+  },
+  {
+   "index": 32,
+   "name": "CAR DRIVE",
+   "category": "Amp",
+   "description": "This models the sound of a Carr Mercury high-end small combo amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "carr",
+    "group": "clean-boutique",
+    "gain": 1,
+    "voicing": [
+     "warm",
+     "headroom"
+    ]
+   },
+   "based_on": "Carr Mercury"
+  },
+  {
+   "index": 33,
+   "name": "TW ROCK",
+   "category": "Amp",
+   "description": "This crunch sound uses the drive channel of a Two Rock Emerald 50, an American boutique amplifier.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "two-rock",
+    "group": "smooth-boutique",
+    "gain": 2,
+    "voicing": [
+     "smooth",
+     "full"
+    ]
+   },
+   "based_on": "Two-Rock Emerald 50 (drive channel)"
+  },
+  {
+   "index": 34,
+   "name": "TONE CITY",
+   "category": "Amp",
+   "description": "This models the sound of a Sound City 50 Plus Mark 2, a legendary British amplifier.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "sound-city",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "raw",
+     "full"
+    ]
+   },
+   "based_on": "Sound City 50 Plus Mark 2"
+  },
+  {
+   "index": 35,
+   "name": "HW STACK",
+   "category": "Amp",
+   "description": "Modeled sound of the legendary Hiwatt Custom 100 all-tube amplifier from the UK.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "hiwatt",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "full",
+     "headroom"
+    ]
+   },
+   "based_on": "Hiwatt Custom 100"
+  },
+  {
+   "index": 36,
+   "name": "TANGERINE",
+   "category": "Amp",
+   "description": "This models the Orange Graphic 120 with its unique design and sound.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "orange",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "thick",
+     "mid-forward"
+    ]
+   },
+   "based_on": "Orange Graphic 120"
+  },
+  {
+   "index": 37,
+   "name": "B-BREAKER",
+   "category": "Amp",
+   "description": "This models the sound of a Marshall 1962 Bluesbreaker combo amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "marshall-bluesbreaker",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "warm",
+     "vintage"
+    ]
+   },
+   "based_on": "Marshall 1962 Bluesbreaker"
+  },
+  {
+   "index": 38,
+   "name": "MS CRUNCH",
+   "category": "Amp",
+   "description": "The crunch sound of the Marshall 1959 that has given birth to many legends.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "marshall-plexi",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "mid-forward",
+     "raw"
+    ]
+   },
+   "based_on": "Marshall 1959"
+  },
+  {
+   "index": 39,
+   "name": "MS 1959",
+   "category": "Amp",
+   "description": "This models the sound of a Marshall 1959 Plexi made in 1969.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "marshall-plexi",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "mid-forward",
+     "vintage"
+    ]
+   },
+   "based_on": "Marshall 1959 Plexi (1969)"
+  },
+  {
+   "index": 40,
+   "name": "MS DRIVE",
+   "category": "Amp",
+   "description": "The high gain sound of a JCM2000 Marshall stack amp.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "marshall-jcm2000",
+    "group": "hot-rod",
+    "gain": 3,
+    "voicing": [
+     "mid-forward",
+     "aggressive"
+    ]
+   },
+   "based_on": "Marshall JCM2000"
+  },
+  {
+   "index": 41,
+   "name": "BGN DRIVE",
+   "category": "Amp",
+   "description": "This simulates the lead sound from channel 3 of a Bogner Ecstasy.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "bogner-ecstasy",
+    "group": "high-gain-modern",
+    "gain": 3,
+    "voicing": [
+     "smooth",
+     "saturated"
+    ]
+   },
+   "based_on": "Bogner Ecstasy (channel 3)"
+  },
+  {
+   "index": 42,
+   "name": "BG DRIVE",
+   "category": "Amp",
+   "description": "The high gain sound of the Mesa Boogie Dual Rectifier red channel (Vintage mode).",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "mesa-rectifier",
+    "group": "high-gain-modern",
+    "gain": 4,
+    "voicing": [
+     "tight",
+     "scooped",
+     "aggressive"
+    ]
+   },
+   "based_on": "Mesa/Boogie Dual Rectifier (red channel)"
+  },
+  {
+   "index": 43,
+   "name": "DZ DRIVE",
+   "category": "Amp",
+   "description": "The 3-channel high gain sound of a Diezel Herbert, which is a handmade German guitar amplifier that allows control of three independent channels.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "diezel",
+    "group": "high-gain-modern",
+    "gain": 4,
+    "voicing": [
+     "tight",
+     "saturated"
+    ]
+   },
+   "based_on": "Diezel Herbert"
+  },
+  {
+   "index": 44,
+   "name": "ALIEN",
+   "category": "Amp",
+   "description": "This simulates the high-gain sound of the Engl Invader, which features a powerful low-end.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "engl",
+    "group": "high-gain-modern",
+    "gain": 4,
+    "voicing": [
+     "tight",
+     "aggressive"
+    ]
+   },
+   "based_on": "ENGL Invader"
+  },
+  {
+   "index": 45,
+   "name": "REVO-1",
+   "category": "Amp",
+   "description": "This simulates the high-gain sound of a Krank Revolution 1 Plus.",
+   "params": [
+    {
+     "name": "Gain",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tube",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Trebl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Middl",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Bass",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Prese",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "CAB",
+     "range": "See Table 1",
+     "pedal": false
+    },
+    {
+     "name": "OUT",
+     "range": "See Table 2",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "amp",
+    "family": "krank",
+    "group": "high-gain-modern",
+    "gain": 4,
+    "voicing": [
+     "scooped",
+     "aggressive"
+    ]
+   },
+   "based_on": "Krank Revolution 1 Plus"
+  },
+  {
+   "index": 46,
+   "name": "Tremolo",
+   "category": "Modulation/SFX",
+   "description": "This effect varies the volume at a regular rate.",
+   "params": [
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "tremolo",
+    "family": "tremolo"
+   }
+  },
+  {
+   "index": 47,
+   "name": "Slicer",
+   "category": "Modulation/SFX",
+   "description": "This effect creates a rhythmical sound by continuously slicing the input.",
+   "params": [
+    {
+     "name": "PTTRN",
+     "range": "1~20",
+     "pedal": false
+    },
+    {
+     "name": "Speed",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "THRSH",
+     "range": "0~50",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "tremolo",
+    "family": "slicer"
+   }
+  },
+  {
+   "index": 48,
+   "name": "Phaser",
+   "category": "Modulation/SFX",
+   "description": "This effect adds a phasing variation to the sound.",
+   "params": [
+    {
+     "name": "Rate",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Color",
+     "range": "4 STG,8 STG,inv 4,inv 8",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "phaser",
+    "family": "phaser"
+   }
+  },
+  {
+   "index": 49,
+   "name": "Vibrato",
+   "category": "Modulation/SFX",
+   "description": "This effect automatically adds vibrato.",
+   "params": [
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Rate",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "vibrato",
+    "family": "vibrato"
+   }
+  },
+  {
+   "index": 50,
+   "name": "TheVibe",
+   "category": "Modulation/SFX",
+   "description": "This vibe sound features unique undulations.",
+   "params": [
+    {
+     "name": "Speed",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Bias",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Wave",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mode",
+     "range": "VIBRT,CHORS",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "univibe",
+    "family": "univibe"
+   },
+   "based_on": "Shin-ei Uni-Vibe"
+  },
+  {
+   "index": 51,
+   "name": "Detune",
+   "category": "Modulation/SFX",
+   "description": "By mixing an effect sound that is slightly pitch-shifted with the original sound, this effect type has a chorus effect without much sense of modulation.",
+   "params": [
+    {
+     "name": "Cent",
+     "range": "-25~25",
+     "pedal": false
+    },
+    {
+     "name": "PreD",
+     "range": "0~50",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "detune",
+    "family": "detune"
+   }
+  },
+  {
+   "index": 52,
+   "name": "StereoCho",
+   "category": "Modulation/SFX",
+   "description": "This is a stereo chorus with a clear tone.",
+   "params": [
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "chorus",
+    "family": "stereo-chorus"
+   }
+  },
+  {
+   "index": 53,
+   "name": "SuperCho",
+   "category": "Modulation/SFX",
+   "description": "This models the sound of a BOSS CH-1 SUPER CHORUS.",
+   "params": [
+    {
+     "name": "E.LVL",
+     "range": "0~120",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "EQ",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Mode",
+     "range": "MONO,STR",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "chorus",
+    "family": "boss-ch1"
+   },
+   "based_on": "BOSS CH-1 Super Chorus"
+  },
+  {
+   "index": 54,
+   "name": "CoronaTri",
+   "category": "Modulation/SFX",
+   "description": "This is a model of tc electronic's CORONA Tri-Chorus.",
+   "params": [
+    {
+     "name": "SPEED",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "DEPTH",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "FxLVL",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "TONE",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "DRY",
+     "range": "OFF/ON",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "chorus",
+    "family": "tc-corona"
+   },
+   "based_on": "TC Electronic Corona Tri-Chorus"
+  },
+  {
+   "index": 55,
+   "name": "Flanger",
+   "category": "Modulation/SFX",
+   "description": "This is a jet sound like an ADA Flanger.",
+   "params": [
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Reso",
+     "range": "-10~10",
+     "pedal": true
+    },
+    {
+     "name": "PreD",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "flanger",
+    "family": "flanger"
+   },
+   "based_on": "A/DA Flanger"
+  },
+  {
+   "index": 56,
+   "name": "Octave",
+   "category": "Modulation/SFX",
+   "description": "This effect adds sound one octave and two octaves below the original sound.",
+   "params": [
+    {
+     "name": "Oct1",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Oct2",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Dry",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Chara",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "octave",
+    "family": "sub-octave"
+   }
+  },
+  {
+   "index": 57,
+   "name": "PitchSHFT",
+   "category": "Modulation/SFX",
+   "description": "This effect shifts the pitch up or down.",
+   "params": [
+    {
+     "name": "Shift",
+     "range": "-12~12,24",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Fine",
+     "range": "-25~25",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "pitch-shift",
+    "family": "pitch-shift"
+   }
+  },
+  {
+   "index": 58,
+   "name": "MonoPitch",
+   "category": "Modulation/SFX",
+   "description": "This is a pitch shifter with little sound variance for monophonic (single note) playing.",
+   "params": [
+    {
+     "name": "Shift",
+     "range": "-12~12,24",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Fine",
+     "range": "-25~25",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "pitch-shift",
+    "family": "pitch-shift"
+   }
+  },
+  {
+   "index": 59,
+   "name": "HPS",
+   "category": "Modulation/SFX",
+   "description": "This intelligent pitch shifter outputs the effect sound with the pitch shifted according to scale and key settings.",
+   "params": [
+    {
+     "name": "Scale",
+     "range": "-6,-5,-4,-3,-m,m,3,4,5,6",
+     "pedal": false
+    },
+    {
+     "name": "Key",
+     "range": "C,C#,D,D#,E,F,F#,G,G#,A,A#,B",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "harmonizer",
+    "family": "harmonizer"
+   }
+  },
+  {
+   "index": 60,
+   "name": "RingMod",
+   "category": "Modulation/SFX",
+   "description": "This effect produces a metallic ringing sound. Adjusting the \"Freq\" parameter results in a drastic change of sound character.",
+   "params": [
+    {
+     "name": "Freq",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "ring-mod",
+    "family": "ring-mod"
+   }
+  },
+  {
+   "index": 61,
+   "name": "Rt Closet",
+   "category": "Modulation/SFX",
+   "description": "Simulates a rotary speaker.",
+   "params": [
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mode",
+     "range": "Slow,Fast",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Drive",
+     "range": "0~100",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "rotary",
+    "family": "leslie"
+   }
+  },
+  {
+   "index": 62,
+   "name": "Delay",
+   "category": "Delay/Reverb",
+   "description": "This long delay has a maximum length of 4000 ms.",
+   "params": [
+    {
+     "name": "Time",
+     "range": "1~4000",
+     "pedal": false
+    },
+    {
+     "name": "F. B",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "HiDMP",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "P-P",
+     "range": "MONO,P-P",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "digital"
+   }
+  },
+  {
+   "index": 63,
+   "name": "CarbonDly",
+   "category": "Delay/Reverb",
+   "description": "This analog delay sound is a model of the MXR Carbon Copy.",
+   "params": [
+    {
+     "name": "DELAY",
+     "range": "19~581",
+     "pedal": true
+    },
+    {
+     "name": "REGEN",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "MIX",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "MOD",
+     "range": "OFF/ON",
+     "pedal": false
+    },
+    {
+     "name": "WIDTH",
+     "range": "0~50",
+     "pedal": false
+    },
+    {
+     "name": "SPEED",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "analog"
+   },
+   "based_on": "MXR Carbon Copy"
+  },
+  {
+   "index": 64,
+   "name": "TapeEcho",
+   "category": "Delay/Reverb",
+   "description": "This effect simulates a tape echo. Changing the \"Time\" parameter changes the pitch of the echoes.",
+   "params": [
+    {
+     "name": "Time",
+     "range": "1~2000",
+     "pedal": true
+    },
+    {
+     "name": "F. B",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "HiDMP",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "tape"
+   }
+  },
+  {
+   "index": 65,
+   "name": "ReverseDL",
+   "category": "Delay/Reverb",
+   "description": "This reverse delay is a long delay with a maximum length of 2000 ms.",
+   "params": [
+    {
+     "name": "Time",
+     "range": "10~2000",
+     "pedal": false
+    },
+    {
+     "name": "F. B",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Bal",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "HiDMP",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "reverse"
+   }
+  },
+  {
+   "index": 66,
+   "name": "FilterDly",
+   "category": "Delay/Reverb",
+   "description": "This effect filters a delayed sound.",
+   "params": [
+    {
+     "name": "Time",
+     "range": "1~2000",
+     "pedal": false
+    },
+    {
+     "name": "F. B",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Reso",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "filter-delay"
+   }
+  },
+  {
+   "index": 67,
+   "name": "StereoDly",
+   "category": "Delay/Reverb",
+   "description": "This stereo delay allows the left and right delay times to be set separately.",
+   "params": [
+    {
+     "name": "TimeL",
+     "range": "1~2000",
+     "pedal": false
+    },
+    {
+     "name": "TimeR",
+     "range": "1~2000",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "LchFB",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "RchFB",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "LchLv",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "RchLv",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "delay",
+    "family": "dual"
+   }
+  },
+  {
+   "index": 68,
+   "name": "HD Hall",
+   "category": "Delay/Reverb",
+   "description": "This is a dense hall reverb.",
+   "params": [
+    {
+     "name": "PreD",
+     "range": "1~200",
+     "pedal": false
+    },
+    {
+     "name": "Decay",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "LoDMP",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "HiDMP",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "hall"
+   }
+  },
+  {
+   "index": 69,
+   "name": "Hall",
+   "category": "Delay/Reverb",
+   "description": "This reverb effect simulates the acoustics of a concert hall.",
+   "params": [
+    {
+     "name": "Decay",
+     "range": "1~30",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "PreD",
+     "range": "1~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "hall"
+   }
+  },
+  {
+   "index": 70,
+   "name": "Room",
+   "category": "Delay/Reverb",
+   "description": "This reverb effect simulates the acoustics of a room.",
+   "params": [
+    {
+     "name": "Decay",
+     "range": "1~30",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "PreD",
+     "range": "1~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "room"
+   }
+  },
+  {
+   "index": 71,
+   "name": "Plate",
+   "category": "Delay/Reverb",
+   "description": "This simulates a plate reverb.",
+   "params": [
+    {
+     "name": "PreD",
+     "range": "1~200",
+     "pedal": false
+    },
+    {
+     "name": "Decay",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Color",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "LoDMP",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "HiDMP",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "plate"
+   }
+  },
+  {
+   "index": 72,
+   "name": "Spring63",
+   "category": "Delay/Reverb",
+   "description": "This spring reverb sound is modeled on a '63 Fender Reverb.",
+   "params": [
+    {
+     "name": "DWELL",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "MIXER",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "TONE",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "LEVEL",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "spring"
+   },
+   "based_on": "Fender Reverb unit ('63)"
+  },
+  {
+   "index": 73,
+   "name": "Air",
+   "category": "Delay/Reverb",
+   "description": "This effect reproduces the ambience of a room, to create spatial depth.",
+   "params": [
+    {
+     "name": "Size",
+     "range": "1~100",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Ref",
+     "range": "0~10",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "room"
+   }
+  },
+  {
+   "index": 74,
+   "name": "ModReverb",
+   "category": "Delay/Reverb",
+   "description": "This reverb generates fluctuating echoes.",
+   "params": [
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": false
+    },
+    {
+     "name": "Decay",
+     "range": "1~30",
+     "pedal": true
+    },
+    {
+     "name": "Mix",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Rate",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "PreD",
+     "range": "1~100",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "modulated"
+   }
+  },
+  {
+   "index": 75,
+   "name": "ParticleR",
+   "category": "Delay/Reverb",
+   "description": "This unique complex reverb effect models the LINE6 M9 Particle Verb.",
+   "params": [
+    {
+     "name": "DWELL",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "GAIN",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "MODE",
+     "range": "STBL,CRTCL,HZD",
+     "pedal": false
+    },
+    {
+     "name": "MIX",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "MONO",
+     "range": "OFF/ON",
+     "pedal": false
+    },
+    {
+     "name": "Tail",
+     "range": "OFF/ON",
+     "pedal": false
+    }
+   ],
+   "tags": {
+    "type": "reverb",
+    "family": "ambient"
+   },
+   "based_on": "Line 6 M9 Particle Verb"
+  },
+  {
+   "index": 76,
+   "name": "PedalVx",
+   "category": "Pedal",
+   "description": "This simulates a vintage british wah pedal.",
+   "params": [
+    {
+     "name": "Freq",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "DryMX",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "wah",
+    "family": "vox-wah"
+   },
+   "based_on": "vintage British wah"
+  },
+  {
+   "index": 77,
+   "name": "PedalCry",
+   "category": "Pedal",
+   "description": "This simulates a vintage CRYBABY wah pedal.",
+   "params": [
+    {
+     "name": "Freq",
+     "range": "1~50",
+     "pedal": true
+    },
+    {
+     "name": "DryMX",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "wah",
+    "family": "crybaby"
+   },
+   "based_on": "Dunlop Cry Baby"
+  },
+  {
+   "index": 78,
+   "name": "WAH100",
+   "category": "Pedal",
+   "description": "Simulates an Ibanez wah pedal.",
+   "params": [
+    {
+     "name": "Freq",
+     "range": "0~50",
+     "pedal": true
+    },
+    {
+     "name": "Depth",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "wah",
+    "family": "ibanez-wah"
+   },
+   "based_on": "Ibanez wah"
+  },
+  {
+   "index": 79,
+   "name": "PDL Pitch",
+   "category": "Pedal",
+   "description": "Use an expression pedal to change the pitch in real time with this effect.",
+   "params": [
+    {
+     "name": "Color",
+     "range": "1~9(See Table 4)",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Bend",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mode",
+     "range": "Up,Down",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "pitch-shift",
+    "family": "whammy"
+   }
+  },
+  {
+   "index": 80,
+   "name": "PDL MnPit",
+   "category": "Pedal",
+   "description": "This is a pitch shifter specially for monophonic sound (single-note playing), which allows the pitch to be shifted in real time with the expression pedal.",
+   "params": [
+    {
+     "name": "Color",
+     "range": "1~9(See Table 4)",
+     "pedal": false
+    },
+    {
+     "name": "Tone",
+     "range": "0~10",
+     "pedal": false
+    },
+    {
+     "name": "Bend",
+     "range": "0~100",
+     "pedal": true
+    },
+    {
+     "name": "Mode",
+     "range": "Up,Down",
+     "pedal": false
+    },
+    {
+     "name": "Level",
+     "range": "0~150",
+     "pedal": true
+    }
+   ],
+   "tags": {
+    "type": "pitch-shift",
+    "family": "whammy"
+   }
+  }
+ ],
+ "tables": {
+  "cab": [
+   {
+    "name": "FD COMBO 2x12",
+    "size": "2x12",
+    "description": "Fender Twin Reverb ('65) cabinet with 2x12-inch Jensen speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "fender-blackface",
+     "group": "cab-american",
+     "size": "2x12"
+    }
+   },
+   {
+    "name": "DLX-R 1x12",
+    "size": "1x12",
+    "description": "Fender Deluxe Reverb cabinet with 1x12-inch Jensen speaker.",
+    "tags": {
+     "type": "cab",
+     "family": "fender-blackface",
+     "group": "cab-american",
+     "size": "1x12"
+    }
+   },
+   {
+    "name": "FD VIBRO 2x10",
+    "size": "2x10",
+    "description": "Fender Vibroverb ('63) cabinet with 2x10-inch Jensen speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "fender-brownface",
+     "group": "cab-american",
+     "size": "2x10"
+    }
+   },
+   {
+    "name": "US BLUES 4x10",
+    "size": "4x10",
+    "description": "Fender Tweed Bassman cabinet with 4x10-inch Jensen speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "fender-tweed",
+     "group": "cab-american",
+     "size": "4x10"
+    }
+   },
+   {
+    "name": "VX COMBO 2x12",
+    "size": "2x12",
+    "description": "British combo amp cabinet with 2x12-inch Celestion Alnico speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "vox-ac",
+     "group": "cab-class-a",
+     "size": "2x12"
+    }
+   },
+   {
+    "name": "VX JMI 2x12",
+    "size": "2x12",
+    "description": "Early model British combo amp cabinet with 2x12-inch Celestion Alnico speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "vox-ac",
+     "group": "cab-class-a",
+     "size": "2x12"
+    }
+   },
+   {
+    "name": "BG CRUNCH 1x12",
+    "size": "1x12",
+    "description": "Mesa Boogie MkIII cabinet with 1x12-inch Electro Voice speaker.",
+    "tags": {
+     "type": "cab",
+     "family": "mesa-mark",
+     "group": "cab-american",
+     "size": "1x12"
+    }
+   },
+   {
+    "name": "MATCH 30 2x12",
+    "size": "2x12",
+    "description": "Matchless DC30 cabinet with 2x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "matchless",
+     "group": "cab-class-a",
+     "size": "2x12"
+    }
+   },
+   {
+    "name": "CAR DRIVE 1x12",
+    "size": "1x12",
+    "description": "Carr Mercury cabinet with 1x12-inch Eminence speaker.",
+    "tags": {
+     "type": "cab",
+     "family": "carr",
+     "group": "cab-boutique",
+     "size": "1x12"
+    }
+   },
+   {
+    "name": "TW ROCK 1x12",
+    "size": "1x12",
+    "description": "Two Rock Emerald 50 cabinet with 1x12-inch Fane speaker.",
+    "tags": {
+     "type": "cab",
+     "family": "two-rock",
+     "group": "cab-boutique",
+     "size": "1x12"
+    }
+   },
+   {
+    "name": "HW STACK 4x12",
+    "size": "4x12",
+    "description": "Hiwatt Custom 100 cabinet with 4x12-inch Fane speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "hiwatt",
+     "group": "cab-british",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "TANGERINE 4x12",
+    "size": "4x12",
+    "description": "Orange Graphic 120 cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "orange",
+     "group": "cab-british",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "B-BRKR 2x12",
+    "size": "2x12",
+    "description": "Marshall Bluesbreaker cabinet with 2x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "marshall-bluesbreaker",
+     "group": "cab-british",
+     "size": "2x12"
+    }
+   },
+   {
+    "name": "MS CRUNCH 4x12",
+    "size": "4x12",
+    "description": "Marshall 1959 cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "marshall-plexi",
+     "group": "cab-british",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "MS 1959 4x12",
+    "size": "4x12",
+    "description": "Marshall 1959 B cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "marshall-plexi",
+     "group": "cab-british",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "MS DRIVE 4x12",
+    "size": "4x12",
+    "description": "Marshall JCM2000 cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "marshall-jcm2000",
+     "group": "cab-british",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "BGN DRIVE 4x12",
+    "size": "4x12",
+    "description": "Bogner Ecstasy cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "bogner-ecstasy",
+     "group": "cab-high-gain",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "BG DRIVE 4x12",
+    "size": "4x12",
+    "description": "Mesa Boogie Dual Rectifier cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "DZ DRIVE 4x12",
+    "size": "4x12",
+    "description": "Diezel Herbert cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "diezel",
+     "group": "cab-high-gain",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "ALIEN 4x12",
+    "size": "4x12",
+    "description": "Engl Invader cabinet with 4x12-inch Celestion speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "engl",
+     "group": "cab-high-gain",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "REVO-1 4x12",
+    "size": "4x12",
+    "description": "Krank Revolution 1 Plus cabinet with 4x12-inch Eminence speakers.",
+    "tags": {
+     "type": "cab",
+     "family": "krank",
+     "group": "cab-high-gain",
+     "size": "4x12"
+    }
+   },
+   {
+    "name": "OFF",
+    "size": null,
+    "description": "No cabinet."
+   }
+  ],
+  "out": [
+   "LINE",
+   "COMBO FRONT",
+   "STACK FRONT",
+   "COMBO POWER AMP",
+   "STACK POWER AMP"
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "recipe_version": 1,
+ "name": "Gospel Jazz Clean",
+ "description": "Warm, round clean for gospel chords and George Benson-style rhythm: neck pickup, rolled-off top, light compression, a touch of chorus and a small plate.",
+ "intent": {
+  "styles": ["gospel", "jazz", "r&b"],
+  "role": "rhythm",
+  "references": [{"artist": "George Benson", "aspect": "warm, round rhythm clean"}],
+  "dynamics": "Clean at every picking strength; the compressor keeps chord stabs even."
+ },
+ "guitar": {"profile": "squier-tele-affinity", "pickup": "neck"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 68},
+ "chain": [
+  {"id": "comp", "type": "compressor", "importance": "supporting",
+   "match": {"voicing": ["transparent"]},
+   "settings": {"sustain": 40, "attack": 50, "level": 55},
+   "why": "Evens out chord stabs and sixteenth-note rhythm parts."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["warm", "headroom"]},
+   "settings": {"gain": 30, "bass": 55, "mid": 50, "treble": 40, "presence": 35, "master": 60, "bright": false},
+   "why": "Lots of headroom, with the top rolled off for a round jazz tone."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "ribbon", "mic_position": "cone", "low_cut_hz": 80, "high_cut_hz": 6000},
+   "why": "A ribbon mic off-axis softens the Tele's edge."},
+  {"id": "chorus", "type": "chorus", "importance": "optional",
+   "match": {"voicing": ["warm"]},
+   "settings": {"rate": 25, "depth": 30, "mix": 30},
+   "why": "A slow, light chorus adds width to extended chords."},
+  {"id": "reverb", "type": "reverb", "importance": "supporting",
+   "match": {"family": "plate"},
+   "settings": {"decay": 35, "mix": 15, "high_damp": 50, "trails": true},
+   "why": "A small plate gives air without blurring fast changes."}
+ ],
+ "controls": [
+  {"id": "ctrl-chorus", "label": "Chorus", "input": "switch", "actions": [{"block": "chorus", "toggle": true}]}
+ ],
+ "notes": "Roll the Tele's tone knob to about 6 and pick with the flesh of the thumb for the roundest attack."
+}

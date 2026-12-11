@@ -1,0 +1,71 @@
+{
+ "about": "Guitar profiles. Recipe settings are written for the reference pickup below; guitars/profile.py adapts a recipe to the guitar and pickup it names. Output levels and EQ corrections are starting estimates from the pickup types, meant to be tuned by ear (roadmap #13 quick fixes).",
+ "reference": {
+  "description": "Medium-output passive humbucker (PAF-style, about 8 kOhm)",
+  "output_db": 0
+ },
+ "rules": {
+  "gain_points_per_db": 2,
+  "gain_points_per_db_note": "Heuristic: 1 dB hotter pickup is treated like turning gain-stage knobs down 2 points (0-100 scale). Applied to the gain of drives and amps.",
+  "gate_points_by_noise": {"low": -10, "medium": 0, "high": 10}
+ },
+ "guitars": {
+  "squier-tele-affinity": {
+   "name": "Squier Affinity Telecaster (butterscotch, maple neck)",
+   "owner_note": "User's own guitar",
+   "pickups": {"neck": "ceramic single-coil", "bridge": "ceramic single-coil"},
+   "default_pickup": "bridge",
+   "positions": {
+    "bridge": {"output_db": -3, "voicing": ["bright"], "noise": "high",
+     "eq": [{"freq_hz": 3500, "gain_db": -2}, {"freq_hz": 200, "gain_db": 1}],
+     "why": "Tele bridge spike: tame the ice-pick around 3.5 kHz, add a little body."},
+    "neck+bridge": {"output_db": -4, "voicing": ["sparkle"], "noise": "medium",
+     "eq": [{"freq_hz": 3000, "gain_db": -1}],
+     "why": "Hum-cancelling middle position is already balanced; slight top trim."},
+    "neck": {"output_db": -5, "voicing": ["warm"], "noise": "high",
+     "eq": [{"freq_hz": 250, "gain_db": -1}, {"freq_hz": 2500, "gain_db": 1.5}],
+     "why": "Tele neck can be woolly: less low-mid, more definition."}
+   }
+  },
+  "strat-mex-pickups": {
+   "name": "Stratocaster (maple neck) with Mexican-Strat pickups",
+   "owner_note": "User's own guitar. Pickups assumed to be Fender Player-series Alnico 5 single-coils; adjust if they are a different set.",
+   "pickups": {"neck": "alnico single-coil", "middle": "alnico single-coil", "bridge": "alnico single-coil"},
+   "default_pickup": "middle+bridge",
+   "positions": {
+    "bridge": {"output_db": -4, "voicing": ["bright"], "noise": "high",
+     "eq": [{"freq_hz": 3000, "gain_db": -2.5}, {"freq_hz": 150, "gain_db": 1.5}],
+     "why": "Strat bridge is thin and harsh: cut the bite, add low end."},
+    "middle+bridge": {"output_db": -6, "voicing": ["sparkle"], "noise": "medium",
+     "eq": [{"freq_hz": 800, "gain_db": 1}],
+     "why": "Quacky in-between sound; a touch of mids keeps it in the mix."},
+    "middle": {"output_db": -4, "voicing": ["full"], "noise": "high",
+     "eq": [],
+     "why": "Balanced; no correction."},
+    "neck+middle": {"output_db": -6, "voicing": ["sparkle", "warm"], "noise": "medium",
+     "eq": [{"freq_hz": 800, "gain_db": 1}],
+     "why": "Glassy in-between sound; a touch of mids keeps it in the mix."},
+    "neck": {"output_db": -4, "voicing": ["warm"], "noise": "high",
+     "eq": [{"freq_hz": 200, "gain_db": -1}],
+     "why": "Round neck tone; slight low trim keeps chords clear."}
+   }
+  },
+  "jackson-ke3-emg": {
+   "name": "Jackson MIJ KE3 Pro with EMG 81 (bridge) / 85 (neck)",
+   "owner_note": "User's own guitar. Active pickups: much hotter and quieter than passive ones.",
+   "pickups": {"neck": "EMG 85, active", "bridge": "EMG 81, active"},
+   "default_pickup": "bridge",
+   "positions": {
+    "bridge": {"output_db": 6, "voicing": ["tight", "compressed", "bright"], "noise": "low",
+     "eq": [{"freq_hz": 2500, "gain_db": -1}],
+     "why": "EMG 81 is hot and already compressed; less gain needed, slight upper-mid trim."},
+    "neck+bridge": {"output_db": 5, "voicing": ["full"], "noise": "low",
+     "eq": [],
+     "why": "Both actives together; just the level difference."},
+    "neck": {"output_db": 5, "voicing": ["warm", "full"], "noise": "low",
+     "eq": [{"freq_hz": 200, "gain_db": -1.5}],
+     "why": "EMG 85 is fat; trim lows so leads don't get boomy."}
+   }
+  }
+ }
+}

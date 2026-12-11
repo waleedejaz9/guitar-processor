@@ -1,0 +1,135 @@
+{
+ "recipe_version": 1,
+ "name": "Worship Crunch Build",
+ "description": "Big rhythm for the bridge and final chorus: a plexi-style crunch, pushed by a mid-forward overdrive on CTRL, with a short delay and room.",
+ "intent": {
+  "styles": [
+   "worship",
+   "rock"
+  ],
+  "role": "rhythm",
+  "dynamics": "Crunch on its own for driving eighths; CTRL adds the overdrive for the loudest section."
+ },
+ "guitar": {
+  "profile": "squier-tele-affinity",
+  "pickup": "bridge"
+ },
+ "tempo": {
+  "bpm": 120,
+  "source": "default"
+ },
+ "output": {
+  "level": 72
+ },
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "optional",
+   "settings": {
+    "threshold": 30
+   },
+   "why": "Keeps the Tele's single-coil hum out of the stops."
+  },
+  {
+   "id": "drive",
+   "type": "overdrive",
+   "enabled": false,
+   "importance": "supporting",
+   "match": {
+    "family": "tube-screamer",
+    "gain": 2,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "settings": {
+    "gain": 25,
+    "tone": 50,
+    "level": 65
+   },
+   "why": "Tightens the low end and pushes the amp harder for the big moments."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "family": "marshall-plexi",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "settings": {
+    "gain": 50,
+    "bass": 45,
+    "mid": 60,
+    "treble": 55,
+    "presence": 50,
+    "master": 55
+   },
+   "why": "Classic British crunch that stays clear on open chords."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "supporting",
+   "match": {
+    "group": "cab-british",
+    "size": "4x12"
+   },
+   "settings": {
+    "mic": "dynamic",
+    "mic_position": "cap-edge",
+    "low_cut_hz": 90,
+    "high_cut_hz": 7000
+   },
+   "why": "A 4x12 for weight under the crunch."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "optional",
+   "match": {
+    "family": "analog"
+   },
+   "settings": {
+    "division": "1/8",
+    "feedback": 20,
+    "mix": 15,
+    "trails": true
+   },
+   "why": "A short eighth-note echo that thickens strummed eighths."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {
+    "family": "room"
+   },
+   "settings": {
+    "decay": 35,
+    "mix": 18,
+    "trails": true
+   },
+   "why": "Just enough room to sound live."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-drive",
+   "label": "Big chorus",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "drive",
+     "toggle": true
+    }
+   ]
+  }
+ ],
+ "notes": "Use the Tele's volume knob at 7-8 for the build and roll it up for the last chorus."
+}

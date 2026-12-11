@@ -1,0 +1,40 @@
+{
+ "recipe_version": 1,
+ "name": "Worship Shimmer Swells",
+ "description": "Pads and swells: an auto-swell removes the pick attack, then a long delay and a shimmer reverb turn chords into a wash. The pedal brings the shimmer in and out.",
+ "intent": {
+  "styles": ["worship", "ambient"],
+  "role": "ambient",
+  "references": [{"artist": "Hillsong United", "aspect": "ambient swells under worship sets"}],
+  "dynamics": "No attack: every note fades in. Play slowly and let notes overlap."
+ },
+ "guitar": {"profile": "squier-tele-affinity", "pickup": "neck"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 65},
+ "chain": [
+  {"id": "swell", "type": "auto-swell", "importance": "core",
+   "settings": {"attack": 60},
+   "why": "Fades each note in like a violin, so chords become pads."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["headroom"]},
+   "settings": {"gain": 30, "bass": 45, "mid": 50, "treble": 50, "presence": 40, "master": 55, "bright": false},
+   "why": "A plain clean base; the effects are the sound."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "condenser", "mic_position": "edge", "low_cut_hz": 120, "high_cut_hz": 6500},
+   "why": "Dark and soft so the shimmer octave isn't brittle."},
+  {"id": "delay", "type": "delay", "importance": "supporting",
+   "match": {"family": "analog"},
+   "settings": {"division": "1/4", "feedback": 45, "mix": 30, "trails": true},
+   "why": "Long, dark repeats that blur into the reverb."},
+  {"id": "reverb", "type": "reverb", "importance": "core",
+   "match": {"family": "shimmer"},
+   "settings": {"decay": 85, "mix": 45, "pre_delay_ms": 40, "high_damp": 50, "trails": true},
+   "why": "The octave-up shimmer tail is the pad."}
+ ],
+ "controls": [
+  {"id": "ctrl-swell", "label": "Swells on/off", "input": "switch", "actions": [{"block": "swell", "toggle": true}]},
+  {"id": "exp-shimmer", "label": "Shimmer amount", "input": "pedal", "actions": [{"block": "reverb", "setting": "mix", "from": 30, "to": 70}]}
+ ],
+ "notes": "Hold chords and change them slowly; switch the swell off with CTRL when you need to pick arpeggios over the pad."
+}

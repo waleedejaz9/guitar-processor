@@ -1,0 +1,81 @@
+Tele Worship
+============
+Six patches for a Sunday set on the Squier Tele: two banks, cleans on bank 1, the bigger sounds on bank 2. CTRL is the 'lift' switch on every patch; the built-in pedal sweeps delay or reverb where noted.
+Guitar: Squier Affinity Telecaster (butterscotch, maple neck)
+Tempo: 72 BPM  (tap tempo won't move the delays: Sync is left off)
+
+Layout:
+  bank 1, footswitch 1     WP Rhythm         Verses and strummed chords; CTRL = push for the chorus
+  bank 1, footswitch 2     WP Ambient        Picked arpeggios and pads; pedal = more reverb
+  bank 1, footswitch 3     WP Dotted         Dotted-eighth lines and melodies; CTRL = solo boost, pedal = more delay
+  bank 2, footswitch 1     WP Swells         Intros, outros, prayer time; volume swells into shimmer
+  bank 2, footswitch 2     WP Crunch         Bridges and big choruses; CTRL = drive on top
+  bank 2, footswitch 3     WP Gospel         Gospel/jazz chord work on the neck pickup; CTRL = chorus
+
+01 WP Rhythm  ->  01-wp-rhythm.prst  (bank 1, footswitch 1)
+   pickup: neck+bridge
+   recipe recipe/library/worship/worship-rhythm-clean.json
+   delay: 1/4 = 833 ms (was 500)
+   blocks: FX1 Comparoma 4, FX2 Pristine Boost (off), AMP Superstar Clean, CAB Black Twin 2x12, EQ Graphic EQ, DLY Sweetie, RVB Room
+   CTRL 'Chorus push' toggles FX2 (push, off at patch load)
+   by hand: cab Black Twin 2x12: mic dynamic, mic_position cap-edge, low_cut_hz 100, high_cut_hz 8000
+   by hand: patch volume 70 (location in the file not known yet)
+   checker: no problems
+
+02 WP Ambient  ->  02-wp-ambient.prst  (bank 1, footswitch 2)
+   pickup: neck
+   recipe recipe/examples/tele-worship-ambient-clean.json
+   delay: 1/8. = 625 ms (was 375)
+   blocks: FX1 Comparoma 4, FX2 Affinity Boost (off), AMP Superstar Clean, CAB Black Twin 2x12, EQ Graphic EQ, DLY Pure Eko, RVB Hall
+   CTRL 'Lead lift' toggles FX2 (lead-lift, off at patch load)
+   EXP 1 (built-in pedal) 'Reverb wash': RVB Hall Mix 25->60 (line)
+     If the built-in pedal acts as a volume pedal, press its toe switch to make it an expression pedal (where the patch stores that mode isn't known yet).
+   by hand: cab Black Twin 2x12: mic dynamic, mic_position cap-edge, low_cut_hz 90, high_cut_hz 7500
+   by hand: patch volume 70 (location in the file not known yet)
+   checker: no problems
+
+03 WP Dotted  ->  03-wp-dotted.prst  (bank 1, footswitch 3)
+   pickup: bridge
+   recipe recipe/library/worship/worship-dotted-lead.json
+   delay: 1/8. = 625 ms (was 375)
+   blocks: FX1 Affinity Boost, FX2 Micro Boost (off), AMP Voxy 30HW Norm, CAB Voxy 2x12, EQ Graphic EQ, DLY Pure Eko, RVB Hall
+   CTRL 'Solo boost' toggles FX2 (solo-boost, off at patch load)
+   EXP 1 (built-in pedal) 'Delay swell': DLY Pure Eko Mix 20->45 (line)
+     If the built-in pedal acts as a volume pedal, press its toe switch to make it an expression pedal (where the patch stores that mode isn't known yet).
+   by hand: cab Voxy 2x12: mic dynamic, mic_position cap-edge, low_cut_hz 100, high_cut_hz 7000
+   by hand: patch volume 72 (location in the file not known yet)
+   checker: no problems
+
+04 WP Swells  ->  04-wp-swells.prst  (bank 2, footswitch 1)
+   pickup: neck
+   recipe recipe/library/worship/worship-shimmer-swells.json
+   delay: 1/4 = 833 ms (was 500)
+   blocks: FX3 Sweller, AMP Superstar Clean, CAB Black Twin 2x12, EQ Graphic EQ, DLY Sweetie, RVB Shimmer
+   CTRL 'Swells on/off' toggles FX3 (swell, on at patch load)
+   EXP 1 (built-in pedal) 'Shimmer amount': RVB Shimmer Mix 30->70 (line)
+     If the built-in pedal acts as a volume pedal, press its toe switch to make it an expression pedal (where the patch stores that mode isn't known yet).
+   by hand: cab Black Twin 2x12: mic condenser, mic_position edge, low_cut_hz 120, high_cut_hz 6500
+   by hand: patch volume 65 (location in the file not known yet)
+   checker: no problems
+
+05 WP Crunch  ->  05-wp-crunch.prst  (bank 2, footswitch 2)
+   pickup: bridge
+   recipe recipe/library/worship/worship-crunch-build.json
+   delay: 1/8 = 417 ms (was 250)
+   blocks: NR Smart Gate, FX2 Green Drive (off), AMP Marshell 50, CAB UK Lead 4x12, EQ Graphic EQ, DLY Sweetie, RVB Room
+   CTRL 'Big chorus' toggles FX2 (drive, off at patch load)
+   by hand: cab UK Lead 4x12: mic dynamic, mic_position cap-edge, low_cut_hz 90, high_cut_hz 7000
+   by hand: patch volume 72 (location in the file not known yet)
+   checker: no problems
+
+06 WP Gospel  ->  06-wp-gospel.prst  (bank 2, footswitch 3)
+   pickup: neck
+   recipe recipe/library/worship/gospel-jazz-clean.json
+   blocks: FX1 Comparoma 4, AMP Superstar Clean, CAB Black Twin 2x12, EQ Graphic EQ, FX3 Grand Choruium, RVB Plate
+   CTRL 'Chorus' toggles FX3 (chorus, on at patch load)
+   by hand: cab Black Twin 2x12: mic ribbon, mic_position cone, low_cut_hz 80, high_cut_hz 6000
+   by hand: patch volume 68 (location in the file not known yet)
+   checker: no problems
+
+Pack checks:
+  - patch volume isn't written yet: after importing, play each patch at band volume and match levels by hand (each patch's 'set by hand' list has the intended value)

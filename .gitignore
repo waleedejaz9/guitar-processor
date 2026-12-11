@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/
+ir/converted/
+
+# Vendor manuals (reference only, the makers' copyright)
+/*.pdf

@@ -1,0 +1,592 @@
+{
+ "about": "IR packs for ir/suggest.py (#18). Checked 2026-12-11 against each maker's page (or a search result of it, where the note says so). Only 'free-to-share' packs may ship files with this project; none do yet. Check a pack's page before relying on a price.",
+ "checked": "2026-12-11",
+ "packs": [
+  {
+   "id": "origin-effects-ir-cab-library",
+   "name": "IR Cab Library",
+   "maker": "Origin Effects",
+   "url": "https://origineffects.com/product/ir-cab-library/",
+   "price": "free",
+   "license": "free",
+   "license_quote": "non-exclusive, non-transferable, revocable licence to download, install, and use the Software free of charge ... [You may not] Rent, lease, sell, sublicense, or distribute the Software or any part thereof.",
+   "formats": "24-bit WAV, 44.1/48/96 kHz, 200 ms; 345 files",
+   "note": "Asks for an email and acceptance of the license before downloading.",
+   "cabs": [
+    {
+     "cab": "Marshall 1960A 4x12",
+     "speakers": "Celestion G12M",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Marshall 1960B 4x12",
+     "speakers": "Celestion G12H",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Bogner 4x12",
+     "speakers": "Celestion V30",
+     "size": "4x12",
+     "family": "bogner-ecstasy",
+     "group": "cab-high-gain"
+    },
+    {
+     "cab": "Fender Twin 2x12",
+     "speakers": "JBL D120F",
+     "size": "2x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Vox AC30 2x12",
+     "speakers": "Celestion Silver Alnico",
+     "size": "2x12",
+     "family": "vox-ac",
+     "group": "cab-class-a"
+    },
+    {
+     "cab": "Fender Brown Deluxe 1x12",
+     "size": "1x12",
+     "family": "fender-brownface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Fender 5E3 Tweed Deluxe 1x12",
+     "size": "1x12",
+     "family": "fender-tweed",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Fender Tweed Princeton 1x8",
+     "size": "1x8",
+     "family": "fender-tweed",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Fender Vibrolux 2x10",
+     "size": "2x10",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Fender Pro Reverb 2x12",
+     "size": "2x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Magnatone 213 1x12",
+     "size": "1x12",
+     "group": "cab-boutique"
+    }
+   ]
+  },
+  {
+   "id": "redwirez-free-1960",
+   "name": "FREE Marshall 1960 IRs",
+   "maker": "Redwirez",
+   "url": "https://www.redwirez.com/free1960g12m25s.jsp",
+   "price": "free",
+   "license": "free",
+   "license_quote": "Please do not redistribute the pack in part or in full. ... If you want to share, then just link to this page!",
+   "formats": "Mics SM57, R121, MD421, KM84",
+   "note": "The download link is emailed after signing up for updates.",
+   "cabs": [
+    {
+     "cab": "Marshall 1960 4x12",
+     "speakers": "Celestion G12M-25 Greenback",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "gods-cab",
+   "name": "God's Cab",
+   "maker": "Wilkinson Audio",
+   "url": "https://bedroomproducersblog.com/?p=3891",
+   "price": "free",
+   "license": "unknown",
+   "license_quote": "",
+   "formats": "WAV 44.1/48/96 kHz, already 1024 samples",
+   "note": "A well-known free Mesa IR. The maker's site no longer loads and no license text was found; this links to a blog post about it.",
+   "cabs": [
+    {
+     "cab": "Mesa Oversized Rectifier 4x12",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "freesound-jesterdyne-bg412s",
+   "name": "Brutal BG412S Cabinet IRs",
+   "maker": "jesterdyne (Freesound)",
+   "url": "https://freesound.org/people/jesterdyne/packs/34071/",
+   "price": "free",
+   "license": "free-to-share",
+   "license_quote": "Creative Commons 0",
+   "formats": "WAV 24-bit 48 kHz, about 1.3 s",
+   "note": "CC0 (checked on one of its six files). A free Freesound login is needed to download. A modified Behringer cab, not a famous one.",
+   "cabs": [
+    {
+     "cab": "Behringer BG412S 4x12 (modified)",
+     "speakers": "Celestion Vintage 30 + Eminence DV77",
+     "size": "4x12",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "york-mrsh-412-t75",
+   "name": "MRSH 412 T75",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/mrsh-412-t75",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "formats": "24-bit WAV, 44.1/48/96 kHz, 500 ms",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "Marshall 1960A 4x12",
+     "speakers": "Celestion G12T-75",
+     "size": "4x12",
+     "family": "marshall-jcm800",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "york-mrsh-412-m25",
+   "name": "MRSH 412 M25",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/mrsh-412-m25",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "formats": "124 single-mic IRs + 18 mixes",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "1976 Marshall 'Checkerboard' 4x12",
+     "speakers": "Celestion G12M-25 Greenback",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "york-mes-412-os",
+   "name": "MES 412 OS-V2",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/mes-412-os-v2",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "2008 Mesa Oversized 4x12",
+     "speakers": "Celestion Vintage 30",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "york-ftwn-212-d120",
+   "name": "FTWN 212 D120",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/ftwn-212-d120",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "formats": "119 single-mic IRs + 19 mixes",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "1971 Fender Twin Reverb 2x12",
+     "speakers": "JBL D120F",
+     "size": "2x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    }
+   ]
+  },
+  {
+   "id": "york-bman-410-p10q",
+   "name": "BMAN 410 P10Q",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/bman-410-p10q",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "formats": "94 single-mic IRs + 15 mixes",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "Tweed Fender Bassman 4x10",
+     "speakers": "Jensen P10Q",
+     "size": "4x10",
+     "family": "fender-tweed",
+     "group": "cab-american"
+    }
+   ]
+  },
+  {
+   "id": "york-dxvb",
+   "name": "DXVB Verb Deluxe",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/dxvb-verb-deluxe",
+   "price": "see page",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "1966 Fender Deluxe Reverb 1x12",
+     "size": "1x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    }
+   ]
+  },
+  {
+   "id": "york-bogna-412",
+   "name": "Bogna 412",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/bogna-412",
+   "price": "$14.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "1994 Bogner Standard 4x12",
+     "speakers": "Celestion Vintage 30",
+     "size": "4x12",
+     "family": "bogner-ecstasy",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "york-hwat-412-fn50-lite",
+   "name": "HWAT 412 FN50 Lite",
+   "maker": "York Audio",
+   "url": "https://www.yorkaudio.co/product-page/hwat-412-fn50-lite",
+   "price": "$9.99",
+   "license": "paid",
+   "license_quote": "personal, non-transferable, non- exclusive license ... [may not] Reproduce, copy, distribute, resell",
+   "formats": "94 IRs",
+   "note": "Checked from a search result of the page (the site didn't load for the checker). York's license page: https://www.yorkaudio.co/faq-licensing",
+   "cabs": [
+    {
+     "cab": "Vintage Hiwatt 4x12",
+     "speakers": "Fane Purple Label 50 W",
+     "size": "4x12",
+     "family": "hiwatt",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "3sigma-cab-impulses",
+   "name": "Cab Impulses",
+   "maker": "3 Sigma Audio",
+   "url": "https://www.3sigmaaudio.com/shop/",
+   "price": "$10 per cab",
+   "license": "paid",
+   "license_quote": "Any use of materials on this web site, including reproduction, modification, distribution or republication, without the express permission from 3 Sigma Audio, is strictly prohibited.",
+   "note": "Sold one cab per pack.",
+   "cabs": [
+    {
+     "cab": "Mesa Oversized 4x12",
+     "speakers": "Celestion V30",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    },
+    {
+     "cab": "Mesa Traditional 4x12",
+     "speakers": "Celestion V30",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    },
+    {
+     "cab": "Orange PPC412",
+     "speakers": "Celestion V30",
+     "size": "4x12",
+     "family": "orange",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Marshall 1960A Lead",
+     "speakers": "Celestion T75",
+     "size": "4x12",
+     "family": "marshall-jcm800",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Marshall Basketweave 4x12",
+     "speakers": "Celestion M25",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Marshall 2551BV",
+     "speakers": "Marshall G12V",
+     "size": "4x12",
+     "family": "marshall-jcm800",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Friedman 4x12",
+     "speakers": "Celestion M25/V30",
+     "size": "4x12",
+     "family": "friedman-be",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Hiwatt SE 4x12",
+     "speakers": "Fane",
+     "size": "4x12",
+     "family": "hiwatt",
+     "group": "cab-british"
+    },
+    {
+     "cab": "Bogner Ubercab 4x12",
+     "speakers": "Celestion V30/T75",
+     "size": "4x12",
+     "family": "bogner-ecstasy",
+     "group": "cab-high-gain"
+    },
+    {
+     "cab": "Fender '65 Twin",
+     "speakers": "Jensen C12K",
+     "size": "2x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Vox AC30",
+     "speakers": "Celestion Blue",
+     "size": "2x12",
+     "family": "vox-ac",
+     "group": "cab-class-a"
+    },
+    {
+     "cab": "Zilla Fatboy 2x12",
+     "speakers": "Celestion V30",
+     "size": "2x12",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "3sigma-acoustic",
+   "name": "Acoustic Impulses",
+   "maker": "3 Sigma Audio",
+   "url": "https://www.3sigmaaudio.com/acoustic-impulses/",
+   "price": "$15 per guitar",
+   "license": "paid",
+   "license_quote": "(site footer, as for Cab Impulses)",
+   "note": "Body IRs of real acoustic guitars.",
+   "cabs": [
+    {
+     "cab": "Martin D-45 / D-28 / D-18",
+     "family": "dreadnought",
+     "group": "acoustic-body"
+    },
+    {
+     "cab": "Gibson Hummingbird",
+     "family": "gibson-hummingbird",
+     "group": "acoustic-body"
+    },
+    {
+     "cab": "Gibson SJ-200",
+     "family": "jumbo",
+     "group": "acoustic-body"
+    },
+    {
+     "cab": "Gibson J-45; Taylor 914/912/818; Guild D55/F55/D40",
+     "group": "acoustic-body"
+    }
+   ]
+  },
+  {
+   "id": "ownhammer-classic-rock-essentials",
+   "name": "Classic Rock Essentials",
+   "maker": "OwnHammer",
+   "url": "https://ownhammer.com/products/classic-rock-essentials",
+   "price": "see page",
+   "license": "paid",
+   "license_quote": "Terms of Service s.5: may not \"copy, print ... republish, display, distribute, transmit, sell\" Site content",
+   "formats": "24-bit mono WAV, 44.1/48/88.2/96 kHz",
+   "note": "Checked from a search result of the page (the site limited the checker).",
+   "cabs": [
+    {
+     "cab": "Vintage Marshall 4x12",
+     "speakers": "vintage Celestion Greenback",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "celestion-g12m-greenback-1969",
+   "name": "G12M Greenback 1969 Collection",
+   "maker": "Celestion",
+   "url": "https://www.celestionplus.com/product/g12m-greenback-1969-collection/",
+   "price": "$29.99 (single cabs $11.99)",
+   "license": "paid",
+   "license_quote": "You may not transfer a Product to someone else, whether for money, for anything else or for free.",
+   "formats": "24-bit WAV, 44.1/48/88.2/96 kHz, 200/500 ms",
+   "cabs": [
+    {
+     "cab": "4x12 closed back",
+     "speakers": "Celestion G12M Greenback",
+     "size": "4x12",
+     "family": "marshall-plexi",
+     "group": "cab-british"
+    },
+    {
+     "cab": "2x12 open / closed back",
+     "speakers": "Celestion G12M Greenback",
+     "size": "2x12",
+     "group": "cab-british"
+    },
+    {
+     "cab": "1x12 open / closed back",
+     "speakers": "Celestion G12M Greenback",
+     "size": "1x12",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "celestion-vox-blue-1962",
+   "name": "Vox Blue 1962 IR Collection",
+   "maker": "Celestion",
+   "url": "https://www.celestionplus.com/product/vox-blue-1962-ir-collection/",
+   "price": "$29.99",
+   "license": "paid",
+   "license_quote": "You may not transfer a Product to someone else, whether for money, for anything else or for free.",
+   "formats": "24-bit WAV, 44.1/48/88.2/96 kHz, 200/500 ms",
+   "cabs": [
+    {
+     "cab": "2x12 open / closed back",
+     "speakers": "Vox / Celestion Alnico Blue",
+     "size": "2x12",
+     "family": "vox-ac",
+     "group": "cab-class-a"
+    },
+    {
+     "cab": "1x12 open / closed back",
+     "speakers": "Vox / Celestion Alnico Blue",
+     "size": "1x12",
+     "family": "vox-ac",
+     "group": "cab-class-a"
+    }
+   ]
+  },
+  {
+   "id": "mlsoundlab-orng",
+   "name": "ORNG Cab Pack",
+   "maker": "ML Sound Lab",
+   "url": "https://ml-sound-lab.com/products/orng-cab-pack",
+   "price": "€29.99",
+   "license": "paid",
+   "license_quote": "",
+   "formats": "WAV 16/24-bit 44.1/48/96 kHz, 500 ms",
+   "note": "Checked from a search result of the page.",
+   "cabs": [
+    {
+     "cab": "Orange PPC412",
+     "speakers": "Celestion Vintage 30",
+     "size": "4x12",
+     "family": "orange",
+     "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "mlsoundlab-mega-oversize",
+   "name": "Mega Oversize Cab Pack",
+   "maker": "ML Sound Lab",
+   "url": "https://ml-sound-lab.com/products/mega-oversize",
+   "price": "€29.99",
+   "license": "paid",
+   "license_quote": "",
+   "note": "Checked from a search result of the page.",
+   "cabs": [
+    {
+     "cab": "Mesa Boogie Oversized 4x12",
+     "speakers": "Celestion Vintage 30",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "lancaster-4x12",
+   "name": "4x12 cab IRs (Marsh 1960 A, ENG 412 ST, MES OS Recto)",
+   "maker": "Lancaster Audio",
+   "url": "https://lancasteraudio.com/shop/impulse-responses/4x12-cabs/marshall/marshall-1960-a/",
+   "price": "$12 per cab (was on sale for $6)",
+   "license": "paid",
+   "license_quote": "ANY USE OF MATERIALS ON THIS WEBSITE, INCLUDING REPRODUCTION, MODIFICATION, DISTRIBUTION OR REPUBLICATION ... [requires] EXPRESS PERMISSION FROM LANCASTER AUDIO",
+   "cabs": [
+    {
+     "cab": "Marshall 1960A 4x12",
+     "size": "4x12",
+     "family": "marshall-jcm800",
+     "group": "cab-british"
+    },
+    {
+     "cab": "ENGL 412 ST",
+     "size": "4x12",
+     "family": "engl",
+     "group": "cab-high-gain"
+    },
+    {
+     "cab": "Mesa Oversized Rectifier 4x12",
+     "size": "4x12",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "valhallir-v2-or1972",
+   "name": "V2-OR1972",
+   "maker": "Valhallir",
+   "url": "https://valhallir.at/shop/v2-or1972/",
+   "price": "€13",
+   "license": "paid",
+   "license_quote": "",
+   "cabs": [
+    {
+     "cab": "1972 Orange 4x12",
+     "speakers": "Celestion G12H30",
+     "size": "4x12",
+     "family": "orange",
+     "group": "cab-british"
+    }
+   ]
+  }
+ ]
+}

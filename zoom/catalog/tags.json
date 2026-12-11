@@ -1,0 +1,675 @@
+{
+ "about": "Gear tags for Zoom G1on/G1Xon effects (vocabulary: gear/taxonomy.json), kept by hand. based_on: the gear Zoom's FX list names for the effect.",
+ "models": {
+  "Comp": {
+   "type": "compressor",
+   "family": "dyna-comp",
+   "voicing": [
+    "compressed",
+    "vintage"
+   ]
+  },
+  "160 Comp": {
+   "type": "compressor",
+   "family": "studio-compressor",
+   "voicing": [
+    "transparent"
+   ]
+  },
+  "SlowATTCK": {
+   "type": "auto-swell",
+   "family": "auto-swell"
+  },
+  "ZNR": {
+   "type": "noise-gate",
+   "family": "noise-gate"
+  },
+  "NoiseGate": {
+   "type": "noise-gate",
+   "family": "noise-gate"
+  },
+  "GraphicEQ": {
+   "type": "graphic-eq",
+   "family": "6-band-eq"
+  },
+  "ParaEQ": {
+   "type": "parametric-eq",
+   "family": "parametric-eq"
+  },
+  "AutoWah": {
+   "type": "auto-wah",
+   "family": "auto-wah"
+  },
+  "Cry": {
+   "type": "envelope-filter",
+   "family": "talk-box-filter"
+  },
+  "M-Filter": {
+   "type": "envelope-filter",
+   "family": "moog-mf101"
+  },
+  "SeqFLTR": {
+   "type": "step-filter",
+   "family": "step-filter"
+  },
+  "Booster": {
+   "type": "boost",
+   "family": "clean-boost",
+   "gain": 0,
+   "voicing": [
+    "transparent"
+   ]
+  },
+  "OverDrive": {
+   "type": "overdrive",
+   "family": "boss-od",
+   "gain": 2,
+   "voicing": [
+    "mid-forward"
+   ]
+  },
+  "T Scream": {
+   "type": "overdrive",
+   "family": "tube-screamer",
+   "gain": 2,
+   "voicing": [
+    "mid-forward",
+    "smooth"
+   ]
+  },
+  "Governor": {
+   "type": "distortion",
+   "family": "marshall-in-a-box",
+   "gain": 3,
+   "voicing": [
+    "aggressive"
+   ]
+  },
+  "Dist+": {
+   "type": "distortion",
+   "family": "mxr-distortion-plus",
+   "gain": 3,
+   "voicing": [
+    "raw",
+    "vintage"
+   ]
+  },
+  "Squeak": {
+   "type": "distortion",
+   "family": "rat",
+   "gain": 3,
+   "voicing": [
+    "aggressive",
+    "raw"
+   ]
+  },
+  "FuzzSmile": {
+   "type": "fuzz",
+   "family": "fuzz-face",
+   "gain": 3,
+   "voicing": [
+    "vintage",
+    "loose"
+   ]
+  },
+  "GreatMuff": {
+   "type": "fuzz",
+   "family": "big-muff",
+   "gain": 4,
+   "voicing": [
+    "thick",
+    "scooped"
+   ]
+  },
+  "Z Clean": {
+   "type": "boost",
+   "family": "zoom-clean",
+   "gain": 1,
+   "voicing": [
+    "transparent"
+   ]
+  },
+  "Lead": {
+   "type": "distortion",
+   "family": "zoom-lead",
+   "gain": 3,
+   "voicing": [
+    "bright",
+    "smooth"
+   ]
+  },
+  "ExtremeDS": {
+   "type": "distortion",
+   "family": "zoom-extreme",
+   "gain": 4,
+   "voicing": [
+    "saturated",
+    "aggressive"
+   ]
+  },
+  "Aco.Sim": {
+   "type": "acoustic-sim",
+   "family": "acoustic-sim"
+  },
+  "FD COMBO": {
+   "type": "amp",
+   "family": "fender-blackface",
+   "group": "clean-american",
+   "gain": 0,
+   "voicing": [
+    "sparkle",
+    "headroom",
+    "bright"
+   ]
+  },
+  "DELUXE-R": {
+   "type": "amp",
+   "family": "fender-blackface",
+   "group": "clean-american",
+   "gain": 1,
+   "voicing": [
+    "sparkle",
+    "warm"
+   ]
+  },
+  "FD VIBRO": {
+   "type": "amp",
+   "family": "fender-brownface",
+   "group": "clean-american",
+   "gain": 1,
+   "voicing": [
+    "warm",
+    "vintage"
+   ]
+  },
+  "US BLUES": {
+   "type": "amp",
+   "family": "fender-tweed",
+   "group": "crunch-vintage-american",
+   "gain": 2,
+   "voicing": [
+    "warm",
+    "loose",
+    "vintage"
+   ]
+  },
+  "VX COMBO": {
+   "type": "amp",
+   "family": "vox-ac",
+   "group": "chime-class-a",
+   "gain": 1,
+   "voicing": [
+    "chime",
+    "bright"
+   ]
+  },
+  "VX JMI": {
+   "type": "amp",
+   "family": "vox-ac",
+   "group": "chime-class-a",
+   "gain": 1,
+   "voicing": [
+    "chime",
+    "vintage"
+   ]
+  },
+  "BG CRUNCH": {
+   "type": "amp",
+   "family": "mesa-mark",
+   "group": "hot-rod",
+   "gain": 2,
+   "voicing": [
+    "mid-forward",
+    "tight"
+   ]
+  },
+  "MATCH 30": {
+   "type": "amp",
+   "family": "matchless",
+   "group": "chime-class-a",
+   "gain": 1,
+   "voicing": [
+    "chime",
+    "full"
+   ]
+  },
+  "CAR DRIVE": {
+   "type": "amp",
+   "family": "carr",
+   "group": "clean-boutique",
+   "gain": 1,
+   "voicing": [
+    "warm",
+    "headroom"
+   ]
+  },
+  "TW ROCK": {
+   "type": "amp",
+   "family": "two-rock",
+   "group": "smooth-boutique",
+   "gain": 2,
+   "voicing": [
+    "smooth",
+    "full"
+   ]
+  },
+  "TONE CITY": {
+   "type": "amp",
+   "family": "sound-city",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "raw",
+    "full"
+   ]
+  },
+  "HW STACK": {
+   "type": "amp",
+   "family": "hiwatt",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "full",
+    "headroom"
+   ]
+  },
+  "TANGERINE": {
+   "type": "amp",
+   "family": "orange",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "thick",
+    "mid-forward"
+   ]
+  },
+  "B-BREAKER": {
+   "type": "amp",
+   "family": "marshall-bluesbreaker",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "warm",
+    "vintage"
+   ]
+  },
+  "MS CRUNCH": {
+   "type": "amp",
+   "family": "marshall-plexi",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "mid-forward",
+    "raw"
+   ]
+  },
+  "MS 1959": {
+   "type": "amp",
+   "family": "marshall-plexi",
+   "group": "crunch-british",
+   "gain": 2,
+   "voicing": [
+    "mid-forward",
+    "vintage"
+   ]
+  },
+  "MS DRIVE": {
+   "type": "amp",
+   "family": "marshall-jcm2000",
+   "group": "hot-rod",
+   "gain": 3,
+   "voicing": [
+    "mid-forward",
+    "aggressive"
+   ]
+  },
+  "BGN DRIVE": {
+   "type": "amp",
+   "family": "bogner-ecstasy",
+   "group": "high-gain-modern",
+   "gain": 3,
+   "voicing": [
+    "smooth",
+    "saturated"
+   ]
+  },
+  "BG DRIVE": {
+   "type": "amp",
+   "family": "mesa-rectifier",
+   "group": "high-gain-modern",
+   "gain": 4,
+   "voicing": [
+    "tight",
+    "scooped",
+    "aggressive"
+   ]
+  },
+  "DZ DRIVE": {
+   "type": "amp",
+   "family": "diezel",
+   "group": "high-gain-modern",
+   "gain": 4,
+   "voicing": [
+    "tight",
+    "saturated"
+   ]
+  },
+  "ALIEN": {
+   "type": "amp",
+   "family": "engl",
+   "group": "high-gain-modern",
+   "gain": 4,
+   "voicing": [
+    "tight",
+    "aggressive"
+   ]
+  },
+  "REVO-1": {
+   "type": "amp",
+   "family": "krank",
+   "group": "high-gain-modern",
+   "gain": 4,
+   "voicing": [
+    "scooped",
+    "aggressive"
+   ]
+  },
+  "Tremolo": {
+   "type": "tremolo",
+   "family": "tremolo"
+  },
+  "Slicer": {
+   "type": "tremolo",
+   "family": "slicer"
+  },
+  "Phaser": {
+   "type": "phaser",
+   "family": "phaser"
+  },
+  "Vibrato": {
+   "type": "vibrato",
+   "family": "vibrato"
+  },
+  "TheVibe": {
+   "type": "univibe",
+   "family": "univibe"
+  },
+  "Detune": {
+   "type": "detune",
+   "family": "detune"
+  },
+  "StereoCho": {
+   "type": "chorus",
+   "family": "stereo-chorus"
+  },
+  "SuperCho": {
+   "type": "chorus",
+   "family": "boss-ch1"
+  },
+  "CoronaTri": {
+   "type": "chorus",
+   "family": "tc-corona"
+  },
+  "Flanger": {
+   "type": "flanger",
+   "family": "flanger"
+  },
+  "Octave": {
+   "type": "octave",
+   "family": "sub-octave"
+  },
+  "PitchSHFT": {
+   "type": "pitch-shift",
+   "family": "pitch-shift"
+  },
+  "MonoPitch": {
+   "type": "pitch-shift",
+   "family": "pitch-shift"
+  },
+  "HPS": {
+   "type": "harmonizer",
+   "family": "harmonizer"
+  },
+  "RingMod": {
+   "type": "ring-mod",
+   "family": "ring-mod"
+  },
+  "Rt Closet": {
+   "type": "rotary",
+   "family": "leslie"
+  },
+  "Delay": {
+   "type": "delay",
+   "family": "digital"
+  },
+  "CarbonDly": {
+   "type": "delay",
+   "family": "analog"
+  },
+  "TapeEcho": {
+   "type": "delay",
+   "family": "tape"
+  },
+  "ReverseDL": {
+   "type": "delay",
+   "family": "reverse"
+  },
+  "FilterDly": {
+   "type": "delay",
+   "family": "filter-delay"
+  },
+  "StereoDly": {
+   "type": "delay",
+   "family": "dual"
+  },
+  "HD Hall": {
+   "type": "reverb",
+   "family": "hall"
+  },
+  "Hall": {
+   "type": "reverb",
+   "family": "hall"
+  },
+  "Room": {
+   "type": "reverb",
+   "family": "room"
+  },
+  "Plate": {
+   "type": "reverb",
+   "family": "plate"
+  },
+  "Spring63": {
+   "type": "reverb",
+   "family": "spring"
+  },
+  "Air": {
+   "type": "reverb",
+   "family": "room"
+  },
+  "ModReverb": {
+   "type": "reverb",
+   "family": "modulated"
+  },
+  "ParticleR": {
+   "type": "reverb",
+   "family": "ambient"
+  },
+  "PedalVx": {
+   "type": "wah",
+   "family": "vox-wah"
+  },
+  "PedalCry": {
+   "type": "wah",
+   "family": "crybaby"
+  },
+  "WAH100": {
+   "type": "wah",
+   "family": "ibanez-wah"
+  },
+  "PDL Pitch": {
+   "type": "pitch-shift",
+   "family": "whammy"
+  },
+  "PDL MnPit": {
+   "type": "pitch-shift",
+   "family": "whammy"
+  }
+ },
+ "based_on": {
+  "Comp": "MXR Dyna Comp",
+  "160 Comp": "dbx 160A",
+  "M-Filter": "Moog MF-101 Low Pass Filter",
+  "SeqFLTR": "Z.Vex Seek-Wah",
+  "OverDrive": "BOSS OD-1",
+  "T Scream": "Ibanez TS808 Tube Screamer",
+  "Governor": "Marshall Guv'nor",
+  "Dist+": "MXR Distortion+",
+  "Squeak": "Pro Co RAT",
+  "FuzzSmile": "Dallas Arbiter Fuzz Face",
+  "GreatMuff": "Electro-Harmonix Big Muff",
+  "FD COMBO": "Fender Twin Reverb ('65)",
+  "DELUXE-R": "Fender Deluxe Reverb (1965)",
+  "FD VIBRO": "Fender Vibroverb ('63)",
+  "US BLUES": "Fender Tweed Bassman",
+  "VX COMBO": "VOX AC30 (Top Boost)",
+  "VX JMI": "early VOX AC30 (JMI)",
+  "BG CRUNCH": "Mesa/Boogie Mark III",
+  "MATCH 30": "Matchless DC-30 (channel 1)",
+  "CAR DRIVE": "Carr Mercury",
+  "TW ROCK": "Two-Rock Emerald 50 (drive channel)",
+  "TONE CITY": "Sound City 50 Plus Mark 2",
+  "HW STACK": "Hiwatt Custom 100",
+  "TANGERINE": "Orange Graphic 120",
+  "B-BREAKER": "Marshall 1962 Bluesbreaker",
+  "MS CRUNCH": "Marshall 1959",
+  "MS 1959": "Marshall 1959 Plexi (1969)",
+  "MS DRIVE": "Marshall JCM2000",
+  "BGN DRIVE": "Bogner Ecstasy (channel 3)",
+  "BG DRIVE": "Mesa/Boogie Dual Rectifier (red channel)",
+  "DZ DRIVE": "Diezel Herbert",
+  "ALIEN": "ENGL Invader",
+  "REVO-1": "Krank Revolution 1 Plus",
+  "TheVibe": "Shin-ei Uni-Vibe",
+  "SuperCho": "BOSS CH-1 Super Chorus",
+  "CoronaTri": "TC Electronic Corona Tri-Chorus",
+  "Flanger": "A/DA Flanger",
+  "CarbonDly": "MXR Carbon Copy",
+  "Spring63": "Fender Reverb unit ('63)",
+  "ParticleR": "Line 6 M9 Particle Verb",
+  "PedalVx": "vintage British wah",
+  "PedalCry": "Dunlop Cry Baby",
+  "WAH100": "Ibanez wah"
+ },
+ "cabs": {
+  "FD COMBO 2x12": {
+   "type": "cab",
+   "family": "fender-blackface",
+   "group": "cab-american"
+  },
+  "DLX-R 1x12": {
+   "type": "cab",
+   "family": "fender-blackface",
+   "group": "cab-american"
+  },
+  "FD VIBRO 2x10": {
+   "type": "cab",
+   "family": "fender-brownface",
+   "group": "cab-american"
+  },
+  "US BLUES 4x10": {
+   "type": "cab",
+   "family": "fender-tweed",
+   "group": "cab-american"
+  },
+  "VX COMBO 2x12": {
+   "type": "cab",
+   "family": "vox-ac",
+   "group": "cab-class-a"
+  },
+  "VX JMI 2x12": {
+   "type": "cab",
+   "family": "vox-ac",
+   "group": "cab-class-a"
+  },
+  "BG CRUNCH 1x12": {
+   "type": "cab",
+   "family": "mesa-mark",
+   "group": "cab-american"
+  },
+  "MATCH 30 2x12": {
+   "type": "cab",
+   "family": "matchless",
+   "group": "cab-class-a"
+  },
+  "CAR DRIVE 1x12": {
+   "type": "cab",
+   "family": "carr",
+   "group": "cab-boutique"
+  },
+  "TW ROCK 1x12": {
+   "type": "cab",
+   "family": "two-rock",
+   "group": "cab-boutique"
+  },
+  "TONE CITY 4x12": {
+   "type": "cab",
+   "family": "sound-city",
+   "group": "cab-british"
+  },
+  "HW STACK 4x12": {
+   "type": "cab",
+   "family": "hiwatt",
+   "group": "cab-british"
+  },
+  "TANGERINE 4x12": {
+   "type": "cab",
+   "family": "orange",
+   "group": "cab-british"
+  },
+  "B-BRKR 2x12": {
+   "type": "cab",
+   "family": "marshall-bluesbreaker",
+   "group": "cab-british"
+  },
+  "MS CRUNCH 4x12": {
+   "type": "cab",
+   "family": "marshall-plexi",
+   "group": "cab-british"
+  },
+  "MS 1959 4x12": {
+   "type": "cab",
+   "family": "marshall-plexi",
+   "group": "cab-british"
+  },
+  "MS DRIVE 4x12": {
+   "type": "cab",
+   "family": "marshall-jcm2000",
+   "group": "cab-british"
+  },
+  "BGN DRIVE 4x12": {
+   "type": "cab",
+   "family": "bogner-ecstasy",
+   "group": "cab-high-gain"
+  },
+  "BG DRIVE 4x12": {
+   "type": "cab",
+   "family": "mesa-rectifier",
+   "group": "cab-high-gain"
+  },
+  "DZ DRIVE 4x12": {
+   "type": "cab",
+   "family": "diezel",
+   "group": "cab-high-gain"
+  },
+  "ALIEN 4x12": {
+   "type": "cab",
+   "family": "engl",
+   "group": "cab-high-gain"
+  },
+  "REVO-1 4x12": {
+   "type": "cab",
+   "family": "krank",
+   "group": "cab-high-gain"
+  }
+ }
+}

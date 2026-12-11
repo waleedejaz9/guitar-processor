@@ -1,0 +1,29 @@
+wrote patches\tele-worship-ambient-clean.prst (507 bytes, firmware 4.0)
+Adjustments:
+  - lead-lift gain 25 -> 35: the neck pickup (ceramic single-coil) is 5 dB weaker than the reference pickup
+  - amp gain 35 -> 45: the neck pickup (ceramic single-coil) is 5 dB weaker than the reference pickup
+  - eq: -1 dB at 250 Hz, +1.5 dB at 2500 Hz: Tele neck can be woolly: less low-mid, more definition.
+Blocks (signal order):
+  FX1  comp -> Comparoma 4 (#1; matched type)
+  FX2  lead-lift (off) -> Affinity Boost (#52; matched type; model number likely)
+       wanted family timmy: Magic T needs firmware 4.1+
+  AMP  amp -> Superstar Clean (#9; matched type, group; model number likely)
+       wanted family fender-blackface: Silver Master needs firmware 4.1+
+       closer match Black Twin skipped: its model number is only a guess (use --allow-tentative to try it)
+       no knob for: bright
+  CAB  cab -> Black Twin 2x12 (#18; matched type, family, group, size)
+  EQ   eq -> Graphic EQ (#5; matched type)
+       3000 Hz +1.5 dB went to the 4kHz band
+  DLY  delay -> Pure Eko (#2; matched type, family)
+       1/8. at 120 BPM = 375 ms; Sync left off so the time stays put (tap tempo won't move it)
+       no knob for: modulation
+  RVB  reverb -> Hall (#1; matched type, family)
+       no knob for: high_damp
+Controls:
+  CTRL 'Lead lift' toggles FX2 (lead-lift, off at patch load)
+  EXP 1 (built-in pedal) 'Reverb wash': RVB Hall Mix 25->60 (line)
+    If the built-in pedal acts as a volume pedal, press its toe switch to make it an expression pedal (where the patch stores that mode isn't known yet).
+Set these by hand on the device:
+  - cab Black Twin 2x12: mic dynamic, mic_position cap-edge, low_cut_hz 90, high_cut_hz 7500
+  - patch volume 70 (location in the file not known yet)
+Checker: no problems

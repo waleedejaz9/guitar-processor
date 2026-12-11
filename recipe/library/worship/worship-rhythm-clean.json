@@ -1,0 +1,43 @@
+{
+ "recipe_version": 1,
+ "name": "Worship Rhythm Clean",
+ "description": "Full, even clean for strummed chords and verses: Fender-style headroom, light compression, a short room. CTRL adds a transparent push for louder choruses.",
+ "intent": {
+  "styles": ["worship", "pop"],
+  "role": "rhythm",
+  "dynamics": "Stays clean when strumming hard; the push on CTRL adds volume and a touch of hair, not distortion."
+ },
+ "guitar": {"profile": "squier-tele-affinity", "pickup": "neck+bridge"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 70},
+ "chain": [
+  {"id": "comp", "type": "compressor", "importance": "supporting",
+   "match": {"voicing": ["transparent"]},
+   "settings": {"sustain": 30, "attack": 55, "level": 55},
+   "why": "Evens out strummed chords so they sit steady in the band."},
+  {"id": "push", "type": "boost", "enabled": false, "importance": "optional",
+   "match": {"gain": 1, "voicing": ["transparent"]},
+   "settings": {"gain": 20, "level": 65},
+   "why": "A few dB more for the last chorus, without changing the character."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["headroom", "sparkle"]},
+   "settings": {"gain": 35, "bass": 45, "mid": 55, "treble": 55, "presence": 45, "master": 60, "bright": false},
+   "why": "Clean headroom with enough mids to be heard under keys."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"family": "fender-blackface", "group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 100, "high_cut_hz": 8000},
+   "why": "Open 2x12; the low cut keeps strums out of the bass player's way."},
+  {"id": "delay", "type": "delay", "importance": "optional",
+   "match": {"family": "analog"},
+   "settings": {"division": "1/4", "feedback": 15, "mix": 12, "trails": true},
+   "why": "A faint quarter-note echo for depth; you should feel it more than hear it."},
+  {"id": "reverb", "type": "reverb", "importance": "supporting",
+   "match": {"family": "room"},
+   "settings": {"decay": 40, "mix": 20, "pre_delay_ms": 10, "trails": true},
+   "why": "A short room so the guitar doesn't sound dry, without washing out the rhythm."}
+ ],
+ "controls": [
+  {"id": "ctrl-push", "label": "Chorus push", "input": "switch", "actions": [{"block": "push", "toggle": true}]}
+ ],
+ "notes": "Strum with a medium pick close to the neck pickup for a softer attack; dig in on the bridge side for choruses."
+}

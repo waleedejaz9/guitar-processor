@@ -1,0 +1,495 @@
+{
+ "about": "Public Ampero patches from guitarpatches.com used to work out model numbers (ampero/catalog/ids.json). The files are not stored here: fetch them from the source pages. Analysis only; not for redistribution.",
+ "patches": [
+  {
+   "id": 11892,
+   "title": "Pull me under",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11892",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11893,
+   "title": "Clean",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11893",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11894,
+   "title": "Violine",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11894",
+   "format": null,
+   "downloaded": false
+  },
+  {
+   "id": 11895,
+   "title": "Hotel California",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11895",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11896,
+   "title": "Final countdown",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11896",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11897,
+   "title": "Mother",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11897",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11900,
+   "title": "JCM800",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11900",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11901,
+   "title": "Bogner Red Ch",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11901",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11902,
+   "title": "Clean (Chorus)",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11902",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11903,
+   "title": "Vox AC30 DR",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11903",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11904,
+   "title": "Jazz sound",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11904",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11905,
+   "title": "Vox Ac30 ( DLY)",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11905",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11906,
+   "title": "Crunch",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11906",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11908,
+   "title": "CLA-CLEAN",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11908",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11909,
+   "title": "CLA-Overdrive",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11909",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11910,
+   "title": "CLA-LEAD",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11910",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11915,
+   "title": "CLA-CLEAN-NOTHIN",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11915",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11930,
+   "title": "Coming Back to Life - Intro",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11930",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11931,
+   "title": "Coming Back to Life - Pt. 2 e 3",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11931",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11944,
+   "title": "CLA-CLEAN-U2-I STILL",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11944",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11945,
+   "title": "CLA-CLEAN-MESSAGE",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11945",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 11996,
+   "title": "Whola Lotta Love",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=11996",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12051,
+   "title": "5 A. M.",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12051",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12054,
+   "title": "Sultans of swing",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12054",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12055,
+   "title": "ACDC",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12055",
+   "format": "0x11",
+   "downloaded": true
+  },
+  {
+   "id": 12056,
+   "title": "6505 Rythm",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12056",
+   "format": "0x11",
+   "downloaded": true
+  },
+  {
+   "id": 12057,
+   "title": "6505 Lead",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12057",
+   "format": "0x11",
+   "downloaded": true
+  },
+  {
+   "id": 12058,
+   "title": "6505 clean",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12058",
+   "format": "0x11",
+   "downloaded": true
+  },
+  {
+   "id": 12059,
+   "title": "Acoustic",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12059",
+   "format": "0x11",
+   "downloaded": true
+  },
+  {
+   "id": 12105,
+   "title": "Fortin(Neural_DSP_Plugin)",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12105",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12273,
+   "title": "Van Halen 1978",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12273",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12314,
+   "title": "Bogner",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12314",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12315,
+   "title": "Epic Lead",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12315",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12316,
+   "title": "Dream Theater Lead",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12316",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12317,
+   "title": "BEST MESA BOOGIE TONE WITH IR",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12317",
+   "format": null,
+   "downloaded": false
+  },
+  {
+   "id": 12318,
+   "title": "FX Lead 80's",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12318",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12335,
+   "title": "Run Like Hell",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12335",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12375,
+   "title": "Like_A_Stone",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12375",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12511,
+   "title": "Dizzle VH S",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12511",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12512,
+   "title": "Dizzel 2",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12512",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12513,
+   "title": "Machine Head",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12513",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12591,
+   "title": "Stigmata",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12591",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12594,
+   "title": "TR100",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12594",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12595,
+   "title": "BXTBV",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12595",
+   "format": "0x26",
+   "downloaded": true
+  },
+  {
+   "id": 12856,
+   "title": "Black Label Society",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12856",
+   "format": "0x30",
+   "downloaded": true
+  },
+  {
+   "id": 12950,
+   "title": "overdrive",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12950",
+   "format": "0x30",
+   "downloaded": true
+  },
+  {
+   "id": 12951,
+   "title": "clean with wah",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=12951",
+   "format": "0x30",
+   "downloaded": true
+  },
+  {
+   "id": 13142,
+   "title": "Lateralus",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13142",
+   "format": "0x4d",
+   "downloaded": true
+  },
+  {
+   "id": 13235,
+   "title": "eruption",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13235",
+   "format": "0x30",
+   "downloaded": true
+  },
+  {
+   "id": 13698,
+   "title": "DriveVoxy",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13698",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13699,
+   "title": "CruchVoxy",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13699",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13757,
+   "title": "Seek and Destroy",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13757",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13758,
+   "title": "One",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13758",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13759,
+   "title": "Fade to Black",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13759",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13760,
+   "title": "Enter Sandman",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13760",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13761,
+   "title": "November Rain",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13761",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13762,
+   "title": "Sweet Child O' Mine",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13762",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13763,
+   "title": "Fear of the Dark",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13763",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13764,
+   "title": "Powerslave",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13764",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13828,
+   "title": "Acoustic Guitar",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13828",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13831,
+   "title": "70 / 80 Soloing",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13831",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 13940,
+   "title": "Another Brick In The Wall pt. 1",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=13940",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 14119,
+   "title": "Wish I Had An Angel",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14119",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 14124,
+   "title": "My Curse Clean",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14124",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 14125,
+   "title": "My Curse Lead",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14125",
+   "format": "0x40",
+   "downloaded": true
+  },
+  {
+   "id": 14179,
+   "title": "Like A Stone Acoustic",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14179",
+   "format": "0x41",
+   "downloaded": true
+  },
+  {
+   "id": 14180,
+   "title": "Like A Stone Tremolo",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14180",
+   "format": "0x41",
+   "downloaded": true
+  },
+  {
+   "id": 14181,
+   "title": "Like A Stone Wammy",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14181",
+   "format": "0x41",
+   "downloaded": true
+  },
+  {
+   "id": 14271,
+   "title": "CULONE_bass",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14271",
+   "format": "0x43",
+   "downloaded": true
+  },
+  {
+   "id": 14296,
+   "title": "SITAR for Bass guitar",
+   "source": "https://guitarpatches.com/patches.php?mode=show&unit=AMPERO&ID=14296",
+   "format": "0x43",
+   "downloaded": true
+  }
+ ]
+}

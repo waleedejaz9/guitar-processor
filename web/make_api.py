@@ -1,0 +1,423 @@
+"""Website logic for #14: device + firmware + guitar + a tone (saved, or described in words) -> patch.
+
+  library()                 saved tones the page can offer (recipe/library/**, recipe/examples)
+  guitars()                 guitar profiles and their pickup positions
+  claude_ready()            whether a described tone can go to Claude (an API key is configured)
+  make(spec)                -> {file, name, recipe, report, breakdown}
+
+spec: {"tone": {"saved": "<library id>"} or {"request": "<words>"},
+       "guitar": "<profile id>", "pickup": "<position>" (optional: the tone's own choice),
+       "firmware": "4.0", "device": "ampero", "bpm": 72 (optional), "fix": "a bit harsh" (optional)}
+"""
+from __future__ import annotations
+
+import base64
+import copy
+import json
+import os
+import re
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+for d in ("ampero", "recipe", "guitars", "web"):
+    sys.path.insert(0, str(ROOT / d))
+import patch_api  # noqa: E402
+from fix import fix_recipe  # noqa: E402
+from profile import PROFILES, REFERENCE, closest_position, move  # noqa: E402
+from tempo import check_bpm, retempo  # noqa: E402
+import translate as tr  # noqa: E402  (recipe/translate.py)
+from write import SLOT_NAMES, write  # noqa: E402
+
+sys.path.insert(0, str(ROOT))
+from zoom import sysex as zoom_sysex  # noqa: E402
+from zoom import write as zoom_write  # noqa: E402
+from podgo import pgp  # noqa: E402
+from podgo import write as podgo_write  # noqa: E402
+from ir import suggest as ir_suggest  # noqa: E402
+
+DEVICES = [
+    {"id": "ampero", "name": "Hotone Ampero MP-100", "ready": True, "firmwares": ["4.0", "4.1"]},
+    {"id": "zoom-g1x-on", "name": "Zoom G1X On", "ready": True, "zoom": "g1xon"},
+    {"id": "zoom-g1-on", "name": "Zoom G1 On", "ready": True, "zoom": "g1on"},
+    {"id": "podgo", "name": "Line 6 POD Go", "ready": True, "podgo": "podgo", "name_max": pgp.NAME_MAX},
+    {"id": "pod-go", "name": "Line 6 POD Go", "ready": False, "note": "coming (roadmap #22)"},
+]
+LIBRARY_DIRS = [ROOT / "recipe" / "library", ROOT / "recipe" / "examples"]
+MAX_REQUEST = 1000
+
+
+@lru_cache(maxsize=1)
+def _library() -> dict[str, tuple[Path, dict]]:
+    out = {}
+    for base in LIBRARY_DIRS:
+        for f in sorted(base.rglob("*.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            out[f.relative_to(ROOT / "recipe").with_suffix("").as_posix()] = (f, r)
+    return out
+
+
+def library() -> list[dict]:
+    items = []
+    for key, (f, r) in _library().items():
+        g = r.get("guitar", {})
+        items.append({"id": key, "name": r["name"], "description": r.get("description", ""),
+                      "styles": r.get("intent", {}).get("styles", []), "role": r.get("intent", {}).get("role"),
+                      "pickup": g.get("pickup"),
+                      "written_for": PROFILES["guitars"].get(g.get("profile"), {}).get("name"),
+                      "group": f.parent.name if f.parent.name != "examples" else "examples"})
+    return items
+
+
+def guitars() -> list[dict]:
+    return [{"id": k, "name": v["name"], "positions": list(v["positions"]), "default_pickup": v["default_pickup"]}
+            for k, v in PROFILES["guitars"].items()]
+
+
+def claude_ready() -> bool:
+    from generate import load_env
+    load_env()
+    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
+
+def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -> tuple[dict, list[str]]:
+    import anthropic
+    from generate import generate
+    if not claude_ready():
+        raise ValueError("Describing a tone in words needs a Claude API key, and none is set up. "
+                         "Pick a saved tone instead.")
+    try:
+        return generate(request, guitar, pickup, firmware, log=lambda *a: None)
+    except anthropic.AuthenticationError:
+        raise ValueError("Claude rejected the API key; check it in .env.") from None
+    except anthropic.RateLimitError:
+        raise ValueError("Claude is busy (rate limited); try again in a minute.") from None
+    except anthropic.APIStatusError as e:
+        if "credit balance" in str(e.message).lower():
+            raise ValueError("Claude can't make tones right now: the API account has no credits. "
+                             "Pick a saved tone instead, or add credits.") from None
+        raise ValueError(f"Claude returned an error ({e.status_code}): {e.message}") from None
+    except anthropic.APIConnectionError:
+        raise ValueError("Couldn't reach Claude; check the internet connection.") from None
+
+
+def make(spec: dict) -> dict:
+    if not isinstance(spec, dict):
+        raise ValueError("send an object")
+    device = spec.get("device", "ampero")
+    dev = next((d for d in DEVICES if d["id"] == device), None)
+    if not dev:
+        raise ValueError(f"unknown device {device!r}")
+    if not dev["ready"]:
+        raise ValueError(f"{dev['name']} isn't supported yet: {dev['note']}")
+    firmware = str(spec.get("firmware", "4.0"))
+    if "firmwares" in dev and firmware not in dev["firmwares"]:
+        raise ValueError(f"unknown firmware {firmware!r}; known: {', '.join(dev['firmwares'])}")
+    guitar = spec.get("guitar")
+    if guitar not in PROFILES["guitars"]:
+        raise ValueError("pick one of your guitars")
+    pickup = spec.get("pickup") or None
+    if pickup and pickup not in PROFILES["guitars"][guitar]["positions"]:
+        raise ValueError(f"that guitar has no {pickup!r} position")
+    bpm = spec.get("bpm")
+    if bpm not in (None, ""):
+        bpm = float(bpm)
+        check_bpm(bpm)
+    else:
+        bpm = None
+
+    tone = spec.get("tone") or {}
+    notes: list[str] = []
+    if isinstance(tone.get("saved"), str):
+        hit = _library().get(tone["saved"])
+        if not hit:
+            raise ValueError("unknown saved tone")
+        recipe = copy.deepcopy(hit[1])
+        notes.append(f"Saved tone '{recipe['name']}'")
+    elif isinstance(tone.get("request"), str) and tone["request"].strip():
+        request = tone["request"].strip()
+        if len(request) > MAX_REQUEST:
+            raise ValueError(f"keep the description under {MAX_REQUEST} characters")
+        recipe, warnings = _from_claude(request, guitar, pickup, firmware)
+        notes.append(f"Made by Claude from: {request}")
+        notes += [f"Claude's recipe: {w}" for w in warnings]
+    else:
+        raise ValueError("pick a saved tone or describe the tone you want")
+
+    g = recipe.setdefault("guitar", {})
+    if g.get("profile") not in (None, guitar):
+        notes.append(f"Tone was set up on {PROFILES['guitars'].get(g['profile'], {}).get('name', g['profile'])}; "
+                     f"adapted to your {PROFILES['guitars'][guitar]['name']}")
+    g["profile"] = guitar
+    g["pickup"], note = closest_position(guitar, pickup or g.get("pickup"))
+    if note:
+        notes.append(note)
+    if spec.get("fix"):
+        name = recipe["name"]
+        recipe, changes, _ = fix_recipe(recipe, str(spec["fix"]))
+        recipe["name"] = name  # a new patch, not a new version of one
+        notes.append(f"Quick fix '{spec['fix']}': " + "; ".join(changes))
+    if bpm:
+        recipe, changes = retempo(recipe, bpm, "song")
+        notes += changes[1:]
+    return _build(dev, recipe, notes, g["pickup"], spec, firmware)
+
+
+def _build(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: dict, firmware: str) -> dict:
+    """Recipe -> the device's patch and report (shared by make and translate)."""
+    if spec.get("name"):
+        name = str(spec["name"]).strip()
+        limit = zoom_write.NAME_MAX if "zoom" in dev else pgp.NAME_MAX if "podgo" in dev else patch_api.NAME_MAX
+        if not name or len(name) > limit or not all(" " <= ch <= "~" for ch in name):
+            raise ValueError(f"name must be 1-{limit} plain characters")
+        recipe["name"] = name
+    if "zoom" in dev:
+        out = _make_zoom(dev, recipe, notes, pickup, spec)
+        out["irs"] = ir_suggest.for_recipe(recipe, "zoom")
+        return out
+    if "podgo" in dev:
+        out = _make_podgo(dev, recipe, notes, pickup, spec)
+        out["irs"] = ir_suggest.for_recipe(recipe, "podgo")
+        if not spec.get("keep_result"):
+            out.pop("_res")
+        return out
+    res = write(recipe, firmware, None, False)
+    breakdown = patch_api.describe(res.data, firmware)
+    used = {SLOT_NAMES[c.slot] for c in res.choices}
+    for b in breakdown["blocks"]:
+        if b["slot"] not in used:
+            b["unused"] = True
+            b["sentence"] = "Not used by this tone; left off."
+    breakdown["summary"] = patch_api.summary(breakdown["blocks"], breakdown["tempo"], breakdown["controls"])
+    return {
+        "file": base64.b64encode(res.data).decode("ascii"),
+        "name": breakdown["name"],
+        "recipe": recipe,
+        "report": {
+            "notes": notes,
+            "pickup": pickup,
+            "blocks": [{"slot": SLOT_NAMES[c.slot], "part": c.block["id"], "type": c.block["type"],
+                        "on": c.block.get("enabled", True), "model": c.model["name"],
+                        "why": c.block.get("why"), "matched": c.matched, "notes": c.notes}
+                       for c in res.choices],
+            "dropped": res.dropped,
+            "guitar_changes": res.adapt_changes,
+            "controls": res.controls,
+            "by_hand": res.not_written,
+        },
+        "breakdown": breakdown,
+        "irs": ir_suggest.for_recipe(recipe, "ampero"),
+    }
+
+
+def _make_zoom(dev: dict, recipe: dict, notes: list[str], pickup: str, spec: dict) -> dict:
+    out = spec.get("zoom_out") or "LINE"
+    res = zoom_write.write(recipe, dev["zoom"], None, out)
+    data = zoom_write.to_json(res)
+    return {
+        "device": dev["id"],
+        "name": res.patch.name,
+        "recipe": recipe,
+        "zoom": data["patch"],
+        "report": {
+            "notes": notes,
+            "pickup": pickup,
+            "blocks": [{"slot": f"FX{c['slot']}", "part": c["block"], "type": c["type"], "on": c["on"],
+                        "model": c["model"], "why": c.get("why"), "matched": c["matched"], "notes": c["notes"]}
+                       for c in res.choices],
+            "dropped": res.dropped,
+            "guitar_changes": res.adapt_changes,
+            "controls": [],
+            "by_hand": res.by_hand,
+        },
+        "summary": zoom_summary(res),
+    }
+
+
+def _make_podgo(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: dict) -> dict:
+    res = podgo_write.write(recipe, None, dev["podgo"], spec.get("prefer"))
+    d = pgp.describe(res.doc)
+    return {
+        "device": dev["id"],
+        "name": d["name"],
+        "recipe": recipe,
+        "pgp": base64.b64encode(res.data).decode("ascii"),
+        "podgo": {"firmware": d["firmware"], "tempo": d["tempo"], "dsp": res.dsp,
+                  "blocks": [b for b in d["blocks"] if not b.get("empty")]},
+        "report": {
+            "notes": notes,
+            "pickup": pickup,
+            "blocks": [{"slot": c["slot"].replace("block", "Block "), "part": c["part"], "type": c["type"],
+                        "on": c["on"], "model": c["model"], "why": c.get("why") or (
+                            "POD Go's stock block (every preset has it)" if c["part"] == "(built-in)" else None),
+                        "matched": c["matched"], "notes": c["notes"]}
+                       for c in res.choices],
+            "dropped": res.dropped,
+            "guitar_changes": res.adapt_changes,
+            "controls": res.controls,
+            "by_hand": res.by_hand,
+        },
+        "summary": podgo_summary(res),
+        "_res": res,
+    }
+
+
+def podgo_summary(res) -> str:
+    amp = next((c for c in res.choices if c["role"] == "amp" and c["part"] != "(built-in)"), None)
+    parts = []
+    if amp:
+        parts.append(amp["model"] + (f" ({amp['based_on']})" if amp.get("based_on") else "") + " amp")
+    others = [f"{c['model']}{'' if c['on'] else ' (off)'}" for c in res.choices
+              if c is not amp and c["part"] != "(built-in)"]
+    if others:
+        parts.append("with " + ", ".join(others))
+    free = sum(c["role"] == "free" for c in res.choices)
+    return (" ".join(parts) or "No effects") + f". {free} of {pgp.FREE_SLOTS} free blocks used."
+
+
+def translate(body: dict) -> dict:
+    """POST /api/translate: a patch from one device -> the same tone on another, with what's missing.
+
+    body: {"source": {"prst": "<base64>"} or {"zoom": <zoom patch>} or {"pgp": "<base64>"}, "device": target,
+           "firmware": "4.0" (Ampero source and/or target), "zoom_out": "LINE", "name": optional,
+           "from_guitar": {"profile", "pickup"} (what the patch was set up on; optional),
+           "to_guitar": {"profile", "pickup"} (move it to this guitar, #21; optional)}
+    """
+    if not isinstance(body, dict):
+        raise ValueError("send an object")
+    src = body.get("source")
+    if not isinstance(src, dict):
+        raise ValueError("source must be {prst: base64}, {zoom: patch} or {pgp: base64}")
+    firmware = str(body.get("firmware", "4.0"))
+    if firmware not in DEVICES[0]["firmwares"]:
+        raise ValueError(f"unknown firmware {firmware!r}")
+    if "prst" in src:
+        data = base64.b64decode(str(src["prst"]), validate=True)
+        patch_api._decode(data)  # size and format checks
+        recipe, origin, notes = tr.from_ampero(data, firmware)
+        source = {"device": "ampero", "name": recipe["name"]}
+    elif "zoom" in src:
+        recipe, origin, notes = tr.from_zoom(src["zoom"])
+        source = {"device": "zoom-g1-on" if src["zoom"].get("device") == "g1on" else "zoom-g1x-on",
+                  "name": recipe["name"]}
+    elif "pgp" in src:
+        data = base64.b64decode(str(src["pgp"]), validate=True)
+        if len(data) > 512 * 1024:
+            raise ValueError("that file is too big to be a POD Go preset")
+        recipe, origin, notes = tr.from_podgo(data)
+        source = {"device": "podgo", "name": recipe["name"]}
+    else:
+        raise ValueError("source must be {prst: base64}, {zoom: patch} or {pgp: base64}")
+    dev = next((d for d in DEVICES if d["id"] == body.get("device")), None)
+    if not dev or not dev["ready"]:
+        raise ValueError("pick a device to translate to")
+    errors = tr.check(recipe)
+    if errors:
+        raise ValueError("the patch couldn't be read back cleanly: " + "; ".join(errors[:3]))
+    guitar_move = None
+    to_g, from_g = body.get("to_guitar") or None, body.get("from_guitar") or None
+    if to_g:
+        dst, dst_pickup = _guitar(to_g, "to_guitar", allow_reference=False)
+        if from_g:
+            src, src_pickup = _guitar(from_g, "from_guitar", allow_reference=True)
+        else:
+            src, src_pickup = REFERENCE, None
+            notes.append("The guitar the patch was made on wasn't given: taken as a medium-output passive humbucker")
+        recipe, changes, gnotes = move(recipe, src, src_pickup, dst, dst_pickup)
+        guitar_move = {"from": src, "from_pickup": src_pickup, "to": dst, "to_pickup": recipe["guitar"]["pickup"],
+                       "changes": changes, "notes": gnotes}
+    src_name = next(d["name"] for d in DEVICES if d["id"] == source["device"])
+    notes = [f"Translated from the {src_name} patch '{source['name']}'"] + notes
+    spec = {"name": body.get("name") or None, "zoom_out": body.get("zoom_out")}
+    if not spec["name"] and "zoom" in dev:
+        spec["name"] = zoom_write.fit_name(recipe["name"])
+    if not spec["name"] and "podgo" in dev:
+        spec["name"] = zoom_write.fit_name(recipe["name"], pgp.NAME_MAX)
+    if "podgo" in dev:
+        spec["prefer"] = tr.podgo_prefer(origin)
+        spec["keep_result"] = True
+    out = _build(dev, recipe, notes, recipe.get("guitar", {}).get("pickup"), spec, firmware)
+    if guitar_move:
+        out["report"]["guitar_changes"] = guitar_move["changes"]
+    target = dev.get("zoom") or dev.get("podgo") or "ampero"
+    if "podgo" in dev:
+        placed = podgo_write.placed(out.pop("_res"))
+    elif "zoom" in dev:
+        placed = {}
+        for b in out["report"]["blocks"]:
+            m = zoom_write.MODELS[b["model"]]
+            placed[b["part"]] = {"model": m["name"], "based_on": m.get("based_on"), "tags": m.get("tags", {})}
+        amp = next((e for e in out["zoom"]["effects"] if "CAB" in e["values"]), None)
+        cab = tr._cab_entry(amp["values"].get("CAB")) if amp else None
+        cab_block = next((b for b in recipe["chain"] if b["type"] in ("cab", "acoustic-body", "user-ir")), None)
+        if cab and cab_block:
+            placed[cab_block["id"]] = {"model": cab["name"], "based_on": cab.get("description"),
+                                       "tags": cab.get("tags", {})}
+    else:
+        cat = patch_api._catalog(firmware)
+        placed = {}
+        for b in out["report"]["blocks"]:
+            m = next(x for x in cat[b["slot"]]["models"] if x["name"] == b["model"])
+            placed[b["part"]] = {"model": m["name"], "based_on": m.get("based_on"), "tags": m.get("tags", {})}
+    out["missing"] = tr.missing(recipe, origin, placed, target, out["report"]["by_hand"])
+    out["missing"]["guitar"] = guitar_move
+    out["source"] = source
+    out["translated"] = True
+    return out
+
+
+def _guitar(g, what: str, allow_reference: bool) -> tuple[str, str | None]:
+    if not isinstance(g, dict):
+        raise ValueError(f"{what} must be {{profile, pickup}}")
+    pid, pickup = g.get("profile"), g.get("pickup") or None
+    if allow_reference and pid == REFERENCE:
+        return pid, None
+    if pid not in PROFILES["guitars"]:
+        raise ValueError(f"{what}: pick one of the guitars")
+    if pickup is not None and pickup not in PROFILES["guitars"][pid]["positions"]:
+        raise ValueError(f"{what}: that guitar has no {pickup!r} position")
+    return pid, pickup
+
+
+def zoom_decode(body: dict) -> dict:
+    """POST /api/zoom/decode {hex}: a patch dump read from the pedal -> the patch."""
+    try:
+        msg = [int(h, 16) for h in str(body.get("hex", "")).split()]
+    except ValueError:
+        raise ValueError("hex must be space-separated bytes") from None
+    if not 10 < len(msg) < 400:
+        raise ValueError("that isn't a patch dump")
+    patch = zoom_sysex.decode(zoom_sysex.parse_dump(msg))
+    patch["device"] = "g1on" if msg[3] == 0x63 else "g1xon"
+    unknown = [e["id"] for e in patch["effects"] if not e["model"]]
+    return {"patch": patch, "unknown": unknown}
+
+
+def zoom_plan(body: dict) -> dict:
+    """POST /api/zoom/sysex: the MIDI messages that put a made patch on the pedal (see zoom/sysex.py)."""
+    dev = next((d for d in DEVICES if d["id"] == body.get("device") and "zoom" in d), None)
+    if dev is None:
+        raise ValueError("device must be a Zoom G1 On / G1X On")
+    patch = body.get("patch")
+    if not isinstance(patch, dict) or not isinstance(patch.get("effects"), list):
+        raise ValueError("patch must be the 'zoom' object from /api/make")
+    slot = body.get("slot")
+    return zoom_sysex.plan(patch, dev["zoom"], str(body.get("action") or "edit"),
+                           None if slot is None else int(slot), body.get("pedal") or None)
+
+
+def zoom_summary(res) -> str:
+    fx = res.patch.effects
+    amp = next((c for c in res.choices if c["type"] == "amp"), None)
+    parts = []
+    if amp:
+        parts.append(f"{amp['model']}" + (f" ({amp['based_on']})" if amp.get("based_on") else "") + " amp")
+    others = [f"{c['model']}{'' if c['on'] else ' (off)'}" for c in res.choices if c is not amp]
+    if others:
+        parts.append("with " + ", ".join(others))
+    return (" ".join(parts) or "No effects") + f". {len(fx)} of 5 effect slots used."
+
+
+def meta() -> dict:
+    return {"devices": DEVICES, "guitars": guitars(), "claude": claude_ready()}

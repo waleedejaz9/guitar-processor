@@ -1,0 +1,19 @@
+wrote patches\jackson-nu-metal-dynamic.prst (507 bytes, firmware 4.0)
+Adjustments:
+  - boost gain 5 -> 0: the bridge pickup (EMG 81, active) is 6 dB hotter than the reference pickup
+  - amp gain 40 -> 28: the bridge pickup (EMG 81, active) is 6 dB hotter than the reference pickup
+  - eq: -1 dB at 2500 Hz: EMG 81 is hot and already compressed; less gain needed, slight upper-mid trim.
+  - gate threshold 35 -> 25: low-noise pickup
+Blocks (signal order):
+  NR   gate -> Smart Gate (#0; matched type)
+  FX2  boost (off) -> Green Drive (#0; matched type, family)
+  AMP  amp -> Rector Dual M (#113; matched type, family, group; model number likely)
+  CAB  cab -> Rector 4x12 (#36; matched type, family, group, size)
+  EQ   eq -> Graphic EQ (#5; matched type)
+  RVB  reverb -> Room (#0; matched type, family)
+Controls:
+  CTRL 'Chorus wall' toggles FX2 (boost, off at patch load)
+Set these by hand on the device:
+  - cab Rector 4x12: mic dynamic, mic_position cap-edge, low_cut_hz 80, high_cut_hz 7000
+  - patch volume 65 (location in the file not known yet)
+Checker: no problems

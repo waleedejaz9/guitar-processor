@@ -1,0 +1,20 @@
+wrote patches\strat-u2-chime.prst (507 bytes, firmware 4.0)
+Adjustments:
+  - amp gain 45 -> 53: the bridge pickup (alnico single-coil) is 4 dB weaker than the reference pickup
+  - guitar-eq: -2.5 dB at 3000 Hz, +1.5 dB at 150 Hz: Strat bridge is thin and harsh: cut the bite, add low end.
+  - added guitar-gate (threshold 25): single-coil hum gets loud with this much gain
+Blocks (signal order):
+  NR   guitar-gate -> Smart Gate (#0; matched type)
+  FX1  comp -> Comprosso (#0; matched type, family)
+  AMP  amp -> Voxy 30HW TB (#49; matched type, family, group; model number likely)
+       no knob for: bright
+  CAB  cab -> Voxy 2x12 (#15; matched type, family, group, size)
+  EQ   guitar-eq -> Graphic EQ (#5; matched type)
+       3000 Hz -2.5 dB went to the 4kHz band
+  DLY  delay -> Pure Eko (#2; matched type, family)
+       1/8. at 120 BPM = 375 ms; Sync left off so the time stays put (tap tempo won't move it)
+  RVB  reverb -> Plate (#3; matched type, family)
+Set these by hand on the device:
+  - cab Voxy 2x12: mic dynamic, mic_position cap-edge, low_cut_hz 100, high_cut_hz 8000
+  - patch volume 70 (location in the file not known yet)
+Checker: no problems

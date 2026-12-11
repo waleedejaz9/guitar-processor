@@ -1,0 +1,8374 @@
+{
+ "device": "Hotone Ampero (MP-100)",
+ "firmware": "4.0, 4.1",
+ "source": "Ampero Online Manual for All Versions EN, Firmware V4.1",
+ "note": "index = position in the V4.1 manual's effect list (1-based). Models with added_in '4.1' do not exist on firmware 4.0; filter them out to get the 4.0 list. How list position maps to the model number stored in .prst files is NOT yet confirmed for every module; see ampero/README.md.",
+ "slots": [
+  "FX1",
+  "FX2",
+  "AMP",
+  "NR",
+  "CAB",
+  "EQ",
+  "FX3",
+  "DLY",
+  "RVB"
+ ],
+ "modules": [
+  {
+   "module": "FX",
+   "models": [
+    {
+     "index": 1,
+     "category": "Dynamic",
+     "name": "Comprosso",
+     "based_on": "Ross Compressor",
+     "description": "Based on the legendary Ross Compressor",
+     "params": [
+      {
+       "name": "Sustain",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "compressor",
+      "family": "dyna-comp",
+      "voicing": [
+       "compressed",
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "category": "Dynamic",
+     "name": "Comparoma 4",
+     "based_on": "Keeley C4 4-knob compressor",
+     "description": "Based on the Keeley C4 4-knob compressor",
+     "params": [
+      {
+       "name": "Sustain",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Clipping",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "compressor",
+      "family": "keeley-compressor",
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 3,
+     "category": "Dynamic",
+     "name": "Blue Sustainer",
+     "based_on": null,
+     "description": "Based on a legendary 3-knob VCA blue compressor/sustainer",
+     "params": [
+      {
+       "name": "Sustain",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "compressor",
+      "family": "boss-cs",
+      "voicing": [
+       "compressed"
+      ],
+      "likely_gear": "Boss CS-3"
+     }
+    },
+    {
+     "index": 4,
+     "category": "Dynamic",
+     "name": "Squeezer",
+     "based_on": null,
+     "description": "Flexible, fully adjustable compressor effect",
+     "params": [
+      {
+       "name": "Threshold",
+       "range": "0~100"
+      },
+      {
+       "name": "Ratio",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "0~100"
+      },
+      {
+       "name": "Release",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Blend",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "compressor",
+      "family": "studio-compressor",
+      "voicing": [
+       "transparent",
+       "flexible"
+      ]
+     }
+    },
+    {
+     "index": 5,
+     "category": "Dynamic",
+     "name": "Affinity Boost",
+     "based_on": "Xotic AC Booster",
+     "description": "Based on famous Xotic AC Booster pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "xotic-ac",
+      "gain": 1,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 6,
+     "category": "Dynamic",
+     "name": "Beefy Boost",
+     "based_on": "Xotic BB Preamp",
+     "description": "Based on famous Xotic BB Preamp pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "xotic-bb",
+      "gain": 2,
+      "voicing": [
+       "mid-forward",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 7,
+     "category": "Dynamic",
+     "name": "Pristine Boost",
+     "based_on": "Xotic RC Booster",
+     "description": "Based on famous Xotic RC Booster pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "xotic-rc",
+      "gain": 1,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 8,
+     "category": "Dynamic",
+     "name": "FET Boost",
+     "based_on": null,
+     "description": "Based on legendary green clip-on FET Preamp",
+     "params": [
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Low Cut",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "clean-boost",
+      "gain": 0
+     }
+    },
+    {
+     "index": 9,
+     "category": "Dynamic",
+     "name": "Enhancer",
+     "based_on": "Xotic EP Booster",
+     "description": "Based on famous Xotic EP Booster pedal",
+     "params": [
+      {
+       "name": "+3dB",
+       "range": "Off/On"
+      },
+      {
+       "name": "Bright",
+       "range": "Off/On"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "echoplex-preamp",
+      "gain": 0,
+      "voicing": [
+       "sparkle",
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 10,
+     "category": "Dynamic",
+     "name": "Forest Boost",
+     "based_on": "Fortin Grind",
+     "description": "Based on the Fortin Grind booster pedal which helps tighten up your tone",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "fortin-grind",
+      "gain": 0,
+      "voicing": [
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 11,
+     "category": "Dynamic",
+     "name": "Gated Boost",
+     "based_on": null,
+     "description": "Pure boost designed for modern Dentlemen and metalheads with built-in noise gate and low cut function",
+     "params": [
+      {
+       "name": "Boost",
+       "range": "0~100"
+      },
+      {
+       "name": "Gate",
+       "range": "0~100"
+      },
+      {
+       "name": "Low Cut",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "tight-boost",
+      "gain": 0,
+      "voicing": [
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 12,
+     "category": "Dynamic",
+     "name": "Micro Boost",
+     "based_on": "MXR M133 Micro Amp",
+     "description": "Based on the legendary MXR M133 Micro Amp pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "boost",
+      "family": "mxr-micro-amp",
+      "gain": 0,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 13,
+     "category": "Frequency",
+     "name": "Acoustic Refiner",
+     "based_on": null,
+     "description": "Designed for acoustic instruments, bringing you a more natural \"woody\" acoustic sound",
+     "params": [
+      {
+       "name": "Shape",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "acoustic-sim",
+      "family": "acoustic-refiner",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 14,
+     "category": "Frequency",
+     "name": "AC Sim",
+     "based_on": null,
+     "description": "Acoustic guitar simulator designed for guitars",
+     "params": [
+      {
+       "name": "Body",
+       "range": "0~100"
+      },
+      {
+       "name": "Top",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "Standard/Jumbo/Enhanced/Piezo"
+      }
+     ],
+     "tags": {
+      "type": "acoustic-sim",
+      "family": "acoustic-sim"
+     }
+    },
+    {
+     "index": 15,
+     "category": "Frequency",
+     "name": "Dynamic Basso",
+     "based_on": null,
+     "description": "A special envelope filter (a.k.a. touch wah) designed for bassists, provides a natural, smooth sound full of analog feel",
+     "params": [
+      {
+       "name": "Sens",
+       "range": "0~100"
+      },
+      {
+       "name": "Res",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "envelope-filter",
+      "family": "envelope-filter",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 16,
+     "category": "Frequency",
+     "name": "Toucher",
+     "based_on": null,
+     "description": "A wide ranged envelope filter (a.k.a. touch wah) designed for guitarists and bassists that is touch-sensitive and flexible",
+     "params": [
+      {
+       "name": "Sens",
+       "range": "0~100"
+      },
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "Guitar/Bass"
+      }
+     ],
+     "tags": {
+      "type": "envelope-filter",
+      "family": "envelope-filter"
+     }
+    },
+    {
+     "index": 17,
+     "category": "Frequency",
+     "name": "Crier",
+     "based_on": null,
+     "description": "Providing a variable auto wah effect for both guitars and basses",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Low",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "High",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "auto-wah",
+      "family": "auto-wah"
+     }
+    },
+    {
+     "index": 18,
+     "category": "Frequency",
+     "name": "Voxy Wah",
+     "based_on": "VOX V846",
+     "description": "Based on legendary VOX V846 wah pedal",
+     "params": [
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "wah",
+      "family": "vox-wah"
+     }
+    },
+    {
+     "index": 19,
+     "category": "Frequency",
+     "name": "Cry Wah",
+     "based_on": "Dunlop CryBaby",
+     "description": "Based on legendary Dunlop CryBaby wah pedal",
+     "params": [
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "wah",
+      "family": "crybaby"
+     }
+    },
+    {
+     "index": 20,
+     "category": "Frequency",
+     "name": "Petrus Wah",
+     "based_on": "Dunlop CryBaby JP95",
+     "description": "Based on famous Dunlop CryBaby JP95 wah pedal",
+     "params": [
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "wah",
+      "family": "crybaby"
+     }
+    },
+    {
+     "index": 21,
+     "category": "Frequency",
+     "name": "Soul Press",
+     "based_on": "Hotone Soul Press (WAH mode)",
+     "description": "Based on Hotone Soul Press (WAH mode)",
+     "params": [
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "wah",
+      "family": "hotone-wah"
+     }
+    },
+    {
+     "index": 22,
+     "category": "Frequency",
+     "name": "Bass Press",
+     "based_on": "Hotone Bass Press (WAH mode)",
+     "description": "Based on Hotone Bass Press (WAH mode)",
+     "params": [
+      {
+       "name": "Range",
+       "range": "0~100"
+      },
+      {
+       "name": "Q",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "wah",
+      "family": "hotone-wah",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 23,
+     "category": "Frequency",
+     "name": "Clean Octa",
+     "based_on": null,
+     "description": "Provides polyphonic octave effect",
+     "params": [
+      {
+       "name": "Low Oct",
+       "range": "0~100"
+      },
+      {
+       "name": "High Oct",
+       "range": "0~100"
+      },
+      {
+       "name": "Dry",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "octave",
+      "family": "poly-octave"
+     }
+    },
+    {
+     "index": 24,
+     "category": "Frequency",
+     "name": "Dirty Octa",
+     "based_on": null,
+     "description": "Provides distorted polyphonic octave effect with distortion",
+     "params": [
+      {
+       "name": "Oct 1",
+       "range": "0~100"
+      },
+      {
+       "name": "Oct 2",
+       "range": "0~100"
+      },
+      {
+       "name": "Dry",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "octave",
+      "family": "octave-fuzz",
+      "gain": 3
+     }
+    },
+    {
+     "index": 25,
+     "category": "Frequency",
+     "name": "Harmony",
+     "based_on": "Hotone Harmony",
+     "description": "Polyphonic pitch shifter/harmonizer based on Hotone Harmony",
+     "params": [
+      {
+       "name": "Hi Pitch",
+       "range": "0~+24"
+      },
+      {
+       "name": "Low Pitch",
+       "range": "0~-24"
+      },
+      {
+       "name": "Dry",
+       "range": "0~100"
+      },
+      {
+       "name": "Hi Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Low Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "harmonizer",
+      "family": "harmonizer"
+     }
+    },
+    {
+     "index": 26,
+     "category": "Frequency",
+     "name": "Telephone Line",
+     "based_on": null,
+     "description": "Simulates vintage telephone effect",
+     "params": [
+      {
+       "name": "Noise",
+       "range": "0~100"
+      },
+      {
+       "name": "Shake",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "lofi-filter",
+      "family": "telephone"
+     }
+    },
+    {
+     "index": 27,
+     "category": "Frequency",
+     "name": "Satisfaction",
+     "based_on": null,
+     "description": "Vintage tape saturation simulater providing analog warmth and natural distortion",
+     "params": [
+      {
+       "name": "Saturation",
+       "range": "0~100"
+      },
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "High Cut",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "tape-saturation",
+      "family": "tape-saturation",
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 28,
+     "category": "Frequency",
+     "name": "Path Filter",
+     "based_on": null,
+     "description": "A 4-step auto filter machine for creating synth-like sounds",
+     "params": [
+      {
+       "name": "Step 1",
+       "range": "0~100"
+      },
+      {
+       "name": "Step 2",
+       "range": "0~100"
+      },
+      {
+       "name": "Step 3",
+       "range": "0~100"
+      },
+      {
+       "name": "Step 4",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "step-filter",
+      "family": "step-filter"
+     }
+    },
+    {
+     "index": 29,
+     "category": "Frequency",
+     "name": "Bit Krusher",
+     "based_on": null,
+     "description": "Provides bitcrushing/sample reducing effect with musical fashion",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Krush",
+       "range": "0~100"
+      },
+      {
+       "name": "Bit",
+       "range": "0~100"
+      },
+      {
+       "name": "Hi Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Lo Cut",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "bitcrusher",
+      "family": "bitcrusher"
+     }
+    },
+    {
+     "index": 30,
+     "category": "Frequency",
+     "name": "Ring Mod",
+     "based_on": null,
+     "description": "A ring modulator for creating intresting inharmonic frequency spectra (like bells and chimes)",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Freq",
+       "range": "0~100"
+      },
+      {
+       "name": "Fine",
+       "range": "-50~0~+50"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "ring-mod",
+      "family": "ring-mod"
+     }
+    },
+    {
+     "index": 31,
+     "category": "Frequency",
+     "name": "Pitch Shift",
+     "based_on": null,
+     "description": "A polyphonic pitch shifter with max. 2 octaves pitch shifting range",
+     "params": [
+      {
+       "name": "Pitch",
+       "range": "-24~+24"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Position",
+       "range": "0~100"
+      },
+      {
+       "name": "Dry",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "pitch-shift",
+      "family": "whammy"
+     }
+    },
+    {
+     "index": 32,
+     "category": "Overdrive/Distortion",
+     "name": "Green Drive",
+     "based_on": "Ibanez TS-808 Tube Screamer",
+     "description": "Based on legenary Ibanez TS-808 Tube Screamer overdrive pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "tube-screamer",
+      "gain": 2,
+      "voicing": [
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 33,
+     "category": "Overdrive/Distortion",
+     "name": "Yellow Drive",
+     "based_on": null,
+     "description": "Based on the legendary 2-knob yellow overdrive pedal with thick, cream like sound character, one of the earliest dirt pedals",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "boss-od",
+      "gain": 2,
+      "voicing": [
+       "thick",
+       "warm"
+      ],
+      "likely_gear": "Boss OD-1"
+     }
+    },
+    {
+     "index": 34,
+     "category": "Overdrive/Distortion",
+     "name": "Swarm Drive",
+     "based_on": "Providence SOV-2 Stampede OD",
+     "description": "Based on Providence SOV-2 Stampede OD overdrive pedal, delivering natural overdrive tone without affecting the sound character of your guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "stampede-od",
+      "gain": 2,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 35,
+     "category": "Overdrive/Distortion",
+     "name": "Super Drive",
+     "based_on": null,
+     "description": "Based on the legendary 3-knob yellow overdrive pedal, reproducing the thick, warm sound produced by asymmetric overdrive circuitry",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "tube-screamer",
+      "gain": 2,
+      "voicing": [
+       "mid-forward",
+       "warm"
+      ],
+      "likely_gear": "Boss SD-1"
+     }
+    },
+    {
+     "index": 36,
+     "category": "Overdrive/Distortion",
+     "name": "Screamood",
+     "based_on": null,
+     "description": "Classic overdrive Inspired by legendary TS-style overdrive served with its most enduring modification",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Fat",
+       "range": "Off/On"
+      },
+      {
+       "name": "Air",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "tube-screamer",
+      "gain": 2,
+      "voicing": [
+       "mid-forward",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 37,
+     "category": "Overdrive/Distortion",
+     "name": "Dr. Blues",
+     "based_on": null,
+     "description": "Based on an legendary 3-knob Blues overdrive pedal providing full-range overdriven sound, great for both guitars and basses",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "blues-driver",
+      "gain": 2,
+      "voicing": [
+       "full",
+       "bright"
+      ],
+      "likely_gear": "Boss BD-2"
+     }
+    },
+    {
+     "index": 38,
+     "category": "Overdrive/Distortion",
+     "name": "Force Drive",
+     "based_on": "Fulltone OCD V3",
+     "description": "Based on legendary Fulltone OCD V3 overdrive pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "LP/HP"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "fulltone-ocd",
+      "gain": 3,
+      "voicing": [
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 39,
+     "category": "Overdrive/Distortion",
+     "name": "Tube Clipper",
+     "based_on": "B. K. Butler Tube Driver",
+     "description": "Based on legendary B. K. Butler Tube Driver real tube overdrive pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "tube-driver",
+      "gain": 2,
+      "voicing": [
+       "warm",
+       "smooth"
+      ]
+     }
+    },
+    {
+     "index": 40,
+     "category": "Overdrive/Distortion",
+     "name": "Zen Garden",
+     "based_on": "Hermida Zendrive",
+     "description": "Based on legendary Hermida Zendrive overdrive pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Voice",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "dumble-in-a-box",
+      "gain": 2,
+      "voicing": [
+       "smooth",
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 41,
+     "category": "Overdrive/Distortion",
+     "name": "Direct Touch",
+     "based_on": "Barber Direct Drive",
+     "description": "Based on Barber Direct Drive overdrive with flat and natrural response",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Harmonics",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "barber-direct-drive",
+      "gain": 2,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 42,
+     "category": "Overdrive/Distortion",
+     "name": "Big Pie",
+     "based_on": "Electro-Harmonix Big Muff Pi",
+     "description": "Based on legendary Electro-Harmonix Big Muff Pi fuzz/distortion pedal",
+     "params": [
+      {
+       "name": "Sustain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "fuzz",
+      "family": "big-muff",
+      "gain": 4,
+      "voicing": [
+       "scooped",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 43,
+     "category": "Overdrive/Distortion",
+     "name": "Face Fuzz",
+     "based_on": "Dallas-Arbiter Fuzz Face",
+     "description": "Based on legendary Dallas-Arbiter Fuzz Face fuzz pedal",
+     "params": [
+      {
+       "name": "Fuzz",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "fuzz",
+      "family": "fuzz-face",
+      "gain": 3,
+      "voicing": [
+       "warm",
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 44,
+     "category": "Overdrive/Distortion",
+     "name": "Bend Fuzz",
+     "based_on": "Sola Sound Tone Bender MkII",
+     "description": "Based on legendary Sola Sound Tone Bender MkII fuzz peal",
+     "params": [
+      {
+       "name": "Fuzz",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "fuzz",
+      "family": "tone-bender",
+      "gain": 3,
+      "voicing": [
+       "raw",
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 45,
+     "category": "Overdrive/Distortion",
+     "name": "Black Tail",
+     "based_on": "ProCo The Rat (early LM308 OP-amp version)",
+     "description": "Based on legendary ProCo The Rat distortion (early LM308 OP-amp version)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Filter",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "rat",
+      "gain": 3,
+      "voicing": [
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 46,
+     "category": "Overdrive/Distortion",
+     "name": "Plustortion",
+     "based_on": "MXR M104 Distortion +",
+     "description": "Based on MXR M104 Distortion +, reproducing the legendary Germanium-powered soft clipping distortion",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "mxr-distortion-plus",
+      "gain": 3,
+      "voicing": [
+       "raw"
+      ]
+     }
+    },
+    {
+     "index": 47,
+     "category": "Overdrive/Distortion",
+     "name": "Smooth Dist",
+     "based_on": null,
+     "description": "Based on the legendary 3-knob orange distortion released in late 1970s",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "boss-ds",
+      "gain": 3,
+      "voicing": [
+       "bright",
+       "aggressive"
+      ],
+      "likely_gear": "Boss DS-1"
+     }
+    },
+    {
+     "index": 48,
+     "category": "Overdrive/Distortion",
+     "name": "Governor",
+     "based_on": "Marshall Guv'Nor",
+     "description": "Based on Marshall Guv'Nor distortion pedal",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "marshall-in-a-box",
+      "gain": 3,
+      "voicing": [
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 49,
+     "category": "Overdrive/Distortion",
+     "name": "Crunchist",
+     "based_on": "MI Audio Crunch Box",
+     "description": "Based on MI Audio Crunch Box distortion peal, providing classic UK-style high gain stack sound",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "marshall-in-a-box",
+      "gain": 3,
+      "voicing": [
+       "mid-forward",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 50,
+     "category": "Overdrive/Distortion",
+     "name": "Purple Plexi",
+     "based_on": "Wampler Plexitortion",
+     "description": "Based on Wampler Plexitortion distortion pedal that inspired by UK Plexi-style amps",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "Vintage/Modern"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "marshall-in-a-box",
+      "gain": 3,
+      "voicing": [
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 51,
+     "category": "Overdrive/Distortion",
+     "name": "Panama Lead",
+     "based_on": null,
+     "description": "A tight, thick, raw distortion inspired by the legendary \"Brown Sound\"",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tight",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "distortion",
+      "family": "brown-sound",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 52,
+     "category": "Overdrive/Distortion",
+     "name": "Bass Crusher",
+     "based_on": null,
+     "description": "Based on a yellow bass overdrive pedal with wide tonal range",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Blend",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "bass-drive",
+      "family": "bass-drive",
+      "gain": 2,
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 53,
+     "category": "Overdrive/Distortion",
+     "name": "Solid Steel",
+     "based_on": null,
+     "description": "A bass drive with rich, solid sound and flexible tonal range",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "Normal/Scoop/Edge"
+      },
+      {
+       "name": "Blend",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "bass-drive",
+      "family": "bass-drive",
+      "gain": 2,
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 54,
+     "category": "Overdrive/Distortion",
+     "name": "Precise Attack",
+     "based_on": "Horizon Devices Precision Drive",
+     "description": "Based on the famous Horizon Devices Precision Drive. Designed by Misha Mansoor, this pedal is an everything solution for progressive musicians.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "1/2/3/4/5/6"
+      },
+      {
+       "name": "Gate",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "overdrive",
+      "family": "precision-drive",
+      "gain": 1,
+      "voicing": [
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 55,
+     "category": "Overdrive/Distortion",
+     "name": "Blues Butter",
+     "based_on": "Marshall Bluesbreaker",
+     "description": "This Blues Butter overdrive model recreates the magic of the classic Bluesbreaker sound for you. Based on the Marshall Bluesbreaker overdrive pedal, this low-mid-gain overdrive will add sweetness (and a little wildness) to your guitar sound. You can use it as a clean boost too!",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "overdrive",
+      "family": "bluesbreaker",
+      "gain": 1,
+      "voicing": [
+       "transparent",
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 56,
+     "category": "Overdrive/Distortion",
+     "name": "Magic T",
+     "based_on": "Paul Cochrane Timmy (V2)",
+     "description": "Magic T is an overdrive model based on the legendary Paul Cochrane Timmy overdrive (V2) pedal - one of the first transparent overdrive pedals. Like the original, Magic T pushes your amp/guitar to the limit while maintaining the original flavor and dynamics.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "I/II/III"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "overdrive",
+      "family": "timmy",
+      "gain": 1,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 57,
+     "category": "Overdrive/Distortion",
+     "name": "Prince of Drive",
+     "based_on": "Analog.Man Prince of Tone",
+     "description": "Prince of Drive is based on the famous Analog.Man Prince of Tone overdrive pedal, one of the best transparent overdrive pedals.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "0~100"
+      },
+      {
+       "name": "HF Trim",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "overdrive",
+      "family": "bluesbreaker",
+      "gain": 2,
+      "voicing": [
+       "transparent"
+      ]
+     }
+    },
+    {
+     "index": 58,
+     "category": "Overdrive/Distortion",
+     "name": "Behemoth M",
+     "based_on": "Darkglass Microtubes B7K Analog Bass Preamp",
+     "description": "The Behemoth M is based on the famous Darkglass Microtubes B7K Analog Bass Preamp pedal. This pedal can turn your whispering bass into a growling monster, all while preserving the clarity. Onboard EQ gives you wide tonal flexibility.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Blend",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Low",
+       "range": "0~100"
+      },
+      {
+       "name": "Low Mid",
+       "range": "0~100"
+      },
+      {
+       "name": "High Mid",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "Cut/Boost/Flat"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "bass-drive",
+      "family": "darkglass-b7k",
+      "gain": 3,
+      "voicing": [
+       "aggressive"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 59,
+     "category": "Overdrive/Distortion",
+     "name": "Basshammer 1",
+     "based_on": "Aguilar Tone Hammer Bass Preamp",
+     "description": "Basshammer is based on the famous Aguilar Tone Hammer Bass Preamp pedal, a great swiss army knife for modern bassists. The two types of sound are Drive off/on respectively.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Mid Freq",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "bass-drive",
+      "family": "aguilar-tone-hammer",
+      "gain": 0,
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 60,
+     "category": "Overdrive/Distortion",
+     "name": "Basshammer 2",
+     "based_on": "Aguilar Tone Hammer Bass Preamp",
+     "description": "Basshammer is based on the famous Aguilar Tone Hammer Bass Preamp pedal, a great swiss army knife for modern bassists. The two types of sound are Drive off/on respectively.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Mid Freq",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "bass-drive",
+      "family": "aguilar-tone-hammer",
+      "gain": 2,
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 61,
+     "category": "Modulation",
+     "name": "Aozora Chorus",
+     "based_on": "Arion SCH-1",
+     "description": "Based on legendary Arion SCH-1 stereo chorus pedal, producing classic 1980s chorus tone that loved by Clapton and Landau",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "chorus",
+      "family": "arion-sch1",
+      "voicing": [
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 62,
+     "category": "Modulation",
+     "name": "Grand Choruium",
+     "based_on": null,
+     "description": "Based on the legendary huge ensemble chorus pedal born in late 1970s (chorus mode), producing rich, shimmering vintage analog chorus tone",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "chorus",
+      "family": "boss-ce1",
+      "voicing": [
+       "vintage",
+       "warm"
+      ],
+      "likely_gear": "Boss CE-1 (chorus)"
+     }
+    },
+    {
+     "index": 63,
+     "category": "Modulation",
+     "name": "Liquid C",
+     "based_on": null,
+     "description": "Based on a legendary 4-button purple stereo chorus pedal, providing detailed rich chorus tone that expands sonic dimensions",
+     "params": [
+      {
+       "name": "Mode",
+       "range": "1/2/3/4"
+      }
+     ],
+     "tags": {
+      "type": "chorus",
+      "family": "stereo-chorus",
+      "voicing": [
+       "flexible"
+      ]
+     }
+    },
+    {
+     "index": 64,
+     "category": "Modulation",
+     "name": "Aquaria M",
+     "based_on": null,
+     "description": "A multi-dimensional chorus pedal producing rich surrounding chorus sound, better playing with stereo sound systems",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Filter",
+       "range": "0~100"
+      },
+      {
+       "name": "Depth L",
+       "range": "0~100"
+      },
+      {
+       "name": "Depth C",
+       "range": "0~100"
+      },
+      {
+       "name": "Depth R",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "chorus",
+      "family": "dimension-chorus",
+      "voicing": [
+       "hi-fi"
+      ]
+     }
+    },
+    {
+     "index": 65,
+     "category": "Modulation",
+     "name": "Choruium B",
+     "based_on": null,
+     "description": "Based on the famous ensemble chorus unit tuned for bassists",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "E.Level",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "chorus",
+      "family": "ensemble-chorus",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 66,
+     "category": "Modulation",
+     "name": "Detune",
+     "based_on": null,
+     "description": "Combines a slightly pitch shifted signal with original sound, producing chorus-like tone",
+     "params": [
+      {
+       "name": "Range",
+       "range": "-50 Cents~+50 Cents"
+      },
+      {
+       "name": "Wet",
+       "range": "0~100"
+      },
+      {
+       "name": "Dry",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "detune",
+      "family": "detune"
+     }
+    },
+    {
+     "index": 67,
+     "category": "Modulation",
+     "name": "Jetter",
+     "based_on": null,
+     "description": "Classsic flanging effect that is rich and natural",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "flanger",
+      "family": "flanger"
+     }
+    },
+    {
+     "index": 68,
+     "category": "Modulation",
+     "name": "Jetter B",
+     "based_on": null,
+     "description": "Classic flanging effect tuned for basses",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "flanger",
+      "family": "flanger",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 69,
+     "category": "Modulation",
+     "name": "Jetter N",
+     "based_on": null,
+     "description": "A flanger with negative feedback, producing \"underwater\" style sound",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "flanger",
+      "family": "flanger-negative"
+     }
+    },
+    {
+     "index": 70,
+     "category": "Modulation",
+     "name": "Trem Jet",
+     "based_on": null,
+     "description": "Combines flanger and tremolo in one",
+     "params": [
+      {
+       "name": "Flg Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Flg Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Trm Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Trm Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Flg Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trm Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "flanger-tremolo",
+      "family": "flanger-tremolo"
+     }
+    },
+    {
+     "index": 71,
+     "category": "Modulation",
+     "name": "Pulser",
+     "based_on": null,
+     "description": "Based on a BBD-based blue vibrato pedal, producing natural analog vibrato sound",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "vibrato",
+      "family": "boss-vb",
+      "likely_gear": "Boss VB-2"
+     }
+    },
+    {
+     "index": 72,
+     "category": "Modulation",
+     "name": "Grand Vibrato",
+     "based_on": null,
+     "description": "Based on the legendary huge ensemble chorus pedal born in late 1970s (vibrato mode), producing rich, shimmering vintage analog vibrato tone",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "E.Level",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "vibrato",
+      "family": "boss-ce1",
+      "likely_gear": "Boss CE-1 (vibrato)"
+     }
+    },
+    {
+     "index": 73,
+     "category": "Modulation",
+     "name": "Shiver",
+     "based_on": null,
+     "description": "A classic vibrato effect with wide adjustable range",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "vibrato",
+      "family": "vibrato"
+     }
+    },
+    {
+     "index": 74,
+     "category": "Modulation",
+     "name": "Shiver T",
+     "based_on": null,
+     "description": "A special vibrato with touch-sensitive dynamic depth control",
+     "params": [
+      {
+       "name": "Sens",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "vibrato",
+      "family": "touch-vibrato"
+     }
+    },
+    {
+     "index": 75,
+     "category": "Modulation",
+     "name": "90 Phaser",
+     "based_on": "MXR M101 Phase 90",
+     "description": "Based on legendary MXR M101 Phase 90",
+     "params": [
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "phaser",
+      "family": "mxr-phase90"
+     }
+    },
+    {
+     "index": 76,
+     "category": "Modulation",
+     "name": "Green Phaser",
+     "based_on": null,
+     "description": "Based on a legendary 2-knob green phaser with sharp sound character",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "phaser",
+      "family": "phaser"
+     }
+    },
+    {
+     "index": 77,
+     "category": "Modulation",
+     "name": "Twirl N",
+     "based_on": null,
+     "description": "A highly flexible phaser effect with 3 adjustable notch filters",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Level",
+       "range": "0~100"
+      },
+      {
+       "name": "Notch 1",
+       "range": "0~100"
+      },
+      {
+       "name": "Notch 2",
+       "range": "0~100"
+      },
+      {
+       "name": "Notch 3",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "phaser",
+      "family": "phaser"
+     }
+    },
+    {
+     "index": 78,
+     "category": "Modulation",
+     "name": "Twirl P",
+     "based_on": null,
+     "description": "A special, subtle phaser combines tremolo/pan variations",
+     "params": [
+      {
+       "name": "Phaser Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Phaser Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Pan Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Pan Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Phs Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Pan Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "phaser-pan",
+      "family": "phaser-pan"
+     }
+    },
+    {
+     "index": 79,
+     "category": "Modulation",
+     "name": "Minivibe",
+     "based_on": "Voodoo Lab Micro Vibe",
+     "description": "Based on Voodoo Lab Micro Vibe",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "univibe",
+      "family": "univibe"
+     }
+    },
+    {
+     "index": 80,
+     "category": "Modulation",
+     "name": "Revolver",
+     "based_on": "Shin-ei Uni-Vibe",
+     "description": "Based on legendary Shin-ei Uni-Vibe",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "Chorus/Vibrato"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "univibe",
+      "family": "univibe"
+     }
+    },
+    {
+     "index": 81,
+     "category": "Modulation",
+     "name": "Helicopter",
+     "based_on": "Demeter TRM-1 Tremulator",
+     "description": "Based on legendary Demeter TRM-1 Tremulator, offering classical opto tremolo sound",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "tremolo",
+      "family": "opto-tremolo"
+     }
+    },
+    {
+     "index": 82,
+     "category": "Modulation",
+     "name": "Custom Trem",
+     "based_on": null,
+     "description": "A custom tremolo with 4 different waveforms and super wide tonal range",
+     "params": [
+      {
+       "name": "Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Color",
+       "range": "0~100"
+      },
+      {
+       "name": "Shape",
+       "range": "Sine/Triangle/Square/Sawtooth"
+      },
+      {
+       "name": "Bias",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "tremolo",
+      "family": "tremolo",
+      "voicing": [
+       "flexible"
+      ]
+     }
+    },
+    {
+     "index": 83,
+     "category": "Modulation",
+     "name": "Sweller",
+     "based_on": null,
+     "description": "This model is auto swell effect that creating a violin-like tone. Two parameters make it simple.",
+     "params": [
+      {
+       "name": "Attack",
+       "range": "0~100"
+      },
+      {
+       "name": "Curve",
+       "range": "Line/Exp/Log"
+      }
+     ],
+     "tags": {
+      "type": "auto-swell",
+      "family": "auto-swell"
+     }
+    }
+   ]
+  },
+  {
+   "module": "AMP",
+   "models": [
+    {
+     "index": 1,
+     "category": "Clean",
+     "name": "Tweed Lux",
+     "based_on": "Fender Tweed Deluxe (bright channel, 5E3 version)",
+     "description": "Based on Fender Tweed Deluxe (bright channel, 5E3 version)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-tweed",
+      "group": "clean-american",
+      "gain": 1,
+      "voicing": [
+       "warm",
+       "loose",
+       "compressed"
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "category": "Clean",
+     "name": "Baseman Norm",
+     "based_on": "Fender '59 Bassman (normal channel)",
+     "description": "Based on Fender '59 Bassman (normal channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-tweed",
+      "group": "clean-american",
+      "gain": 1,
+      "voicing": [
+       "warm",
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 3,
+     "category": "Clean",
+     "name": "Black Twin",
+     "based_on": "Fender '65 Twin Reverb",
+     "description": "Based on Fender '65 Twin Reverb",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Bright",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-blackface",
+      "group": "clean-american",
+      "gain": 0,
+      "voicing": [
+       "bright",
+       "scooped",
+       "headroom"
+      ]
+     }
+    },
+    {
+     "index": 4,
+     "category": "Clean",
+     "name": "Voxy 30HW Norm",
+     "based_on": "VOX AC30HW (normal channel)",
+     "description": "Based on VOX AC30HW (normal channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bright",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "vox-ac",
+      "group": "chime-class-a",
+      "gain": 1,
+      "voicing": [
+       "chime",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 5,
+     "category": "Clean",
+     "name": "Superb Dual Clean",
+     "based_on": "Supro Dual-Tone 1624T (clean tone)",
+     "description": "Based on Supro Dual-Tone 1624T (clean tone)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "supro",
+      "group": "crunch-vintage-american",
+      "gain": 1,
+      "voicing": [
+       "raw",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 6,
+     "category": "Clean",
+     "name": "Jazz Clean",
+     "based_on": "\"Jazz Chorus\" solid state combo",
+     "description": "Based on the legendary \"Jazz Chorus\" solid state combo",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bright",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "roland-jc",
+      "group": "clean-solid-state",
+      "gain": 0,
+      "voicing": [
+       "bright",
+       "hi-fi",
+       "headroom"
+      ]
+     }
+    },
+    {
+     "index": 7,
+     "category": "Clean",
+     "name": "Emperor Clean",
+     "based_on": "Matchless Chieftain 212 combo (clean tone)",
+     "description": "Based Matchless Chieftain 212 combo (clean tone)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "matchless",
+      "group": "chime-class-a",
+      "gain": 0,
+      "voicing": [
+       "chime",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 8,
+     "category": "Clean",
+     "name": "Superstar Clean",
+     "based_on": "Mesa/Boogie Lone Star (CH1)",
+     "description": "Based on Mesa/Boogie Lone Star (CH1)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-lonestar",
+      "group": "clean-american",
+      "gain": 0,
+      "voicing": [
+       "warm",
+       "full",
+       "headroom"
+      ]
+     }
+    },
+    {
+     "index": 9,
+     "category": "Clean",
+     "name": "Glacian Clean",
+     "based_on": "Bogner Shiva (20th Anniversary version, Ch1)",
+     "description": "Based on Bogner Shiva (20th Anniversary version, Ch1)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Bright",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-shiva",
+      "group": "clean-boutique",
+      "gain": 0,
+      "voicing": [
+       "warm",
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 10,
+     "category": "Clean",
+     "name": "Dr. 38 Clean",
+     "based_on": "Dr. Z Maz 38 Sr. combo (clean sound)",
+     "description": "Based on Dr. Z Maz 38 Sr. combo (clean sound)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "dr-z",
+      "group": "chime-class-a",
+      "gain": 0,
+      "voicing": [
+       "chime",
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 11,
+     "category": "Clean",
+     "name": "Pendragon Clean",
+     "based_on": "Grindrod Pendragon PG20C (Normal channel, bright off)",
+     "description": "Based on Grindrod Pendragon PG20C (Normal channel, bright off)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "grindrod-pendragon",
+      "group": "clean-boutique",
+      "gain": 0,
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 12,
+     "category": "Clean",
+     "name": "Pendragon Clean+",
+     "based_on": "Grindrod Pendragon PG20C (Normal channel, bright on)",
+     "description": "Based on Grindrod Pendragon PG20C (Normal channel, bright on)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "grindrod-pendragon",
+      "group": "clean-boutique",
+      "gain": 0,
+      "voicing": [
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 13,
+     "category": "Clean",
+     "name": "Hot Kitty Clean",
+     "based_on": "Bad Cat Hot Cat 30 (clean channel)",
+     "description": "Based on Bad Cat Hot Cat 30 (clean channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bad-cat",
+      "group": "chime-class-a",
+      "gain": 1,
+      "voicing": [
+       "chime"
+      ]
+     }
+    },
+    {
+     "index": 14,
+     "category": "Clean",
+     "name": "Soloist 100 Clean",
+     "based_on": "Soldano SLO100 (normal channel, clean sound)",
+     "description": "Based on Soldano SLO100 (normal channel, clean sound)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "soldano",
+      "group": "clean-boutique",
+      "gain": 0,
+      "voicing": [
+       "bright",
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 15,
+     "category": "Clean",
+     "name": "Black Deluxe",
+     "based_on": "Fender Blackface Deluxe Reverb (Normal CH)",
+     "description": "Based on the Fender Blackface Deluxe Reverb amp (Normal CH)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0-100"
+      },
+      {
+       "name": "Treble",
+       "range": "0-100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-blackface",
+      "group": "clean-american",
+      "gain": 1,
+      "voicing": [
+       "sparkle",
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 16,
+     "category": "Clean",
+     "name": "Black Deluxe+",
+     "based_on": "Fender Blackface Deluxe Reverb (Vibrato CH)",
+     "description": "Based on the Fender Blackface Deluxe Reverb amp (Vibrato CH, more popular among musicians)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0-100"
+      },
+      {
+       "name": "Treble",
+       "range": "0-100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-blackface",
+      "group": "clean-american",
+      "gain": 1,
+      "voicing": [
+       "sparkle",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 17,
+     "category": "Clean",
+     "name": "Brown King Clean",
+     "based_on": "Fender Brownface Vibro-King (FAT switch off)",
+     "description": "The Brown King Clean is an amp simulator based on the Fender Brownface Vibro-King amp (FAT switch off), one of Gary Clark Jr.'s favorite. It gives you a beautiful shimmering clean when turned down, and a serious touch-sensitive dirt when cranked up.",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0-100"
+      },
+      {
+       "name": "Output",
+       "range": "0-100"
+      },
+      {
+       "name": "Bass",
+       "range": "0-100"
+      },
+      {
+       "name": "Middle",
+       "range": "0-100"
+      },
+      {
+       "name": "Treble",
+       "range": "0-100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "fender-brownface",
+      "group": "clean-american",
+      "gain": 0,
+      "voicing": [
+       "warm",
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 18,
+     "category": "Clean",
+     "name": "Silver Master",
+     "based_on": "Fender Silverface Bandmaster (early AB763 version)",
+     "description": "The Silver Master is based on the legendary Fender Silverface Bandmaster amp (early AB763 version), which was treated as the \"holy grail of Fender tone\". Not much tweaking is needed - Just plug in, turn up the volume and feel the magic.",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0-100"
+      },
+      {
+       "name": "Output",
+       "range": "0-100"
+      },
+      {
+       "name": "Bass",
+       "range": "0-100"
+      },
+      {
+       "name": "Treble",
+       "range": "0-100"
+      },
+      {
+       "name": "Bright",
+       "range": "0-100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "fender-blackface",
+      "group": "clean-american",
+      "gain": 0,
+      "voicing": [
+       "bright",
+       "headroom"
+      ]
+     }
+    },
+    {
+     "index": 19,
+     "category": "Clean",
+     "name": "Tang A30 Clean",
+     "based_on": "Orange AD30 (CH 1)",
+     "description": "The Tang A30 Clean is based on the famous Orange AD30 amp head (CH 1), a 30-watt, vintage modern Class A model with Orange's famous \"juicy\" sound. Adjust the GAIN knob to get the magic: glassy boutique chime with the gain low, and roaring British chomp with the gain up.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0-100"
+      },
+      {
+       "name": "Master",
+       "range": "0-100"
+      },
+      {
+       "name": "Bass",
+       "range": "0-100"
+      },
+      {
+       "name": "Middle",
+       "range": "0-100"
+      },
+      {
+       "name": "Treble",
+       "range": "0-100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "orange",
+      "group": "chime-class-a",
+      "gain": 1,
+      "voicing": [
+       "warm",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 20,
+     "category": "Drive",
+     "name": "Baseman Bright",
+     "based_on": "Fender '59 Bassman (bright channel)",
+     "description": "Based on Fender '59 Bassman (bright channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "fender-tweed",
+      "group": "crunch-vintage-american",
+      "gain": 2,
+      "voicing": [
+       "bright",
+       "loose"
+      ]
+     }
+    },
+    {
+     "index": 21,
+     "category": "Drive",
+     "name": "Voxy 30HW TB",
+     "based_on": "VOX AC30HW (Top Boost channel)",
+     "description": "Based on VOX AC30HW (Top Boost channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Char",
+       "range": "Cool/Hot"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "vox-ac",
+      "group": "chime-class-a",
+      "gain": 2,
+      "voicing": [
+       "chime",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 22,
+     "category": "Drive",
+     "name": "Superb Dual Drive",
+     "based_on": "Supro Dual-Tone 1624T (CH1+2, dirty tone)",
+     "description": "Based on the Supro Dual-Tone 1624T (CH1+2, dirty tone)",
+     "params": [
+      {
+       "name": "Volume 1",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone 1",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume 2",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone 2",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "supro",
+      "group": "crunch-vintage-american",
+      "gain": 2,
+      "voicing": [
+       "raw",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 23,
+     "category": "Drive",
+     "name": "Emperor Drive",
+     "based_on": "Matchless Chieftain 212 combo (dirty tone)",
+     "description": "Based on Matchless Chieftain 212 combo (dirty tone)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "matchless",
+      "group": "chime-class-a",
+      "gain": 2,
+      "voicing": [
+       "chime",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 24,
+     "category": "Drive",
+     "name": "Dr. 38 Drive",
+     "based_on": "Dr. Z Maz 38 Sr combo (dirty tone)",
+     "description": "Based on Dr. Z Maz 38 Sr combo (dirty tone)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "dr-z",
+      "group": "chime-class-a",
+      "gain": 2,
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 25,
+     "category": "Drive",
+     "name": "Superstar Drive",
+     "based_on": "Mesa/Boogie Lone Star (CH2)",
+     "description": "Based on Mesa/Boogie Lone Star (CH2)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Drive",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-lonestar",
+      "group": "smooth-boutique",
+      "gain": 2,
+      "voicing": [
+       "smooth",
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 26,
+     "category": "Drive",
+     "name": "Marshell 45",
+     "based_on": "Marshall JTM45 (normal channel)",
+     "description": "Based on Marshall JTM45 (normal channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "warm",
+       "loose"
+      ]
+     }
+    },
+    {
+     "index": 27,
+     "category": "Drive",
+     "name": "Marshell 45+",
+     "based_on": "Marshall JTM45 (High Treble channel)",
+     "description": "Based on Marshall JTM45 (High Treble channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 28,
+     "category": "Drive",
+     "name": "Marshell 45 Jump",
+     "based_on": "Marshall JTM45 (\"Jump\" connection)",
+     "description": "Based on Marshall JTM45 (\"Jump\" connection)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 29,
+     "category": "Drive",
+     "name": "Marshell 50",
+     "based_on": "Marshall JMP50 (normal channel)",
+     "description": "Based on Marshall JMP50 (normal channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 30,
+     "category": "Drive",
+     "name": "Marshell 50+",
+     "based_on": "Marshall JMP50 (High Treble channel)",
+     "description": "Based on Marshall JMP50 (High Treble channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 31,
+     "category": "Drive",
+     "name": "Marshell 50 Jump",
+     "based_on": "Marshall JMP50 (\"Jump\" connection)",
+     "description": "Based on Marshall JMP50 (\"Jump\" connection)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 32,
+     "category": "Drive",
+     "name": "Hot Kitty Drive",
+     "based_on": "Bad Cat Hot Cat 30 (drive channel)",
+     "description": "Based on Bad Cat Hot Cat 30 (drive channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bad-cat",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 33,
+     "category": "Drive",
+     "name": "Messe IIC+ 1",
+     "based_on": "Mesa/Boogie Mark II C+ (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark II C+ (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "mid-forward",
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 34,
+     "category": "Drive",
+     "name": "Messe IIC+ 2",
+     "based_on": "Mesa/Boogie Mark II C+ (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark II C+ (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "mid-forward",
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 35,
+     "category": "Drive",
+     "name": "Messe IIC+ 2",
+     "based_on": "Mesa/Boogie Mark II C+ (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark II C+ (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "mid-forward",
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 36,
+     "category": "Drive",
+     "name": "Soloist 100 Crunch",
+     "based_on": "Soldano SLO100 (normal channel, dirty sound)",
+     "description": "Based on Soldano SLO100 (normal channel, dirty sound)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "soldano",
+      "group": "hot-rod",
+      "gain": 2,
+      "voicing": [
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 37,
+     "category": "Drive",
+     "name": "Marshell 800",
+     "based_on": "Marshall JCM800",
+     "description": "Based on Marshall JCM800",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-jcm800",
+      "group": "crunch-british",
+      "gain": 3,
+      "voicing": [
+       "aggressive",
+       "mid-forward",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 38,
+     "category": "Drive",
+     "name": "Pendragon Drive",
+     "based_on": "Grindrod Pendragon PG20C (Drive channel)",
+     "description": "Based on Grindrod Pendragon PG20C (Drive channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "grindrod-pendragon",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 39,
+     "category": "Drive",
+     "name": "Fryman B1",
+     "based_on": "\"Brown Eye\" UK-style boutique amp head (BE channel)",
+     "description": "Based on the famous \"Brown Eye\" UK-style boutique amp head (BE channel) with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "friedman-be",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "aggressive",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 40,
+     "category": "Drive",
+     "name": "Fryman B2",
+     "based_on": "\"Brown Eye\" UK-style boutique amp head (BE channel)",
+     "description": "Based on the famous \"Brown Eye\" UK-style boutique amp head (BE channel) with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "friedman-be",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight",
+       "aggressive",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 41,
+     "category": "Drive",
+     "name": "Glacian Drive",
+     "based_on": "Bogner Shiva (20th Anniversary version, Ch2)",
+     "description": "Based on Bogner Shiva (20th Anniversary version, Ch2)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-shiva",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "smooth"
+      ]
+     }
+    },
+    {
+     "index": 42,
+     "category": "Drive",
+     "name": "Marshell SLP",
+     "based_on": "Marshall Super Lead 1959 (Normal channel)",
+     "description": "Based on Marshall Super Lead 1959 (Normal channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 43,
+     "category": "Drive",
+     "name": "Marshell SLP",
+     "based_on": "Marshall Super Lead 1959 (Bright channel)",
+     "description": "Based on Marshall Super Lead 1959 (Bright channel)",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 44,
+     "category": "Drive",
+     "name": "Marshell SLP Jump",
+     "based_on": "Marshall Super Lead 1959 (\"Jump\" connection)",
+     "description": "Based on Marshall Super Lead 1959 (\"Jump\" connection)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-plexi",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "full"
+      ]
+     }
+    },
+    {
+     "index": 45,
+     "category": "Drive",
+     "name": "Brown King Drive",
+     "based_on": "Fender Brownface Vibro-King (FAT switch on)",
+     "description": "The Brown King Drive is an amp simulator based on the Fender Brownface Vibro-King amp (FAT switch on), one of Gary Clark Jr.'s favorite. It gives you a beautiful shimmering clean when turned down, and a serious touch-sensitive dirt when cranked up.",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Output",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "fender-brownface",
+      "group": "crunch-vintage-american",
+      "gain": 2,
+      "voicing": [
+       "warm",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 46,
+     "category": "Drive",
+     "name": "Tang A30 Drive",
+     "based_on": "Orange AD30 (CH 2)",
+     "description": "The Tang A30 Drive is based on the famous Orange AD30 amp head (CH 2), a 30-watt, vintage modern Class A model with Orange's famous \"juicy\" sound. Adjust the GAIN knob to get the magic: glassy boutique chime with the gain low, and roaring British chomp with the gain up.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "orange",
+      "group": "crunch-british",
+      "gain": 2,
+      "voicing": [
+       "mid-forward",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 47,
+     "category": "Drive",
+     "name": "Dumbell Drive",
+     "based_on": "Dumble Overdrive Special (Overdrive section on)",
+     "description": "The Dumbell Drive is based on the legendary Dumble Overdrive Special amp head (Overdrive section on), providing THAT tone created by lots of legendary jazz/blues/fusion musicians.",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "amp",
+      "family": "dumble",
+      "group": "smooth-boutique",
+      "gain": 2,
+      "voicing": [
+       "smooth",
+       "compressed",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 48,
+     "category": "HiGain",
+     "name": "Marshell 900",
+     "based_on": "Marshall JCM900 (Model 4100, channel B)",
+     "description": "Based on Marshall JCM900 (Model 4100, channel B)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "marshall-jcm900",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "bright",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 49,
+     "category": "HiGain",
+     "name": "Dizzle VH B",
+     "based_on": "Diezel VH4 (CH3, blue version)",
+     "description": "Based on Diezel VH4 (CH3, blue version)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "diezel",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 50,
+     "category": "HiGain",
+     "name": "Dizzle VH S",
+     "based_on": "Diezel VH4 (CH3, silver version)",
+     "description": "Based on Diezel VH4 (CH3, silver version)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "diezel",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 51,
+     "category": "HiGain",
+     "name": "Engle Saga 1",
+     "based_on": "ENGL Savage 120 E610 (CH4, contour off)",
+     "description": "Based on ENGL Savage 120 E610 (CH4, contour off)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "engl",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 52,
+     "category": "HiGain",
+     "name": "Engle Saga 2",
+     "based_on": "ENGL Savage 120 E610 (CH4, contour on)",
+     "description": "Based on ENGL Savage 120 E610 (CH4, contour on)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "engl",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "scooped"
+      ]
+     }
+    },
+    {
+     "index": 53,
+     "category": "HiGain",
+     "name": "Powerengle Lead",
+     "based_on": "ENGL Powerball II E645/2 (CH4)",
+     "description": "Based on ENGL Powerball II E645/2 (CH4)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "engl",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 54,
+     "category": "HiGain",
+     "name": "Fryman HB",
+     "based_on": "\"Brown Eye\" UK-style boutique amp head (HBE channel)",
+     "description": "Based on the famous \"Brown Eye\" UK-style boutique amp head (HBE channel) with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "friedman-be",
+      "group": "hot-rod",
+      "gain": 4,
+      "voicing": [
+       "saturated",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 55,
+     "category": "HiGain",
+     "name": "Fryman HB+",
+     "based_on": "\"Brown Eye\" UK-style boutique amp head (HBE channel)",
+     "description": "Based on the famous \"Brown Eye\" UK-style boutique amp head (HBE channel) with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "friedman-be",
+      "group": "hot-rod",
+      "gain": 4,
+      "voicing": [
+       "saturated",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 56,
+     "category": "HiGain",
+     "name": "Eddie 51",
+     "based_on": "Peavey 5150 (LEAD channel)",
+     "description": "Based on Peavey 5150 (LEAD channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "peavey-5150",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "aggressive",
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 57,
+     "category": "HiGain",
+     "name": "Soloist 100 Lead",
+     "based_on": "Soldano SLO100 (overdrive channel)",
+     "description": "Based on Soldano SLO100 (overdrive channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "soldano",
+      "group": "hot-rod",
+      "gain": 4,
+      "voicing": [
+       "smooth",
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 58,
+     "category": "HiGain",
+     "name": "Messe IV Lead 1",
+     "based_on": "Mesa/Boogie Mark IV (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark IV (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 59,
+     "category": "HiGain",
+     "name": "Messe IV Lead 2",
+     "based_on": "Mesa/Boogie Mark IV (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark IV (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 60,
+     "category": "HiGain",
+     "name": "Messe IV Lead 3",
+     "based_on": "Mesa/Boogie Mark IV (Lead channel)",
+     "description": "Based on Mesa/Boogie Mark IV (Lead channel) with 3 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-mark",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 61,
+     "category": "HiGain",
+     "name": "Tangerine R100",
+     "based_on": "Orange Rockerverb 100 (Dirty channel)",
+     "description": "Based on Orange Rockerverb 100 (Dirty channel)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "orange",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "thick",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 62,
+     "category": "HiGain",
+     "name": "Rector Dual V",
+     "based_on": "Mesa/Boogie Dual Rectifier (CH3, vintage mode)",
+     "description": "Based on Mesa/Boogie Dual Rectifier (CH3, vintage mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-rectifier",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "loose",
+       "scooped",
+       "thick"
+      ]
+     }
+    },
+    {
+     "index": 63,
+     "category": "HiGain",
+     "name": "Rector Dual M",
+     "based_on": "Mesa/Boogie Dual Rectifier (CH3, modern mode)",
+     "description": "Based on Mesa/Boogie Dual Rectifier (CH3, modern mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-rectifier",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "tight",
+       "scooped",
+       "aggressive"
+      ]
+     }
+    },
+    {
+     "index": 64,
+     "category": "HiGain",
+     "name": "Dizzle VH+B",
+     "based_on": "Diezel VH4 (CH4, blue version)",
+     "description": "Based on Diezel VH4 (CH4, blue version)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "diezel",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "saturated",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 65,
+     "category": "HiGain",
+     "name": "Dizzle VH+S",
+     "based_on": "Diezel VH4 (CH4, silver version)",
+     "description": "Based on Diezel VH4 (CH4, silver version)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "diezel",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "saturated",
+       "mid-forward"
+      ]
+     }
+    },
+    {
+     "index": 66,
+     "category": "HiGain",
+     "name": "Boger XT Blue V",
+     "based_on": "Bogner Ecstasy (\"Blue\" channel, Vintage mode)",
+     "description": "Based on Bogner Ecstasy (\"Blue\" channel, Vintage mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-ecstasy",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "smooth"
+      ]
+     }
+    },
+    {
+     "index": 67,
+     "category": "HiGain",
+     "name": "Boger XT Blue M",
+     "based_on": "Bogner Ecstasy (\"Blue\" channel, Modern mode)",
+     "description": "Based on Bogner Ecstasy (\"Blue\" channel, Modern mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-ecstasy",
+      "group": "hot-rod",
+      "gain": 3,
+      "voicing": [
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 68,
+     "category": "HiGain",
+     "name": "Boger XT Red V",
+     "based_on": "Bogner Ecstasy (\"Red\" channel, Vintage mode)",
+     "description": "Based on Bogner Ecstasy (\"Red\" channel, Vintage mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-ecstasy",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "saturated"
+      ]
+     }
+    },
+    {
+     "index": 69,
+     "category": "HiGain",
+     "name": "Boger XT Red M",
+     "based_on": "Bogner Ecstasy (\"Red\" channel, Modern mode)",
+     "description": "Based on Bogner Ecstasy (\"Red\" channel, Modern mode)",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Presence",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "bogner-ecstasy",
+      "group": "high-gain-modern",
+      "gain": 4,
+      "voicing": [
+       "saturated",
+       "tight"
+      ]
+     }
+    },
+    {
+     "index": 70,
+     "category": "Bass",
+     "name": "Alchemy Pre",
+     "based_on": "Alembic F-2B preamp",
+     "description": "Based on Alembic F-2B preamp",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bright",
+       "range": "Off/On"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "alembic",
+      "group": "bass-amp",
+      "gain": 0,
+      "voicing": [
+       "hi-fi"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 71,
+     "category": "Bass",
+     "name": "Ampage Classic",
+     "based_on": "Ampeg SVT bass amp",
+     "description": "Based on Ampeg SVT bass amp",
+     "params": [
+      {
+       "name": "Gain",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Midrange",
+       "range": "220Hz/450Hz/800Hz/1.6kHz/3kHz"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "ampeg-svt",
+      "group": "bass-amp",
+      "gain": 1,
+      "voicing": [
+       "warm",
+       "full"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 72,
+     "category": "Bass",
+     "name": "Ampage Flip",
+     "based_on": "Ampeg B-15 \"Flip Top\" bass amp",
+     "description": "Based on Ampeg B-15 \"Flip Top\" bass amp",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "ampeg-b15",
+      "group": "bass-amp",
+      "gain": 0,
+      "voicing": [
+       "warm",
+       "vintage"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 73,
+     "category": "Bass",
+     "name": "Voxy Bass",
+     "based_on": "VOX AC-100 bass amp",
+     "description": "Based on vintage VOX AC-100 bass amp",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "vox-ac",
+      "group": "bass-amp",
+      "gain": 1,
+      "voicing": [
+       "vintage"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 74,
+     "category": "Bass",
+     "name": "Messe Bass 400",
+     "based_on": "Mesa/Boogie Bass 400 amp",
+     "description": "Based on Mesa/Boogie Bass 400 amp",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Master",
+       "range": "0~100"
+      },
+      {
+       "name": "Bass",
+       "range": "0~100"
+      },
+      {
+       "name": "Middle",
+       "range": "0~100"
+      },
+      {
+       "name": "Treble",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "mesa-bass",
+      "group": "bass-amp",
+      "gain": 0,
+      "voicing": [
+       "full"
+      ],
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 75,
+     "category": "Acoustic",
+     "name": "Acoustic Preamp 1",
+     "based_on": "AER Colourizer 2 acoustic preamp",
+     "description": "Based on AER Colourizer 2 acoustic preamp with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Balance",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Freq",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Q",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Gain",
+       "range": null
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "aer",
+      "group": "acoustic-preamp",
+      "gain": 0,
+      "voicing": [
+       "hi-fi"
+      ],
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 76,
+     "category": "Acoustic",
+     "name": "Acoustic Preamp 2",
+     "based_on": "AER Colourizer 2 acoustic preamp",
+     "description": "Based on AER Colourizer 2 acoustic preamp with 2 different onboard switch combinations",
+     "params": [
+      {
+       "name": "Volume",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Balance",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Freq",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Q",
+       "range": "0~100"
+      },
+      {
+       "name": "EQ Gain",
+       "range": null
+      }
+     ],
+     "tags": {
+      "type": "amp",
+      "family": "aer",
+      "group": "acoustic-preamp",
+      "gain": 0,
+      "voicing": [
+       "hi-fi"
+      ],
+      "instrument": "acoustic"
+     }
+    }
+   ]
+  },
+  {
+   "module": "NR",
+   "note": "All effects in this module are also available in FX1 and FX2 modules",
+   "models": [
+    {
+     "index": 1,
+     "category": null,
+     "name": "Smart Gate",
+     "based_on": "ISP Decimator noise gate pedal",
+     "description": "Based on famous ISP Decimator noise gate pedal",
+     "params": [
+      {
+       "name": "Threshold",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "noise-gate",
+      "family": "isp-decimator"
+     }
+    },
+    {
+     "index": 2,
+     "category": null,
+     "name": "Fast Gate",
+     "based_on": null,
+     "description": "A 2-mode noise gate with fast response",
+     "params": [
+      {
+       "name": "Threshold",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "I/II"
+      }
+     ],
+     "tags": {
+      "type": "noise-gate",
+      "family": "noise-gate"
+     }
+    },
+    {
+     "index": 3,
+     "category": null,
+     "name": "Custom Gate",
+     "based_on": null,
+     "description": "Flexible noise gate with attack and release control",
+     "params": [
+      {
+       "name": "Threshold",
+       "range": "0~100"
+      },
+      {
+       "name": "Attack",
+       "range": "0~100"
+      },
+      {
+       "name": "Release",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "noise-gate",
+      "family": "noise-gate",
+      "voicing": [
+       "flexible"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "module": "CAB",
+   "header": "CAB/IR",
+   "shared_params": [
+    {
+     "name": "Mic Type",
+     "range": null,
+     "desc": "Selects (or turn off) the different microphone simulations"
+    },
+    {
+     "name": "Volume",
+     "range": null,
+     "desc": "Controls the output volume"
+    },
+    {
+     "name": "Low Cut",
+     "range": null,
+     "desc": "Cuts the low frequency"
+    },
+    {
+     "name": "High Cut",
+     "range": null,
+     "desc": "Cuts the high frequency"
+    },
+    {
+     "name": "Position X",
+     "range": null,
+     "desc": "Microphone horizontal position; X=Y=0 sets the mic on axis"
+    },
+    {
+     "name": "Position Y",
+     "range": null,
+     "desc": "Microphone vertical position; X=Y=0 sets the mic on axis"
+    },
+    {
+     "name": "Position Z",
+     "range": null,
+     "desc": "Distance between microphone and speaker cap"
+    }
+   ],
+   "mics": [
+    {
+     "index": 1,
+     "name": "OFF",
+     "based_on": null,
+     "type": null
+    },
+    {
+     "index": 2,
+     "name": "Dyn 57",
+     "based_on": "Shure SM57",
+     "type": "Dynamic"
+    },
+    {
+     "index": 3,
+     "name": "Dyn 58",
+     "based_on": "Shure SM58",
+     "type": "Dynamic"
+    },
+    {
+     "index": 4,
+     "name": "Dyn 421",
+     "based_on": "Sennheiser MD421",
+     "type": "Dynamic"
+    },
+    {
+     "index": 5,
+     "name": "Dyn 16",
+     "based_on": "Electro-Voice RE16",
+     "type": "Dynamic"
+    },
+    {
+     "index": 6,
+     "name": "Dyn 112",
+     "based_on": "AKG D112",
+     "type": "Dynamic"
+    },
+    {
+     "index": 7,
+     "name": "Dyn 609",
+     "based_on": "Sennheiser e609",
+     "type": "Dynamic"
+    },
+    {
+     "index": 8,
+     "name": "Con U67",
+     "based_on": "Neumann U67",
+     "type": "Condenser"
+    },
+    {
+     "index": 9,
+     "name": "Con 87A",
+     "based_on": "Shure Beta 87A",
+     "type": "Condenser"
+    },
+    {
+     "index": 10,
+     "name": "Con U87",
+     "based_on": "Neumann U87",
+     "type": "Condenser"
+    },
+    {
+     "index": 11,
+     "name": "Rib 121",
+     "based_on": "Royal R121",
+     "type": "Ribbon"
+    }
+   ],
+   "models": [
+    {
+     "index": 1,
+     "category": "Factory Cab",
+     "name": "Super Zep 1x6",
+     "based_on": "Supro 1x6\" cabinet",
+     "description": "Supro 1x6\" cabinet with oval speaker",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "supro",
+      "group": "cab-american",
+      "size": "1x6"
+     }
+    },
+    {
+     "index": 2,
+     "category": "Factory Cab",
+     "name": "Tweed Chap 1x8",
+     "based_on": "Fender Champ 1x8\" cabinet",
+     "description": "Vintage Fender Champ 1x8\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-tweed",
+      "group": "cab-american",
+      "size": "1x8"
+     }
+    },
+    {
+     "index": 3,
+     "category": "Factory Cab",
+     "name": "Tweed Prince 1x10",
+     "based_on": "Fender Princeton 1x10\" cabinet",
+     "description": "Vintage Fender Princeton 1x10\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "1x10"
+     }
+    },
+    {
+     "index": 4,
+     "category": "Factory Cab",
+     "name": "Black Lux 1x12",
+     "based_on": "Fender Deluxe 1x12\" cabinet",
+     "description": "Vintage Fender Deluxe 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 5,
+     "category": "Factory Cab",
+     "name": "Black Vint 1x12",
+     "based_on": "Fender Vibrolux 1x12\" cabinet",
+     "description": "Vintage Fender Vibrolux 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 6,
+     "category": "Factory Cab",
+     "name": "Routine 1x12",
+     "based_on": "Carr Rambler 1x12\" cabinet",
+     "description": "Carr Rambler 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "carr",
+      "group": "cab-boutique",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 7,
+     "category": "Factory Cab",
+     "name": "Glacian 1x12",
+     "based_on": "Bogner Shiva 1x12\" cabinet",
+     "description": "Bogner Shiva 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "bogner-shiva",
+      "group": "cab-boutique",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 8,
+     "category": "Factory Cab",
+     "name": "Bad Kitty 1x12",
+     "based_on": "Black Cat Hot Cat 1x12\" cabinet",
+     "description": "Black Cat Hot Cat 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "bad-cat",
+      "group": "cab-class-a",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 9,
+     "category": "Factory Cab",
+     "name": "Voxy 1x12",
+     "based_on": "VOX AC15 1x12\" cabinet",
+     "description": "Vintage VOX AC15 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "vox-ac",
+      "group": "cab-class-a",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 10,
+     "category": "Factory Cab",
+     "name": "Dark Star 1x12",
+     "based_on": "Mesa/Boogie Lonestar 1x12\" cabinet",
+     "description": "Mesa/Boogie Lonestar 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-lonestar",
+      "group": "cab-american",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 11,
+     "category": "Factory Cab",
+     "name": "Atom Open 1x12",
+     "based_on": "Swart Atomic Space 1x12\" cabinet",
+     "description": "Swart Atomic Space 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "swart",
+      "group": "cab-boutique",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 12,
+     "category": "Factory Cab",
+     "name": "Tweed Lux 1x12",
+     "based_on": "Fender Tweed Deluxe 1x12 cabinet",
+     "description": "Fender Tweed Deluxe 1x12 cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-tweed",
+      "group": "cab-american",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 13,
+     "category": "Factory Cab",
+     "name": "US Studio 1x12",
+     "based_on": "Mesa/Boogie 1x12\" cabinet (1980s)",
+     "description": "1980's Mesa/Boogie 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-mark",
+      "group": "cab-american",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 14,
+     "category": "Factory Cab",
+     "name": "Ace 20 1x12",
+     "based_on": "Morgan AC-20 Deluxe 1x12 cabinet",
+     "description": "Morgan AC-20 Deluxe 1x12 cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "morgan",
+      "group": "cab-class-a",
+      "size": "1x12"
+     }
+    },
+    {
+     "index": 15,
+     "category": "Factory Cab",
+     "name": "UK G12M 1x12",
+     "based_on": "Marshall 1x12\" cabinet",
+     "description": "Marshall 1x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-plexi",
+      "group": "cab-british",
+      "size": "1x12",
+      "speaker": "Celestion G12M"
+     }
+    },
+    {
+     "index": 16,
+     "category": "Factory Cab",
+     "name": "Voxy 2x12",
+     "based_on": "VOX AC30 2x12\" cabinet",
+     "description": "Vintage VOX AC30 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "vox-ac",
+      "group": "cab-class-a",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 17,
+     "category": "Factory Cab",
+     "name": "Emperor 2x12",
+     "based_on": "Matchless Chieftain 2x12\" cabinet",
+     "description": "Matchless Chieftain 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "matchless",
+      "group": "cab-class-a",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 18,
+     "category": "Factory Cab",
+     "name": "Jazz Twin 2x12",
+     "based_on": "Roland Jazz Chorus 2x12\" cabinet",
+     "description": "Legendary \"Jazz Chorus\" 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "roland-jc",
+      "group": "cab-solid-state",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 19,
+     "category": "Factory Cab",
+     "name": "Black Twin 2x12",
+     "based_on": "Fender '65 Twin Reverb 2x12\" cabinet",
+     "description": "Vintage Fender '65 Twin Reverb 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 20,
+     "category": "Factory Cab",
+     "name": "UK Green 2x12",
+     "based_on": "Marshall 2550 2x12\" cabinet",
+     "description": "Marshall 2550 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-jcm800",
+      "group": "cab-british",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 21,
+     "category": "Factory Cab",
+     "name": "Tweed Super 2x10",
+     "based_on": "Fender Tweed 2x10\" cabinet (custom)",
+     "description": "A custom Fender Tweed 2x10\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-tweed",
+      "group": "cab-american",
+      "size": "2x10"
+     }
+    },
+    {
+     "index": 22,
+     "category": "Factory Cab",
+     "name": "Boutique 2x12",
+     "based_on": null,
+     "description": "A unique custom 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "boutique",
+      "group": "cab-boutique",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 23,
+     "category": "Factory Cab",
+     "name": "Baseman 2x12",
+     "based_on": "Fender \"Piggyback\" Bassman 2x12\" cabinet",
+     "description": "Vintgae Fender \"Piggyback\" Bassman 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 24,
+     "category": "Factory Cab",
+     "name": "Superb 2x12",
+     "based_on": "Supro 1624T 2x12 cabinet",
+     "description": "Supro 1624T 2x12 cabinet\"",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "supro",
+      "group": "cab-american",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 25,
+     "category": "Factory Cab",
+     "name": "Match Twin 2x12",
+     "based_on": "Matchless 2x12\" cabinet",
+     "description": "Matchless 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "matchless",
+      "group": "cab-class-a",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 26,
+     "category": "Factory Cab",
+     "name": "Superstar 2x12",
+     "based_on": "Mesa/Boogie Lonestar 2x12\" cabinet",
+     "description": "Mesa/Boogie Lonestar 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-lonestar",
+      "group": "cab-american",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 27,
+     "category": "Factory Cab",
+     "name": "Freedom 2x12",
+     "based_on": "Fryette Deliverance 2x12\" cabinet",
+     "description": "Fryette Deliverance 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fryette",
+      "group": "cab-high-gain",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 28,
+     "category": "Factory Cab",
+     "name": "Black Custom 2x12",
+     "based_on": "Fender 2x12\" cabinet (custom modified)",
+     "description": "Custom modified Fender 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-blackface",
+      "group": "cab-american",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 29,
+     "category": "Factory Cab",
+     "name": "Twin Rock 2x12",
+     "based_on": "Two-Rock 2x12\" cabinet",
+     "description": "Two-Rock 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "two-rock",
+      "group": "cab-boutique",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 30,
+     "category": "Factory Cab",
+     "name": "Bluesky 2x12",
+     "based_on": "Custom 2x12\" cabinet with Celestion Alnico Blue speakers",
+     "description": "A custom 2x12\" cabinet with Celestion Alnico Blue speakers",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "alnico-blue",
+      "group": "cab-class-a",
+      "size": "2x12",
+      "speaker": "Celestion Alnico Blue"
+     }
+    },
+    {
+     "index": 31,
+     "category": "Factory Cab",
+     "name": "Baseman 4x10",
+     "based_on": "Fender '59 Bassman 4x10\" cabinet",
+     "description": "Fender '59 Bassman 4x10\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "fender-tweed",
+      "group": "cab-american",
+      "size": "4x10"
+     }
+    },
+    {
+     "index": 32,
+     "category": "Factory Cab",
+     "name": "UK Lead 4x12",
+     "based_on": "Marshall 1960AV 4x12\" cabinet",
+     "description": "Marshall 1960AV 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-jcm800",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 33,
+     "category": "Factory Cab",
+     "name": "UK Trad 2x12",
+     "based_on": "Marshall Basketweave 2x12\" cabinet (1968)",
+     "description": "68 Marshall Basketweave 2x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-plexi",
+      "group": "cab-british",
+      "size": "2x12"
+     }
+    },
+    {
+     "index": 34,
+     "category": "Factory Cab",
+     "name": "UK Modern 4x12",
+     "based_on": "Marshall 4x12\" cabinet (custom modified)",
+     "description": "Custom modified Marshall 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-jcm800",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 35,
+     "category": "Factory Cab",
+     "name": "UK Green 4x12",
+     "based_on": "Marshall 4x12\" cabinet with Celestion Greenback speakers",
+     "description": "Vintage Marshall 4x12\" cabinet with Celestion Greenback speakers",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-plexi",
+      "group": "cab-british",
+      "size": "4x12",
+      "speaker": "Celestion Greenback"
+     }
+    },
+    {
+     "index": 36,
+     "category": "Factory Cab",
+     "name": "Eddie 4x12",
+     "based_on": "Peavey 6505 4x12\" cabinet",
+     "description": "Peavey 6505 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "peavey-5150",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 37,
+     "category": "Factory Cab",
+     "name": "Rector 4x12",
+     "based_on": "Mesa/Boogie Rectifier 4x12\" cabinet",
+     "description": "Mesa/Boogie Rectifier 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-rectifier",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 38,
+     "category": "Factory Cab",
+     "name": "Boger 4x12",
+     "based_on": "Bogner 4x12\" cabinet",
+     "description": "Bogner 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "bogner-ecstasy",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 39,
+     "category": "Factory Cab",
+     "name": "Engle 4x12",
+     "based_on": "ENGL 4x12\" cabinet",
+     "description": "ENGL 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "engl",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 40,
+     "category": "Factory Cab",
+     "name": "Urban 4x12",
+     "based_on": "Bogner Uberkab 4x12\" cabinet",
+     "description": "Bogner Uberkab 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "bogner-ecstasy",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 41,
+     "category": "Factory Cab",
+     "name": "Soloist 4x12",
+     "based_on": "Soldano 4x12\" cabinet",
+     "description": "Soldano 4x12\" caninet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "soldano",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 42,
+     "category": "Factory Cab",
+     "name": "Tang 4x12",
+     "based_on": "Orange PPC412 4x12\" cabinet",
+     "description": "Orange PPC412 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "orange",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 43,
+     "category": "Factory Cab",
+     "name": "Hiway 4x12",
+     "based_on": "Hiwatt SE4123 4x12\" cabinet",
+     "description": "Vintage Hiwatt SE4123 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "hiwatt",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 44,
+     "category": "Factory Cab",
+     "name": "UK Black 4x12",
+     "based_on": "Marshall 4x12\" cabinet (1968)",
+     "description": "1968 Marshall 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-plexi",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 45,
+     "category": "Factory Cab",
+     "name": "The Way 4x12",
+     "based_on": "WEM 4x12\" cabinet",
+     "description": "Vintage WEM 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "wem",
+      "group": "cab-british",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 46,
+     "category": "Factory Cab",
+     "name": "Dumbell 4x12",
+     "based_on": "Dumble 4x12\" cabinet",
+     "description": "Dumble 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "dumble",
+      "group": "cab-boutique",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 47,
+     "category": "Factory Cab",
+     "name": "Dizzle 4x12",
+     "based_on": "Diezel 4x12\" cabinet",
+     "description": "Diezel 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "diezel",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 48,
+     "category": "Factory Cab",
+     "name": "Triple 4x12",
+     "based_on": "Hughes & Kettner Triamp 4x12\" cabinet",
+     "description": "Hughes & Kettner Triamp 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "hughes-kettner",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 49,
+     "category": "Factory Cab",
+     "name": "UK T75 4x12",
+     "based_on": "Marshall 4x12\" cabinet with Celestion G12T-75 speakers",
+     "description": "Marshall 4x12\" cabinet with Celestion G12T-75 speakers",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "marshall-jcm800",
+      "group": "cab-british",
+      "size": "4x12",
+      "speaker": "Celestion G12T-75"
+     }
+    },
+    {
+     "index": 50,
+     "category": "Factory Cab",
+     "name": "US King 4x12",
+     "based_on": "Mesa/Boogie Road King 4x12\" cabinet",
+     "description": "Mesa/Boogie Road King 4x12\" cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-rectifier",
+      "group": "cab-high-gain",
+      "size": "4x12"
+     }
+    },
+    {
+     "index": 51,
+     "category": "Factory Cab",
+     "name": "Adam 1x15",
+     "based_on": "David Eden 1x15\" bass cabinet",
+     "description": "David Eden 1x15\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "eden",
+      "group": "bass-cab",
+      "size": "1x15",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 52,
+     "category": "Factory Cab",
+     "name": "Worker 1x15",
+     "based_on": "SWR 1x15\" bass cabinet",
+     "description": "SWR 1x15\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "swr",
+      "group": "bass-cab",
+      "size": "1x15",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 53,
+     "category": "Factory Cab",
+     "name": "Flip Top 1x15",
+     "based_on": "Ampeg PF-115HE 1x15\" bass cabinet",
+     "description": "Ampeg PF-115HE 1x15\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "ampeg",
+      "group": "bass-cab",
+      "size": "1x15",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 54,
+     "category": "Factory Cab",
+     "name": "US Bass 2x10",
+     "based_on": "Mesa/Boogie 2x10\" bass cabinet",
+     "description": "Mesa/Boogie 2x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "mesa-bass",
+      "group": "bass-cab",
+      "size": "2x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 55,
+     "category": "Factory Cab",
+     "name": "Mark 2x10",
+     "based_on": "Mark Bass 4x10\" bass cabinet",
+     "description": "Mark Bass 4x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "markbass",
+      "group": "bass-cab",
+      "size": "4x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 56,
+     "category": "Factory Cab",
+     "name": "Adam 4x10",
+     "based_on": "David Eden 4x10\" bass cabinet",
+     "description": "David Eden 4x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "eden",
+      "group": "bass-cab",
+      "size": "4x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 57,
+     "category": "Factory Cab",
+     "name": "Ampage 4x10",
+     "based_on": "Ampeg SVT-410HE 4x10\" bass cabinet",
+     "description": "Ampeg SVT-410HE 4x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "ampeg",
+      "group": "bass-cab",
+      "size": "4x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 58,
+     "category": "Factory Cab",
+     "name": "Worker 4x10",
+     "based_on": "SWR Workingman's 4x10\" bass cabinet",
+     "description": "SWR Workingman's 4x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "swr",
+      "group": "bass-cab",
+      "size": "4x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 59,
+     "category": "Factory Cab",
+     "name": "Hacker 4x12",
+     "based_on": "Hartke 4x12\" bass cabinet",
+     "description": "Hartke 4x12\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "hartke",
+      "group": "bass-cab",
+      "size": "4x12",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 60,
+     "category": "Factory Cab",
+     "name": "Ampage 8x10",
+     "based_on": "Ampeg SVT-810E 8x10\" bass cabinet",
+     "description": "Ampeg SVT-810E 8x10\" bass cabinet",
+     "params": [],
+     "tags": {
+      "type": "cab",
+      "family": "ampeg",
+      "group": "bass-cab",
+      "size": "8x10",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 61,
+     "category": "Factory Acoustic IR",
+     "name": "Dreadnought 1",
+     "based_on": null,
+     "description": "Dreadnought guitar simulation 1",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "dreadnought",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 62,
+     "category": "Factory Acoustic IR",
+     "name": "Dreadnought 2",
+     "based_on": null,
+     "description": "Dreadnought guitar simulation 2",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "dreadnought",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 63,
+     "category": "Factory Acoustic IR",
+     "name": "Orchestal",
+     "based_on": null,
+     "description": "Simulates an OM type acoustic guitar",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "om",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 64,
+     "category": "Factory Acoustic IR",
+     "name": "Jumbo",
+     "based_on": null,
+     "description": "Simulates a jumbo acoustic guitar",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "jumbo",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 65,
+     "category": "Factory Acoustic IR",
+     "name": "Hum Bird",
+     "based_on": "Gibson Hummingbird (\"H-Bird\") acoustic guitar",
+     "description": "Simulates the iconic \"H-Bird\" acoustic guitar",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "gibson-hummingbird",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 66,
+     "category": "Factory Acoustic IR",
+     "name": "Auditorium",
+     "based_on": null,
+     "description": "Simulates a GA type acoustic guitar",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "grand-auditorium",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 67,
+     "category": "Factory Acoustic IR",
+     "name": "Classical",
+     "based_on": null,
+     "description": "Simulates a classical guitar",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "classical",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 68,
+     "category": "Factory Acoustic IR",
+     "name": "Mandolin",
+     "based_on": null,
+     "description": "Simulates a mandolon",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "mandolin",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 69,
+     "category": "Factory Acoustic IR",
+     "name": "Fretless Bass",
+     "based_on": null,
+     "description": "Simulates a fretless acoustic bass",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "fretless-bass",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 70,
+     "category": "Factory Acoustic IR",
+     "name": "Double Bass",
+     "based_on": null,
+     "description": "Simulates a double bass",
+     "params": [],
+     "tags": {
+      "type": "acoustic-body",
+      "family": "double-bass",
+      "group": "acoustic-body",
+      "instrument": "acoustic"
+     }
+    },
+    {
+     "index": 71,
+     "category": "User IR",
+     "name": "User IR 1-20",
+     "based_on": null,
+     "description": "For loading 3rd party IR files; the output will be muted when switched to an empty User IR slot",
+     "params": [],
+     "slot_count": 20,
+     "tags": {
+      "type": "user-ir",
+      "group": "user-ir"
+     }
+    }
+   ]
+  },
+  {
+   "module": "EQ",
+   "models": [
+    {
+     "index": 1,
+     "category": null,
+     "name": "Guitar EQ 1",
+     "based_on": null,
+     "description": "Equalizer designed for guitars",
+     "params": [
+      {
+       "name": "125Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "400Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "800Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "1.6kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "4kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "guitar-eq"
+     }
+    },
+    {
+     "index": 2,
+     "category": null,
+     "name": "Guitar EQ 2",
+     "based_on": null,
+     "description": "Equalizer designed for guitars",
+     "params": [
+      {
+       "name": "100Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "500Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "1kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "3kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "6kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "guitar-eq"
+     }
+    },
+    {
+     "index": 3,
+     "category": null,
+     "name": "Bass EQ 1",
+     "based_on": null,
+     "description": "Equalizer designed for basses",
+     "params": [
+      {
+       "name": "50Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "120Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "400Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "800Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "4.5kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "bass-eq",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 4,
+     "category": null,
+     "name": "Bass EQ 2",
+     "based_on": null,
+     "description": "Equalizer designed for basses",
+     "params": [
+      {
+       "name": "125Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "400Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "800Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "1.6kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "4kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "bass-eq",
+      "instrument": "bass"
+     }
+    },
+    {
+     "index": 5,
+     "category": null,
+     "name": "Para EQ",
+     "based_on": null,
+     "description": "4-band parametric EQ with low/high shelving filters suitable for any instrument",
+     "params": [
+      {
+       "name": "Band 1",
+       "range": "50Hz-400Hz"
+      },
+      {
+       "name": "Q 1",
+       "range": "0.1-10"
+      },
+      {
+       "name": "Gain 1",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "Band 2",
+       "range": "200Hz-2.0kHz"
+      },
+      {
+       "name": "Q 2",
+       "range": "0.1-10"
+      },
+      {
+       "name": "Gain 2",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "Band 3",
+       "range": "1.0kHz-10.0kHz"
+      },
+      {
+       "name": "Q 3",
+       "range": "0.1-10"
+      },
+      {
+       "name": "Gain 3",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "Band 4",
+       "range": "5.0kHz-16.0kHz"
+      },
+      {
+       "name": "Q 4",
+       "range": "0.1-10"
+      },
+      {
+       "name": "Gain 4",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "Lo Shelf",
+       "range": "Â±12dB"
+      },
+      {
+       "name": "Hi Shelf",
+       "range": "Â±12dB"
+      },
+      {
+       "name": "Volume",
+       "range": null
+      }
+     ],
+     "tags": {
+      "type": "parametric-eq",
+      "family": "parametric-eq"
+     }
+    },
+    {
+     "index": 6,
+     "category": null,
+     "name": "Graphic EQ",
+     "based_on": null,
+     "description": "10-band graphic EQ suitable for any instrument",
+     "params": [
+      {
+       "name": "31Hz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "63Hz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "125Hz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "250Hz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "500Hz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "1kHz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "2kHz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "4kHz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "8kHz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "16kHz",
+       "range": "-12dB~+12dB"
+      },
+      {
+       "name": "Volume",
+       "range": "0~100"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "10-band-eq"
+     }
+    },
+    {
+     "index": 7,
+     "category": null,
+     "name": "V-EQ",
+     "based_on": "Mesa/Boogie 5-band EQ module",
+     "description": "Based on the 5-band EQ module on Mesa/Boogie amps",
+     "params": [
+      {
+       "name": "80Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "240Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "750Hz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "2.2kHz",
+       "range": "-50~+50"
+      },
+      {
+       "name": "6.6kHz",
+       "range": "-50~+50"
+      }
+     ],
+     "tags": {
+      "type": "graphic-eq",
+      "family": "mesa-5-band"
+     }
+    }
+   ]
+  },
+  {
+   "module": "DLY",
+   "models": [
+    {
+     "index": 1,
+     "category": null,
+     "name": "Sweetie",
+     "based_on": null,
+     "description": "Based on the legendary 3-knob BBD analog delay pedal with \"REPEAT RATE\" control",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog",
+      "likely_gear": "Boss DM-2"
+     }
+    },
+    {
+     "index": 2,
+     "category": null,
+     "name": "Recaller",
+     "based_on": "Electro-Harmonix Deluxe Memory Man",
+     "description": "Based on legendary Electro-Harmonix Deluxe Memory Man",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog",
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 3,
+     "category": null,
+     "name": "Pure Eko",
+     "based_on": null,
+     "description": "Produce pure, precised delay sound",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "digital",
+      "voicing": [
+       "hi-fi"
+      ]
+     }
+    },
+    {
+     "index": 4,
+     "category": null,
+     "name": "Analog Eko",
+     "based_on": null,
+     "description": "Producing warm delay sound with analog feel",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog",
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 5,
+     "category": null,
+     "name": "Ekopress 80",
+     "based_on": "Maxon AD80 Analog Delay",
+     "description": "Based on Maxon AD80 Analog Delay (early MN3005 version) with great dynamics (due to 18V power supply) and slightly lo-fi'd repets",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog"
+     }
+    },
+    {
+     "index": 6,
+     "category": null,
+     "name": "Mag Eko",
+     "based_on": null,
+     "description": "Simulates solid-state tape echo sound",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "tape"
+     }
+    },
+    {
+     "index": 7,
+     "category": null,
+     "name": "Tube Eko",
+     "based_on": null,
+     "description": "Simulates tube-driven tape echo sound",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "tape",
+      "voicing": [
+       "warm"
+      ]
+     }
+    },
+    {
+     "index": 8,
+     "category": null,
+     "name": "Ekopress 900",
+     "based_on": "Maxon AD900 Analog Delay",
+     "description": "Based on Maxon AD900 Analog Delay, providing warm, accurate delay sound",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog"
+     }
+    },
+    {
+     "index": 9,
+     "category": null,
+     "name": "Ekopress 999",
+     "based_on": "Maxon AD999 Analog Delay",
+     "description": "Based on Maxon AD999 Analog Delay with slightly overdriven delay sound",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "analog"
+     }
+    },
+    {
+     "index": 10,
+     "category": null,
+     "name": "Backmask",
+     "based_on": null,
+     "description": "Producing a special delay effect with reversed feedback",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "reverse"
+     }
+    },
+    {
+     "index": 11,
+     "category": null,
+     "name": "Dual Eko",
+     "based_on": null,
+     "description": "Producing a pure dual delay effect with separated L/R channel signal proessing",
+     "params": [
+      {
+       "name": "Mix A",
+       "range": "0~100"
+      },
+      {
+       "name": "FB A",
+       "range": "0~100"
+      },
+      {
+       "name": "Time A",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Mix B",
+       "range": "0~100"
+      },
+      {
+       "name": "FB B",
+       "range": "0~100"
+      },
+      {
+       "name": "Time B",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "A Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "B Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "dual"
+     }
+    },
+    {
+     "index": 12,
+     "category": null,
+     "name": "Ping Pong",
+     "based_on": null,
+     "description": "A ping-pong delay producing stereo feedbadk bounces back and forth between left and right channels",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "ping-pong"
+     }
+    },
+    {
+     "index": 13,
+     "category": null,
+     "name": "Multi Head",
+     "based_on": null,
+     "description": "A multi tap delay that simulates a huge 4-head tape echo machine",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Mode",
+       "range": "1-12"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "multi-tap",
+      "voicing": [
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 14,
+     "category": null,
+     "name": "Slapback",
+     "based_on": null,
+     "description": "Simulates the classic slapback echo effect",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-300ms"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "slapback"
+     }
+    },
+    {
+     "index": 15,
+     "category": null,
+     "name": "Vintage Rack",
+     "based_on": null,
+     "description": "Reproduces the sound of a vintage 1980's rack-mount delay machine with slightly sample-reduced feedback",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Mod",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "rack",
+      "voicing": [
+       "vintage"
+      ]
+     }
+    },
+    {
+     "index": 16,
+     "category": null,
+     "name": "Sweep Eko",
+     "based_on": null,
+     "description": "Producing a delay effect with sweeping filter modulated repeats",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Sweep Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Sweep Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Swp Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Time Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "filter-delay"
+     }
+    },
+    {
+     "index": 17,
+     "category": null,
+     "name": "Trem Eko",
+     "based_on": null,
+     "description": "Producing a delay effect with tremolo altered repeats",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Trem Depth",
+       "range": "0~100"
+      },
+      {
+       "name": "Trem Rate",
+       "range": "0~100"
+      },
+      {
+       "name": "Trem Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Time Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "trem-delay"
+     }
+    },
+    {
+     "index": 18,
+     "category": null,
+     "name": "Lofi Eko",
+     "based_on": null,
+     "description": "Producing a delay effect with lo-fi'd repeats",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Bit",
+       "range": "0~100"
+      },
+      {
+       "name": "Krush",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "lofi-delay"
+     }
+    },
+    {
+     "index": 19,
+     "category": null,
+     "name": "Ring Eko",
+     "based_on": null,
+     "description": "Producing a delay effect with ring modulated repeats",
+     "params": [
+      {
+       "name": "Dly Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Ring Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Freq",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "ring-delay"
+     }
+    },
+    {
+     "index": 20,
+     "category": null,
+     "name": "Ekoverb",
+     "based_on": null,
+     "description": "Combines delay and reverb in one",
+     "params": [
+      {
+       "name": "Dly Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Rvb Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Hi Cut",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "delay",
+      "family": "delay-reverb"
+     }
+    },
+    {
+     "index": 21,
+     "category": null,
+     "name": "Ambience",
+     "based_on": null,
+     "description": "Multi-tap delay that brings you expanded sound spaciousness",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Feedback",
+       "range": "0~100"
+      },
+      {
+       "name": "Time",
+       "range": "20ms-4000ms"
+      },
+      {
+       "name": "Level",
+       "range": "0~100"
+      },
+      {
+       "name": "Mod",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Sync",
+       "range": "Off/On"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "added_in": "4.1",
+     "tags": {
+      "type": "delay",
+      "family": "multi-tap",
+      "voicing": [
+       "hi-fi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "module": "RVB",
+   "models": [
+    {
+     "index": 1,
+     "category": null,
+     "name": "Room",
+     "based_on": null,
+     "description": "Simulates the spaciousness of a room",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0ms-100ms"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "room"
+     }
+    },
+    {
+     "index": 2,
+     "category": null,
+     "name": "Hall",
+     "based_on": null,
+     "description": "Simulates the spaciousness of a performance hall",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0ms-100ms"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "hall"
+     }
+    },
+    {
+     "index": 3,
+     "category": null,
+     "name": "Church",
+     "based_on": null,
+     "description": "Simulates the spaciousness of a church",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0ms-100ms"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "church"
+     }
+    },
+    {
+     "index": 4,
+     "category": null,
+     "name": "Plate",
+     "based_on": null,
+     "description": "Simulates the sound character produced by a vintage plate reverberator",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "High Damp",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "plate"
+     }
+    },
+    {
+     "index": 5,
+     "category": null,
+     "name": "Spring",
+     "based_on": null,
+     "description": "Simulates the sound character produced by a vintage spring reverberator",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Tone",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "spring"
+     }
+    },
+    {
+     "index": 6,
+     "category": null,
+     "name": "Izumi",
+     "based_on": null,
+     "description": "Special-tuned reverb effect with liquid-like decays and deep low ends",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "ambient",
+      "voicing": [
+       "dark"
+      ]
+     }
+    },
+    {
+     "index": 7,
+     "category": null,
+     "name": "Northstar",
+     "based_on": null,
+     "description": "Special-tuned reverb effect with lush, bright decays",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "ambient",
+      "voicing": [
+       "bright"
+      ]
+     }
+    },
+    {
+     "index": 8,
+     "category": null,
+     "name": "Oceandeep",
+     "based_on": null,
+     "description": "Special-tuned reverb effect with huge, deep decays",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "ambient",
+      "voicing": [
+       "dark"
+      ]
+     }
+    },
+    {
+     "index": 9,
+     "category": null,
+     "name": "Sweet Space",
+     "based_on": null,
+     "description": "Produces a modulated reverb effect that is lush and sweet",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0ms-100ms"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Lo End",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Hi End",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "modulated"
+     }
+    },
+    {
+     "index": 10,
+     "category": null,
+     "name": "Shimmer",
+     "based_on": null,
+     "description": "Produce a rich, shimmering reverb effect",
+     "params": [
+      {
+       "name": "Mix",
+       "range": "0~100"
+      },
+      {
+       "name": "Pre Delay",
+       "range": "0ms-100ms"
+      },
+      {
+       "name": "Decay",
+       "range": "0~100"
+      },
+      {
+       "name": "Lo End",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Hi End",
+       "range": "-50~+50"
+      },
+      {
+       "name": "Trail",
+       "range": "Off/On"
+      }
+     ],
+     "tags": {
+      "type": "reverb",
+      "family": "shimmer"
+     }
+    }
+   ]
+  }
+ ]
+}

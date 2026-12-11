@@ -1,0 +1,48 @@
+{
+ "recipe_version": 1,
+ "name": "Worship Dotted Lead",
+ "description": "Edge-of-breakup lead for melodic lines: a transparent overdrive into a chimey class-A amp, dotted-eighth delay and a hall. CTRL kicks in a clean boost for solos; the pedal raises the delay.",
+ "intent": {
+  "styles": ["worship", "ambient", "rock"],
+  "role": "lead",
+  "references": [
+   {"artist": "Hillsong United", "aspect": "dotted-eighth melodic lead"},
+   {"artist": "U2", "aspect": "rhythmic delay lines"}
+  ],
+  "dynamics": "Cleans up when picking lightly; sings with sustain when digging in."
+ },
+ "guitar": {"profile": "squier-tele-affinity", "pickup": "bridge"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 72},
+ "chain": [
+  {"id": "drive", "type": "overdrive", "importance": "core",
+   "match": {"family": "timmy", "gain": 1, "voicing": ["transparent"]},
+   "settings": {"gain": 40, "tone": 55, "level": 60},
+   "why": "Adds sustain and grit while keeping the guitar's own voice."},
+  {"id": "solo-boost", "type": "boost", "enabled": false, "importance": "optional",
+   "match": {"gain": 0, "voicing": ["transparent"]},
+   "settings": {"gain": 30, "level": 70},
+   "why": "Lifts solos above the band."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "vox-ac", "group": "chime-class-a", "gain": 1, "voicing": ["chime"]},
+   "settings": {"gain": 40, "bass": 45, "mid": 60, "treble": 55, "presence": 50, "master": 60},
+   "why": "Class-A chime and upper mids that cut through a full band."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"family": "vox-ac", "group": "cab-class-a", "size": "2x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 100, "high_cut_hz": 7000},
+   "why": "Alnico-style 2x12; the high cut tames the Tele bridge."},
+  {"id": "delay", "type": "delay", "importance": "core",
+   "match": {"family": "digital"},
+   "settings": {"division": "1/8.", "feedback": 30, "mix": 30, "trails": true},
+   "why": "Dotted-eighth repeats turn single notes into rhythmic lines."},
+  {"id": "reverb", "type": "reverb", "importance": "supporting",
+   "match": {"family": "hall"},
+   "settings": {"decay": 60, "mix": 28, "pre_delay_ms": 30, "trails": true},
+   "why": "Space behind the lead; pre-delay keeps the attack clear."}
+ ],
+ "controls": [
+  {"id": "ctrl-solo", "label": "Solo boost", "input": "switch", "actions": [{"block": "solo-boost", "toggle": true}]},
+  {"id": "exp-delay", "label": "Delay swell", "input": "pedal", "actions": [{"block": "delay", "setting": "mix", "from": 20, "to": 45}]}
+ ],
+ "notes": "Set the patch tempo to the song (tap tempo or ampero/retempo.py) so the dotted eighths land on the beat. Play eighth notes and let the delay fill in the sixteenths."
+}

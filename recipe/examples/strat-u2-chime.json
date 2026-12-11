@@ -1,0 +1,37 @@
+{
+ "recipe_version": 1,
+ "name": "Strat U2 Chime",
+ "description": "Bright class-A chime pushed just into breakup, with a loud dotted-eighth delay that becomes part of the riff.",
+ "intent": {
+  "styles": ["80s rock", "arena"],
+  "role": "rhythm",
+  "references": [{"artist": "U2", "aspect": "dotted-eighth delay and AC30 chime"}],
+  "dynamics": "Clean-ish on light picking, slight grit when you dig in."
+ },
+ "guitar": {"profile": "strat-mex-pickups", "pickup": "bridge"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 70},
+ "chain": [
+  {"id": "comp", "type": "compressor", "importance": "supporting",
+   "match": {"family": "dyna-comp"},
+   "settings": {"sustain": 45, "level": 55},
+   "why": "Squashes the attack a little so muted 8th-note riffs sound even."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "vox-ac", "group": "chime-class-a", "gain": 2, "voicing": ["chime", "bright"]},
+   "settings": {"gain": 45, "bass": 40, "treble": 65, "tone": 45, "master": 60, "bright": true},
+   "why": "AC30 Top Boost chime is the core of the sound."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"family": "vox-ac", "group": "cab-class-a", "size": "2x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 100, "high_cut_hz": 8000},
+   "why": "Vox 2x12 keeps the chime; the low cut keeps it tight."},
+  {"id": "delay", "type": "delay", "importance": "core",
+   "match": {"family": "digital"},
+   "settings": {"division": "1/8.", "sync": true, "feedback": 30, "mix": 45, "trails": true},
+   "why": "Repeats almost as loud as the dry note: the delay plays the rhythm with you."},
+  {"id": "reverb", "type": "reverb", "importance": "optional",
+   "match": {"family": "plate"},
+   "settings": {"decay": 45, "mix": 18, "trails": true},
+   "why": "Light plate to glue the repeats together."}
+ ],
+ "notes": "Play straight 8th notes; the dotted-eighth delay fills in the 16ths. Tap the song tempo."
+}

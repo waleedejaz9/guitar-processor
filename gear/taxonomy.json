@@ -1,0 +1,154 @@
+{
+ "about": "Device-neutral tag vocabulary. Every model of every supported device (Ampero, Zoom G1X On, POD Go) is tagged with these terms, so a model on one device can be matched to the closest model on another: same gear > same family > same group > same type with nearest gain/voicing.",
+ "fields": {
+  "type": "What the effect is. Required for every model. One value from `types`.",
+  "family": "Lineage slug: the real-world product line the model copies, e.g. 'fender-blackface', 'tube-screamer'. Channels and versions of one amp share a family. Free-form slug; keep spellings consistent across devices.",
+  "group": "Broad sound character, used when no model of the same family exists. Amps and cabs only; one value from `amp_groups` / `cab_groups`.",
+  "gain": "Amps and drive pedals: 0 clean, 1 edge of breakup, 2 crunch, 3 high gain, 4 extreme. The model's typical character, not a knob setting.",
+  "voicing": "Zero or more words from `voicing`.",
+  "instrument": "guitar (default), bass, or acoustic.",
+  "likely_gear": "Real product the model probably copies when the manufacturer describes it without naming it. An inference: never show it to users as fact.",
+  "size": "Cabs only: speaker layout, e.g. '4x12'.",
+  "speaker": "Cabs only, and only when the manufacturer names it, e.g. 'Celestion Greenback'."
+ },
+ "gain": {
+  "0": "clean",
+  "1": "edge of breakup",
+  "2": "crunch",
+  "3": "high gain",
+  "4": "extreme"
+ },
+ "types": {
+  "dynamics": [
+   "compressor",
+   "boost",
+   "noise-gate",
+   "auto-swell"
+  ],
+  "drive": [
+   "overdrive",
+   "distortion",
+   "fuzz",
+   "bass-drive"
+  ],
+  "filter": [
+   "wah",
+   "envelope-filter",
+   "auto-wah",
+   "step-filter",
+   "acoustic-sim",
+   "lofi-filter",
+   "tape-saturation",
+   "bitcrusher",
+   "ring-mod"
+  ],
+  "pitch": [
+   "octave",
+   "pitch-shift",
+   "harmonizer",
+   "detune"
+  ],
+  "modulation": [
+   "chorus",
+   "flanger",
+   "phaser",
+   "vibrato",
+   "univibe",
+   "tremolo",
+   "flanger-tremolo",
+   "phaser-pan",
+   "rotary"
+  ],
+  "amp": [
+   "amp"
+  ],
+  "cab": [
+   "cab",
+   "acoustic-body",
+   "user-ir"
+  ],
+  "eq": [
+   "graphic-eq",
+   "parametric-eq"
+  ],
+  "delay": [
+   "delay"
+  ],
+  "reverb": [
+   "reverb"
+  ]
+ },
+ "delay_families": [
+  "analog",
+  "tape",
+  "digital",
+  "rack",
+  "reverse",
+  "dual",
+  "ping-pong",
+  "multi-tap",
+  "slapback",
+  "filter-delay",
+  "trem-delay",
+  "lofi-delay",
+  "ring-delay",
+  "delay-reverb"
+ ],
+ "reverb_families": [
+  "room",
+  "hall",
+  "church",
+  "plate",
+  "spring",
+  "ambient",
+  "modulated",
+  "shimmer"
+ ],
+ "amp_groups": {
+  "clean-american": "Fender-style glassy clean with lots of headroom (Twin, Deluxe Reverb, Bassman normal, Lone Star clean)",
+  "clean-solid-state": "Transistor clean, very flat and hi-fi (Roland JC-120)",
+  "clean-boutique": "Clean channels of boutique multi-channel amps (Bogner Shiva, Soldano normal)",
+  "chime-class-a": "EL84 class-A chime and jangle (Vox AC30, Matchless, Dr. Z, Bad Cat, Orange AD30)",
+  "crunch-vintage-american": "Loose, raw early-American breakup (tweed, Supro, Bassman bright)",
+  "crunch-british": "Marshall-style crunch (JTM45, Plexi, JCM800, Orange AD30 drive)",
+  "hot-rod": "Modded-Marshall-style rock and lead gain (Friedman, Soldano, Bogner, JCM900, Mark IIC+)",
+  "smooth-boutique": "Smooth, vocal, compressed overdrive (Dumble, Lone Star drive)",
+  "high-gain-modern": "Tight or scooped modern metal gain (Rectifier, 5150, Diezel, ENGL, Mark IV)",
+  "bass-amp": "Bass amplifiers",
+  "acoustic-preamp": "Acoustic instrument preamps"
+ },
+ "cab_groups": {
+  "cab-american": "Fender/Mesa-style American cabs",
+  "cab-british": "Marshall/Hiwatt/WEM-style British cabs",
+  "cab-class-a": "Vox/Matchless/boutique class-A cabs",
+  "cab-boutique": "Other boutique cabs",
+  "cab-high-gain": "Modern closed-back high-gain 4x12s and 2x12s",
+  "cab-solid-state": "Cabs of solid-state combos",
+  "bass-cab": "Bass cabinets",
+  "acoustic-body": "Acoustic body/instrument IRs",
+  "user-ir": "Slot for a third-party IR"
+ },
+ "voicing": [
+  "bright",
+  "warm",
+  "dark",
+  "mid-forward",
+  "scooped",
+  "tight",
+  "loose",
+  "chime",
+  "sparkle",
+  "smooth",
+  "raw",
+  "aggressive",
+  "compressed",
+  "headroom",
+  "saturated",
+  "transparent",
+  "thick",
+  "full",
+  "vintage",
+  "flexible",
+  "hi-fi"
+ ]
+}

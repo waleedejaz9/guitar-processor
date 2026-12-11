@@ -1,0 +1,558 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://guitar-processor.local/recipe/schema.json",
+ "title": "Tone recipe",
+ "description": "A device-neutral description of one guitar tone (one patch). Device writers (Ampero, Zoom G1X On, POD Go) turn it into a patch file by picking their closest models. Gear vocabulary (types, families, groups, voicing) comes from gear/taxonomy.json.",
+ "type": "object",
+ "required": [
+  "recipe_version",
+  "name",
+  "chain"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "recipe_version": {
+   "const": 1
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 60,
+   "description": "Human name; device writers shorten it to the device's limit."
+  },
+  "description": {
+   "type": "string"
+  },
+  "intent": {
+   "$ref": "#/$defs/intent"
+  },
+  "guitar": {
+   "$ref": "#/$defs/guitar"
+  },
+  "tempo": {
+   "$ref": "#/$defs/tempo"
+  },
+  "output": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "level": {
+     "$ref": "#/$defs/knob",
+     "description": "Overall patch volume."
+    }
+   }
+  },
+  "chain": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Blocks in signal order, guitar first.",
+   "items": {
+    "$ref": "#/$defs/block"
+   }
+  },
+  "controls": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/control"
+   }
+  },
+  "notes": {
+   "type": "string",
+   "description": "Playing tips shown to the user, e.g. 'roll the guitar volume to 7 for verses'."
+  },
+  "adapted_for": {
+   "type": "object",
+   "required": [
+    "profile",
+    "pickup"
+   ],
+   "additionalProperties": false,
+   "description": "Set by guitars/profile.py: settings are already corrected for this guitar/pickup. Absent = settings are for the reference pickup.",
+   "properties": {
+    "profile": {
+     "type": "string"
+    },
+    "pickup": {
+     "type": "string"
+    },
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "history": {
+   "type": "array",
+   "description": "Set by recipe/fix.py: one entry per quick fix, oldest first. The recipe's current version is the last entry's version (1 when absent).",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "request",
+     "changes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "version": {
+      "type": "integer",
+      "minimum": 2
+     },
+     "request": {
+      "type": "string",
+      "description": "What the player said, e.g. 'a bit harsh'."
+     },
+     "fixes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Fix ids that matched, e.g. harsh."
+     },
+     "changes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "knob": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 100,
+   "description": "0-100; 50 = noon."
+  },
+  "intent": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "styles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "e.g. worship, ambient, 90s rock, nu-metal"
+    },
+    "role": {
+     "enum": [
+      "clean",
+      "rhythm",
+      "lead",
+      "ambient",
+      "crunch",
+      "heavy",
+      "solo",
+      "fx"
+     ]
+    },
+    "references": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "artist"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "artist": {
+        "type": "string"
+       },
+       "song": {
+        "type": "string"
+       },
+       "aspect": {
+        "type": "string",
+        "description": "What to borrow from the reference, e.g. 'dotted-eighth delay'."
+       }
+      }
+     }
+    },
+    "dynamics": {
+     "type": "string",
+     "description": "How the tone reacts to picking strength, e.g. 'clean when soft, crunch when dug in'."
+    }
+   }
+  },
+  "guitar": {
+   "type": "object",
+   "required": [
+    "profile"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "profile": {
+     "type": "string",
+     "description": "Guitar profile id (see guitars/, roadmap #6)."
+    },
+    "pickup": {
+     "enum": [
+      "neck",
+      "neck+middle",
+      "middle",
+      "middle+bridge",
+      "bridge",
+      "neck+bridge"
+     ]
+    }
+   }
+  },
+  "tempo": {
+   "type": "object",
+   "required": [
+    "bpm"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "bpm": {
+     "type": "number",
+     "minimum": 30,
+     "maximum": 300
+    },
+    "source": {
+     "enum": [
+      "song",
+      "user",
+      "default"
+     ],
+     "description": "song = taken from the reference song; default = no tempo given, 120."
+    }
+   }
+  },
+  "match": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "What model to look for. Writers try gear, then family, then group, then type with nearest gain/voicing.",
+   "properties": {
+    "gear": {
+     "type": "string",
+     "description": "Exact real product, e.g. 'Marshall JCM800'."
+    },
+    "family": {
+     "type": "string",
+     "description": "Lineage slug from the taxonomy, e.g. 'fender-blackface'."
+    },
+    "group": {
+     "type": "string",
+     "description": "amp_groups / cab_groups value."
+    },
+    "gain": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4
+    },
+    "voicing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "size": {
+     "type": "string",
+     "description": "Cabs: e.g. '2x12'."
+    }
+   }
+  },
+  "division": {
+   "type": "string",
+   "pattern": "^1/(1|2|4|8|16|32)[.t]?$",
+   "description": "Note value: '1/4', '1/8.' (dotted), '1/8t' (triplet)."
+  },
+  "eq_band": {
+   "type": "object",
+   "required": [
+    "freq_hz",
+    "gain_db"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "freq_hz": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 20000
+    },
+    "gain_db": {
+     "type": "number",
+     "minimum": -18,
+     "maximum": 18
+    },
+    "q": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 10
+    }
+   }
+  },
+  "settings": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Device-neutral settings. Use only the keys that apply to the block's type; writers ignore keys their model doesn't have.",
+   "properties": {
+    "gain": {
+     "$ref": "#/$defs/knob"
+    },
+    "level": {
+     "$ref": "#/$defs/knob",
+     "description": "Block output volume."
+    },
+    "tone": {
+     "$ref": "#/$defs/knob"
+    },
+    "bass": {
+     "$ref": "#/$defs/knob"
+    },
+    "mid": {
+     "$ref": "#/$defs/knob"
+    },
+    "treble": {
+     "$ref": "#/$defs/knob"
+    },
+    "presence": {
+     "$ref": "#/$defs/knob"
+    },
+    "master": {
+     "$ref": "#/$defs/knob"
+    },
+    "bright": {
+     "type": "boolean"
+    },
+    "sustain": {
+     "$ref": "#/$defs/knob",
+     "description": "Compressor amount."
+    },
+    "attack": {
+     "$ref": "#/$defs/knob"
+    },
+    "threshold": {
+     "$ref": "#/$defs/knob",
+     "description": "Noise gate / compressor threshold."
+    },
+    "mix": {
+     "$ref": "#/$defs/knob",
+     "description": "Wet/dry; 100 = fully wet."
+    },
+    "rate": {
+     "$ref": "#/$defs/knob"
+    },
+    "depth": {
+     "$ref": "#/$defs/knob"
+    },
+    "feedback": {
+     "$ref": "#/$defs/knob"
+    },
+    "time_ms": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 4000
+    },
+    "division": {
+     "$ref": "#/$defs/division"
+    },
+    "sync": {
+     "type": "boolean",
+     "description": "Follow the patch tempo."
+    },
+    "decay": {
+     "$ref": "#/$defs/knob"
+    },
+    "pre_delay_ms": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 500
+    },
+    "high_damp": {
+     "$ref": "#/$defs/knob",
+     "description": "Reverb/delay darkening; 100 = darkest."
+    },
+    "trails": {
+     "type": "boolean",
+     "description": "Let repeats/reverb ring out when the block is switched off."
+    },
+    "modulation": {
+     "$ref": "#/$defs/knob",
+     "description": "Modulation on delay/reverb repeats."
+    },
+    "semitones": {
+     "type": "integer",
+     "minimum": -24,
+     "maximum": 24
+    },
+    "position": {
+     "$ref": "#/$defs/knob",
+     "description": "Wah/whammy pedal position; 0 = heel, 100 = toe."
+    },
+    "low_cut_hz": {
+     "type": "number",
+     "minimum": 20,
+     "maximum": 1000
+    },
+    "high_cut_hz": {
+     "type": "number",
+     "minimum": 1000,
+     "maximum": 20000
+    },
+    "bands": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/eq_band"
+     },
+     "description": "EQ moves; writers map them to the nearest bands."
+    },
+    "mic": {
+     "enum": [
+      "dynamic",
+      "condenser",
+      "ribbon"
+     ]
+    },
+    "mic_position": {
+     "enum": [
+      "center",
+      "cap-edge",
+      "cone",
+      "edge"
+     ]
+    },
+    "mic_distance": {
+     "$ref": "#/$defs/knob",
+     "description": "0 = on the grille, 100 = far."
+    },
+    "ir": {
+     "type": "object",
+     "required": [
+      "name"
+     ],
+     "additionalProperties": false,
+     "description": "A specific third-party IR. Writers that can't load IRs fall back to match.",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      },
+      "license": {
+       "enum": [
+        "free",
+        "free-to-share",
+        "paid",
+        "unknown"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "block": {
+   "type": "object",
+   "required": [
+    "id",
+    "type"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]*$",
+     "description": "Unique within the recipe; controls refer to it."
+    },
+    "type": {
+     "type": "string",
+     "description": "A type from gear/taxonomy.json, e.g. overdrive, amp, cab, delay."
+    },
+    "enabled": {
+     "type": "boolean",
+     "default": true
+    },
+    "importance": {
+     "enum": [
+      "core",
+      "supporting",
+      "optional"
+     ],
+     "default": "supporting",
+     "description": "How much the tone depends on this block; drives the 'what you are missing' report."
+    },
+    "match": {
+     "$ref": "#/$defs/match"
+    },
+    "settings": {
+     "$ref": "#/$defs/settings"
+    },
+    "why": {
+     "type": "string",
+     "description": "One line on what this block does for the tone."
+    }
+   }
+  },
+  "control": {
+   "type": "object",
+   "required": [
+    "id",
+    "input",
+    "actions"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "label": {
+     "type": "string",
+     "description": "Shown to the user, e.g. 'Solo boost'."
+    },
+    "input": {
+     "enum": [
+      "switch",
+      "pedal"
+     ],
+     "description": "switch = an assignable footswitch (Ampero CTRL); pedal = expression pedal."
+    },
+    "actions": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "block"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "block": {
+        "type": "string",
+        "description": "id of a chain block."
+       },
+       "toggle": {
+        "type": "boolean",
+        "description": "Switch the block on/off."
+       },
+       "setting": {
+        "type": "string",
+        "description": "A settings key to move."
+       },
+       "from": {
+        "type": "number"
+       },
+       "to": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "curve": {
+     "enum": [
+      "line",
+      "exp",
+      "log"
+     ],
+     "description": "Pedal sweep curve; default line."
+    }
+   }
+  }
+ }
+}

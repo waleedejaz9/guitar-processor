@@ -1,0 +1,42 @@
+{
+ "recipe_version": 1,
+ "name": "Jackson Nu-Metal Dynamic",
+ "description": "Tight Rectifier-style rhythm set at crunch, so picking harder adds bite. CTRL slams a Tube Screamer in front for the heavy choruses.",
+ "intent": {
+  "styles": ["nu-metal", "2000s rock"],
+  "role": "heavy",
+  "references": [{"artist": "Linkin Park", "aspect": "tight chugs that get heavier when you hit harder"}],
+  "dynamics": "Crunch on light picking, full gain when dug in; CTRL for the chorus wall."
+ },
+ "guitar": {"profile": "jackson-ke3-emg", "pickup": "bridge"},
+ "tempo": {"bpm": 105, "source": "default"},
+ "output": {"level": 65},
+ "chain": [
+  {"id": "gate", "type": "noise-gate", "importance": "supporting",
+   "settings": {"threshold": 35},
+   "why": "Silence between chugs; EMGs are quiet, so a moderate threshold is enough."},
+  {"id": "boost", "type": "overdrive", "enabled": false, "importance": "core",
+   "match": {"family": "tube-screamer", "gain": 2, "voicing": ["mid-forward"]},
+   "settings": {"gain": 5, "tone": 65, "level": 75},
+   "why": "Low-gain, high-level TS tightens the low end and pushes the amp harder."},
+  {"id": "amp", "type": "amp", "importance": "core",
+   "match": {"family": "mesa-rectifier", "group": "high-gain-modern", "gain": 3, "voicing": ["tight", "aggressive"]},
+   "settings": {"gain": 40, "bass": 55, "mid": 45, "treble": 60, "presence": 55, "master": 50},
+   "why": "Gain kept moderate so the amp responds to picking strength instead of compressing everything."},
+  {"id": "cab", "type": "cab", "importance": "supporting",
+   "match": {"family": "mesa-rectifier", "group": "cab-high-gain", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 80, "high_cut_hz": 7000},
+   "why": "Closed-back V30 4x12 for the tight low end."},
+  {"id": "eq", "type": "graphic-eq", "importance": "optional",
+   "settings": {"bands": [{"freq_hz": 120, "gain_db": 1.5}, {"freq_hz": 500, "gain_db": -2.5}, {"freq_hz": 3500, "gain_db": 1}]},
+   "why": "Mild scoop for the 2000s sound without losing cut in the mix."},
+  {"id": "reverb", "type": "reverb", "importance": "optional",
+   "match": {"family": "room"},
+   "settings": {"decay": 25, "mix": 10},
+   "why": "Just enough room so the rhythm doesn't sound dry in headphones."}
+ ],
+ "controls": [
+  {"id": "ctrl-heavy", "label": "Chorus wall", "input": "switch", "actions": [{"block": "boost", "toggle": true}]}
+ ],
+ "notes": "Use the bridge EMG 81. For cleaner verses, roll the guitar volume to about 6; it cleans up because the amp gain is moderate."
+}
