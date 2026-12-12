@@ -161,6 +161,23 @@ def test_make_errors():
     assert handle_api("/api/tones", None)[0] == 200
 
 
+def test_translate_with_quick_fix():
+    prst = base64.b64encode((ROOT / "ampero/samples/Bogner.prst").read_bytes()).decode()
+    base = {"source": {"prst": prst}, "device": "zoom-g1x-on"}
+    status, plain = handle_api("/api/translate", base)
+    assert status == 200, plain
+    status, fixed = handle_api("/api/translate", {**base, "fix": "too much reverb and a bit harsh"})
+    assert status == 200, fixed
+    assert any(n.startswith("Quick fix 'too much reverb and a bit harsh'") for n in fixed["report"]["notes"])
+    assert fixed["zoom"] != plain["zoom"]                        # the knobs moved
+    # The report still compares the patch's own blocks: a fix's added EQ isn't a "stand-in".
+    assert [r["part"] for r in fixed["missing"]["rows"]] == [r["part"] for r in plain["missing"]["rows"]]
+    status, err = handle_api("/api/translate", {**base, "fix": "make it sound like a cello"})
+    assert status == 400 and "doesn't understand" in err["error"] and "--list" not in err["error"], err
+    status, t = handle_api("/api/translate", {**base, "device": "podgo", "fix": "a bit boomy"})
+    assert status == 200 and t["pgp"], t
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

@@ -15,7 +15,7 @@ API (JSON in and out; patch files travel as base64. Only the library (#16) is st
   GET  /api/ir/cabs                                -> the Ampero's cabs, to find IRs for  (#18)
   POST /api/ir/suggest {cab} or {family, group, size} -> IR packs for that cab  (#18)
   POST /api/ir/convert {files: [{name, data}], channel, keep_delay, normalize} -> converted IRs  (#17)
-  POST /api/describe {file, firmware}              -> breakdown
+  POST /api/describe {file, firmware}              -> breakdown (Ampero .prst, Zoom .zoom.json or POD Go .pgp)
   POST /api/apply    {file, firmware, edits}       -> {file, changes, by_hand, breakdown}
 """
 from __future__ import annotations
@@ -31,6 +31,7 @@ from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import device_edit  # noqa: E402
 import ir_api  # noqa: E402
 import library_api  # noqa: E402
 import make_api  # noqa: E402
@@ -38,6 +39,10 @@ import patch_api  # noqa: E402
 
 STATIC = HERE / "static"
 MAX_BODY = 256 * 1024
+# Strict browser policy: only this site's own scripts, styles and data; no framing, no plugins.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; "
+       "connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; "
+       "frame-ancestors 'none'")
 IR_MAX_BODY = 32 * 1024 * 1024   # /api/ir/convert carries WAV files or a zipped IR pack (base64)
 
 
@@ -79,12 +84,20 @@ def handle_api(path: str, body: dict | None, query: str = "", key: str | None = 
         if path == "/api/translate":
             return 200, make_api.translate(body)
         firmware = str(body.get("firmware", "4.0"))
-        if path == "/api/describe":
-            return 200, patch_api.describe(_file(body), firmware)
-        if path == "/api/apply":
-            data, changes, by_hand = patch_api.apply(_file(body), body.get("edits") or {}, firmware)
+        if path in ("/api/describe", "/api/apply"):
+            data = _file(body)
+            device = device_edit.detect(data)        # the file says which device it's for
+            if device == "ampero":
+                describe = lambda d: {**patch_api.describe(d, firmware), **patch_api.DEVICE_INFO}  # noqa: E731
+                change = lambda d, e: patch_api.apply(d, e, firmware)  # noqa: E731
+            else:
+                describe = lambda d: device_edit.describe(d, device)  # noqa: E731
+                change = lambda d, e: device_edit.apply(d, e, device)  # noqa: E731
+            if path == "/api/describe":
+                return 200, describe(data)
+            data, changes, by_hand = change(data, body.get("edits") or {})
             return 200, {"file": base64.b64encode(data).decode("ascii"), "changes": changes,
-                         "by_hand": by_hand, "breakdown": patch_api.describe(data, firmware)}
+                         "by_hand": by_hand, "breakdown": describe(data)}
         return 404, {"error": "no such API"}
     except ValueError as e:
         return 400, {"error": str(e)}
@@ -101,6 +114,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), midi=(self)")
         self.end_headers()
         self.wfile.write(payload)
 
@@ -114,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path, _, query = self.path.partition("?")
         if path.startswith("/api/"):
-            self._json(*handle_api(path, None, query, *self._player()))
+            self._json(*self._safe(path, None, query))
             return
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
         target = (STATIC / rel).resolve()
@@ -127,8 +144,14 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), ctype)
 
     def do_POST(self) -> None:  # noqa: N802
-        length = int(self.headers.get("Content-Length") or 0)
         path, _, query = self.path.partition("?")
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = -1
+        if length < 0:
+            self._json(400, {"error": "bad Content-Length"})
+            return
         if length > (IR_MAX_BODY if path == "/api/ir/convert" else MAX_BODY):
             self._json(413, {"error": "request too large" + (" (24 MB of IR files at a time)" if path == "/api/ir/convert" else "")})
             return
@@ -137,7 +160,16 @@ class Handler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             self._json(400, {"error": "body must be JSON"})
             return
-        self._json(*handle_api(path, body if body is not None else {}, query, *self._player()))
+        self._json(*self._safe(path, body if body is not None else {}, query))
+
+    def _safe(self, path: str, body, query: str) -> tuple[int, dict]:
+        """Any unexpected error becomes a plain 500 answer (logged here), never a dropped connection."""
+        try:
+            return handle_api(path, body, query, *self._player())
+        except Exception:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            return 500, {"error": "something went wrong on the server; the details are in its log"}
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write(f"{self.address_string()} {fmt % args}\n")

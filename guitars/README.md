@@ -35,6 +35,7 @@ On the website it's the **Guitar** section of the Translate tab. It works on its
 | `squier-tele-affinity` | Squier Affinity Telecaster, ceramic single-coils | neck, neck+bridge, bridge |
 | `strat-mex-pickups` | Stratocaster with Mexican-Strat pickups (assumed Player-series Alnico 5) | 5 positions |
 | `jackson-ke3-emg` | Jackson MIJ KE3 Pro, EMG 81 bridge / EMG 85 neck | neck, neck+bridge, bridge |
+| `squier-affinity-strat-jr-hss` | Squier Affinity Stratocaster Junior HSS (24" scale), ceramic humbucker bridge + 2 ceramic single-coils | 5 positions |
 
 **The numbers are starting estimates** from the pickup types, not measurements. Tune them by ear: the quick fixes (#13) will adjust these values from feedback like "too harsh on the Tele bridge".
 

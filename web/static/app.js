@@ -4,7 +4,11 @@
 
 const $ = (id) => document.getElementById(id);
 const state = { firmware: "4.0", original: null, current: null, history: [], breakdown: null, fileName: "",
-                libraryRef: null, unsaved: [] };
+                libraryRef: null, unsaved: [], flags: {} };
+// The biggest patch file the server takes (its 256 KB request limit, less base64's third).
+const PATCH_MAX = 150 * 1024;
+// What each device's file is called, for messages.
+const DEVICE_FILES = { ampero: "Ampero .prst", podgo: "POD Go .pgp", zoom: "Zoom .zoom.json" };
 
 // --- player identity for the library (#16): a private random key kept in this browser ----------
 function playerKey() {
@@ -34,13 +38,17 @@ function el(tag, attrs = {}, ...children) {
 }
 
 let toastTimer;
-function toast(msg, isError = false) {
+// action: {label, run} adds a button (e.g. Undo) and keeps the message up longer.
+function toast(msg, isError = false, action = null) {
   const t = $("toast");
-  t.textContent = msg;
+  t.replaceChildren(msg);
+  if (action) {
+    t.append(" ", el("button", { type: "button", class: "toast-action", onclick: () => { t.hidden = true; action.run(); } }, action.label));
+  }
   t.className = "toast" + (isError ? " error" : "");
   t.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (t.hidden = true), isError ? 6000 : 2500);
+  toastTimer = setTimeout(() => (t.hidden = true), isError || action ? 6500 : 2500);
 }
 
 async function api(path, body) {
@@ -68,18 +76,25 @@ function toBase64(buf) {
 // --- loading ------------------------------------------------------------------
 async function loadFile(file) {
   if (!file) return;
-  if (file.size > 64 * 1024) return toast("That file is too big to be an Ampero patch.", true);
+  if (file.size > PATCH_MAX) return toast("That file is too big to be a patch (.prst, .pgp or .zoom.json).", true);
   try {
     const b64 = toBase64(await file.arrayBuffer());
     const breakdown = await api("/api/describe", { file: b64, firmware: state.firmware });
-    openPatch(b64, file.name, breakdown);
+    openPatch(b64, file.name, breakdown, null, {});
   } catch (e) {
     toast(e.message, true);
   }
 }
 
-function openPatch(b64, fileName, breakdown, libraryRef = null) {
-  Object.assign(state, { original: b64, current: b64, history: [], breakdown, fileName, libraryRef, unsaved: [] });
+// flags: slot -> {level, words} for blocks that stand in for something the device doesn't have.
+// origin: one line saying where the patch came from (a made tone, a translation...); files and
+// library versions describe themselves.
+function openPatch(b64, fileName, breakdown, libraryRef = null, flags = {}, origin = "", guitar = null) {
+  const mf = breakdown.made_for;
+  guitar = guitar || (mf && mf.profile ? { id: mf.profile, pickup: mf.pickup || "" } : null);
+  Object.assign(state, { guitar, original: b64, current: b64, history: [], breakdown, fileName, libraryRef, unsaved: [], flags,
+    origin: origin || (libraryRef ? `From ${libraryRef.mine ? "your" : `${libraryRef.owner}'s`} library: '${libraryRef.title}', version ${libraryRef.version}`
+      : `Opened from the file ${fileName}`) });
   $("log").replaceChildren(el("li", { class: "muted" }, "Nothing changed yet."));
   $("byhand").replaceChildren();
   $("byhand-wrap").hidden = true;
@@ -98,7 +113,7 @@ async function edit(edits, label) {
       render();
       return true;
     }
-    state.history.push({ file: state.current, breakdown: state.breakdown });
+    state.history.push({ file: state.current, breakdown: state.breakdown, flags: { ...state.flags } });
     state.current = r.file;
     state.breakdown = r.breakdown;
     state.unsaved.push(...(r.changes.length ? r.changes : [label]).filter(Boolean));
@@ -124,11 +139,67 @@ function addLog(label, changes, byHand) {
   }
 }
 
+// The patch in the editor becomes Translate's source; with a device, it's translated at once.
+function editorToTranslate(device = null) {
+  const b = state.breakdown, label = `${$("name").value || state.fileName} (${b.device_name}, from the editor)`;
+  if (b.device === "podgo") setTransSource({ pgp: state.current }, label);
+  else if (b.device === "zoom") setTransSource({ zoom: editorZoom() }, label);
+  else setTransSource({ prst: state.current }, label);
+  $("tr-src-dev").value = b.device_id;
+  $("tr-src-dev").dispatchEvent(new Event("change"));
+  // The patch is already set up for its guitar: say so, or Translate would undo that as if it were a humbucker.
+  const g = state.guitar;
+  $("tr-from-g").value = g ? g.id : "";
+  $("tr-from-g").dispatchEvent(new Event("change"));
+  if (g && [...$("tr-from-p").options].some((o) => o.value === g.pickup)) {
+    $("tr-from-p").value = g.pickup;
+    $("tr-from-p").dispatchEvent(new Event("change"));
+  }
+  if (device) {
+    $("tr-device").value = device;
+    $("tr-device").dispatchEvent(new Event("change"));
+  }
+  location.hash = "#translate";
+  if (device) {
+    $("tr-form").requestSubmit();
+    toast("Translating… To fit it to your friend's guitar too, pick it under 'Play it on' and press Translate again.");
+  }
+}
+
+function renderConvertCards() {
+  const b = state.breakdown;
+  $("convert-cards").replaceChildren(...make.devices.filter((d) => d.ready && d.id !== b.device_id).map((d) => {
+    const c = el("button", { type: "button", class: "convert-card", title: `Translate this patch for the ${d.name}`, onclick: () => editorToTranslate(d.id) },
+      deco(Art.device(d.id, { title: d.name })), el("span", {}, d.name.replace(/^(Hotone|Line 6) /, "")));
+    return c;
+  }));
+}
+
 // --- rendering ----------------------------------------------------------------
 function render() {
   const b = state.breakdown;
+  const ampero = b.device === "ampero";
   $("name").value = b.name;
-  $("tempo").value = b.tempo;
+  $("name").maxLength = b.name_max || 16;
+  // The Zoom stores no tempo: the site's file remembers it; without it, delays are read as if set at 120.
+  $("tempo").value = b.tempo ?? "";
+  $("tempo").disabled = b.tempo == null && b.device !== "zoom";
+  $("tempo").placeholder = b.tempo == null && b.device === "zoom" ? "not known" : "";
+  $("tempo-hint").hidden = $("tempo").disabled;
+  $("tempo").title = b.device === "zoom" ? "The pedal stores no tempo: type the song's BPM and the delays move to stay in time" : "";
+  $("ed-dev-name").textContent = b.device_name;
+  $("ed-dev-origin").textContent = state.origin;
+  $("device-line").textContent = `Only the ${b.device_name}'s own models are offered below. Downloads as ${DEVICE_FILES[b.device]}.`;
+  if ($("ed-dev-art").dataset.dev !== b.device_id) {
+    $("ed-dev-art").dataset.dev = b.device_id;
+    $("ed-dev-art").replaceChildren(Art.el(Art.device(b.device_id, { title: b.device_name })));
+    renderConvertCards();
+  }
+  document.title = `${b.name} · ${b.device_name} · Patch Lab`;
+  $("save-lib").hidden = !ampero;
+  $("ed-send").hidden = b.device !== "zoom";
+  $("download").textContent = `Download .${b.ext}`;
+  showFirmware();
   $("undo").disabled = !state.history.length;
   const ref = state.libraryRef;
   $("save-lib").textContent = ref && ref.mine ? "Save as new version" : "Save to library";
@@ -141,14 +212,15 @@ function render() {
   const problems = b.findings.filter((f) => f.level !== "info");
   $("findings").replaceChildren(...(problems.length
     ? problems.map((f) => el("li", { class: f.level }, `${f.where}: ${f.text}`))
-    : [el("li", { class: "ok" }, "Checker: no problems found for firmware " + b.firmware + ".")]));
+    : [el("li", { class: "ok" }, "Checker: no problems found" + (b.firmware ? (ampero ? " for firmware " : " (firmware ") + b.firmware + (ampero ? "." : ").") : "."))]));
 
   $("chain").replaceChildren(...b.blocks.map((blk) => el("li", {},
-    el("a", { href: `#blk-${blk.slot}`, class: blk.on ? "" : "off",
-              title: blk.on ? "on" : "off at load",
+    el("a", { href: `#blk-${blk.slot}`, class: [blk.on ? "" : "off", state.flags[blk.slot] ? `flag-${state.flags[blk.slot].level}` : ""].join(" ").trim(),
+              title: blk.empty ? "empty" : blk.on ? "on" : "off at load",
               onclick: (ev) => { ev.preventDefault(); focusBlock(blk.slot); } },
-      el("b", {}, blk.slot), blk.model || `#${blk.number}`))));
+      el("b", {}, blk.slot), blk.model || (blk.empty ? "empty" : `#${blk.number}`)))));
 
+  renderBoard();
   $("blocks").replaceChildren(...b.blocks.map(renderBlock));
   $("controls").replaceChildren(...b.controls.lines.map((l) => el("li", {}, l)));
   $("controls-note").textContent = b.controls.note;
@@ -162,31 +234,39 @@ function focusBlock(slot) {
 }
 
 function renderBlock(blk) {
-  const sw = el("button", {
+  const flag = blk.empty ? null : state.flags[blk.slot];
+  const sw = blk.empty ? el("span") : el("button", {
     class: "switch", role: "switch", "aria-checked": String(blk.on),
     "aria-label": `${blk.slot} on/off`, title: blk.on ? "Switch off" : "Switch on",
     onclick: () => edit({ slots: { [blk.slot]: { on: !blk.on } } }),
   });
   const head = el("div", { class: "block-head" },
     el("div", {},
-      el("div", { class: "role" }, blk.role.toUpperCase() === blk.slot ? blk.slot : `${blk.slot} · ${blk.role}`, blk.ctrl ? el("span", { class: "tag" }, "CTRL") : null,
+      el("div", { class: "role" }, blk.role.toUpperCase() === blk.slot ? blk.slot : `${blk.slot} · ${blk.role}`, blk.ctrl ? el("span", { class: "tag" }, blk.switch || "CTRL") : null,
+         flag ? el("span", { class: `badge lvl-${flag.level}` }, flag.level === "other" ? "stand-in" : "same kind") : null,
          blk.confidence !== "confirmed" && blk.model ? el("span", { class: "tag", title: "How sure the model identification is" }, blk.confidence) : null),
-      el("div", { class: "model" }, blk.model || `Unknown model #${blk.number}`),
+      el("div", { class: "model" }, blk.model || (blk.empty ? "Empty slot" : `Unknown model #${blk.number}`)),
       blk.based_on ? el("div", { class: "based" }, `Based on ${blk.based_on}`) : null),
     sw);
 
   const parts = [head, el("p", { class: "sentence" }, blk.sentence)];
+  if (flag) parts.push(el("div", { class: `flagline lvl-${flag.level}` }, `Not on ${state.breakdown.device_name}: ${flag.words}.`));
   if (blk.fit_warning) parts.push(el("div", { class: "warnline" }, blk.fit_warning));
 
-  if (blk.models.length > 1 && blk.type !== "user-ir") {
+  if ((blk.models.length > 1 || blk.empty) && blk.type !== "user-ir") {
     const sel = el("select", { class: "model-pick", "aria-label": `${blk.slot} model`,
       onchange: (ev) => {
         if (!ev.target.value) return;
-        const keep = blk.slot === "CAB" ? "" : " Its knobs will be reset to defaults.";
-        if (confirm(`Change ${blk.slot} to ${ev.target.value}?${keep}`)) edit({ slots: { [blk.slot]: { model: ev.target.value } } });
+        const v = ev.target.value;
+        const keep = blk.slot === "CAB" || blk.empty ? "" : " Its knobs will be reset to defaults.";
+        const ask = v === "(none)" ? `Remove ${blk.model} from ${blk.slot}?` : blk.empty ? `Add ${v} in ${blk.slot}?` : `Change ${blk.slot} to ${v}?${keep}`;
+        if (confirm(ask)) {
+          if (v !== "(none)") delete state.flags[blk.slot];   // a model picked by hand isn't a stand-in
+          edit({ slots: { [blk.slot]: { model: v } } });
+        }
         else ev.target.value = "";
       } });
-    sel.append(el("option", { value: "" }, "Swap model…"));
+    sel.append(el("option", { value: "" }, blk.empty ? "Add an effect…" : "Swap model…"));
     const groups = new Map();
     for (const m of blk.models) {
       const g = m.category || "Models";
@@ -197,24 +277,93 @@ function renderBlock(blk) {
     parts.push(sel);
   }
 
-  if (blk.knobs.length) parts.push(el("div", { class: "knobs" }, blk.knobs.map((k) => renderKnob(blk, k))));
-  return el("section", { class: "block" + (blk.on ? "" : " off"), id: `blk-${blk.slot}` }, parts);
+  const face = blk.empty ? null : blockFace(blk);
+  if (face) parts.push(face.node);
+  if (blk.knobs.length) parts.push(el("div", { class: "knobs" }, blk.knobs.map((k) => renderKnob(blk, k, face))));
+  return el("section", { class: "block" + (blk.on || blk.empty ? "" : " off") + (blk.empty ? " empty" : "") + (flag ? ` flag-${flag.level}` : ""),
+                         id: `blk-${blk.slot}` }, parts);
 }
 
-function renderKnob(blk, k) {
+// The block's panel drawn big: its knobs turn and its faders slide as the settings change, and
+// dragging one up or down (Shift for fine) changes the setting like the slider below it.
+function blockFace(blk) {
+  const ctrls = blk.knobs.filter((k) => k.editable)
+    .map((k) => ({ i: k.index, name: k.name, k, f: Art.frac(k),
+                   kind: k.options ? "sel" : blk.type === "graphic-eq" || /\d\s*k?hz$/i.test(k.name) ? "fader" : "rot" }))
+    .filter((c) => c.f !== null);
+  if (!ctrls.length) return null;
+  const svgNode = Art.el(Art.face(blk, ctrls));
+  // Drawn at about its natural size: a two-knob pedal shouldn't fill the card.
+  const vbW = Number((svgNode.getAttribute("viewBox") || "").split(" ")[2]) || 300;
+  svgNode.style.maxWidth = `${Math.round(Math.min(380, vbW * 1.25))}px`;
+  const node = el("div", { class: "face" }, svgNode);
+  const binds = new Map();
+  const part = (i) => svgNode.querySelector(`.fk[data-i="${i}"]`);
+  const show = (i, f) => {
+    const g = part(i);
+    if (!g) return;
+    const turn = g.querySelector(".fk-turn"), slide = g.querySelector(".fk-slide");
+    if (turn) turn.style.transform = `rotate(${Art.angle(f)}deg)`;
+    if (slide) slide.style.transform = `translateY(${((1 - f) * 70).toFixed(1)}px)`;
+  };
+  for (const c of ctrls) show(c.i, c.f);
+  // value <-> 0..1, rounded the way the device steps
+  const toValue = (k, f) => {
+    if (k.options) return Math.round(f * (k.options.length - 1));
+    const step = k.step || 1, v = k.min + f * (k.max - k.min);
+    return Number((Math.round(v / step) * step).toFixed(4));
+  };
+  svgNode.addEventListener("pointerdown", (ev) => {
+    const g = ev.target.closest(".fk");
+    if (!g) return;
+    const c = ctrls.find((x) => String(x.i) === g.dataset.i);
+    const b = binds.get(c.i);
+    if (!b) return;
+    ev.preventDefault();
+    g.setPointerCapture(ev.pointerId);
+    node.classList.add("turning");
+    const y0 = ev.clientY, f0 = Art.frac({ ...c.k, value: b.value() });
+    let last = b.value();
+    const move = (e) => {
+      const f = Math.max(0, Math.min(1, f0 + (y0 - e.clientY) / (e.shiftKey ? 600 : 160)));
+      const v = toValue(c.k, f);
+      if (v === last) return;
+      last = v;
+      show(c.i, Art.frac({ ...c.k, value: v }));
+      b.preview(v);
+    };
+    const up = () => {
+      g.removeEventListener("pointermove", move);
+      node.classList.remove("turning");
+      if (last !== c.k.value) b.commit(last);
+    };
+    g.addEventListener("pointermove", move);
+    g.addEventListener("pointerup", up, { once: true });
+    g.addEventListener("pointercancel", up, { once: true });
+  });
+  return { node, show: (k, v) => show(k.index, Art.frac({ ...k, value: v })), bind: (i, b) => binds.set(i, b) };
+}
+
+function renderKnob(blk, k, face) {
   const send = (v) => edit({ slots: { [blk.slot]: { knobs: { [k.index]: v } } } });
-  const row = [el("span", { class: "kname", title: k.name }, k.name)];
+  // "The pedal can move this" / "moved by EXP 1": a small badge, not a line under every knob.
+  const exp = /^the pedal can move this$/i.test(k.note || "") ? "EXP" : ((k.note || "").match(/^moved by (EXP \d)$/) || [])[1];
+  const row = [el("span", { class: "kname", title: k.name }, k.name,
+    exp ? el("span", { class: "kbadge", title: exp === "EXP" ? "The expression pedal can move this knob" : `Moved by ${exp}` }, exp) : "")];
   if (!k.editable) {
     row.push(el("span", { class: "ro" }, k.display));
   } else if (k.options) {
-    const sel = el("select", { "aria-label": k.name, onchange: (ev) => send(Number(ev.target.value)) },
-      k.options.map((o, i) => el("option", { value: i, selected: i === k.value }, o)));
+    const sel = el("select", { "aria-label": k.name, onchange: (ev) => { face && face.show(k, Number(ev.target.value)); send(Number(ev.target.value)); } },
+      [k.value < 0 ? el("option", { value: "", selected: true, disabled: true }, k.display || "not set") : null,
+       ...k.options.map((o, i) => el("option", { value: i, selected: i === k.value }, o))]);
     row.push(sel);
+    if (face) face.bind(k.index, { value: () => Number(sel.value), preview: (v) => (sel.value = v), commit: send });
   } else {
-    const step = 1;
+    const step = k.step || 1;
     const range = el("input", { type: "range", min: k.min, max: k.max, step, value: k.value, "aria-label": k.name });
     const num = el("input", { type: "number", min: k.min, max: k.max, step, value: k.value, "aria-label": `${k.name} value` });
-    range.addEventListener("input", () => (num.value = range.value));
+    range.addEventListener("input", () => { num.value = range.value; if (face) face.show(k, Number(range.value)); });
+    if (face) face.bind(k.index, { value: () => Number(range.value), preview: (v) => { range.value = num.value = v; }, commit: send });
     range.addEventListener("change", () => send(Number(range.value)));
     num.addEventListener("change", () => {
       const v = Number(num.value);
@@ -223,7 +372,7 @@ function renderKnob(blk, k) {
     });
     row.push(range, num);
   }
-  if (k.note) row.push(el("span", { class: "knote" }, k.note));
+  if (k.note && !exp) row.push(el("span", { class: "knote" }, k.note));
   return el("div", { class: "knob", title: k.unit ? `${k.min}–${k.max} ${k.unit}` : "" }, row);
 }
 
@@ -245,17 +394,53 @@ function savePatch(b64, name, ext = "prst") {
 }
 
 function download() {
-  savePatch(state.current, state.breakdown.name);
+  savePatch(state.current, state.breakdown.name, state.breakdown.ext || "prst");
+}
+
+// The Zoom editor's patch file is JSON: {patch, recipe: {guitar}}.
+function editorZoom() {
+  const doc = JSON.parse(new TextDecoder().decode(fromBase64(state.current)));
+  return doc.patch || doc;
+}
+
+async function editorSend() {
+  try {
+    if (!ZoomMidi.connected()) await ZoomMidi.connect();
+    const patch = editorZoom();
+    const plan = await api("/api/zoom/sysex", { patch, device: state.breakdown.device_id, action: "edit", slot: null,
+                                                pedal: ZoomMidi.info() });
+    await ZoomMidi.sendAll(plan.messages, (msg) => toast(msg));
+    toast("Sent: the pedal is playing it now. " + plan.notes.join(" "));
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+// Slots the result flagged (stand-ins for effects the device lacks), keyed by the editor's slot names.
+function resultFlags(r) {
+  const out = {};
+  for (const b of r.report.blocks) if (b.flag) out[b.slot] = { level: b.flag, words: b.flag_words };
+  return out;
+}
+
+// Ampero firmware matters only to Ampero patches: hide the picker elsewhere.
+function showFirmware() {
+  const v = Object.fromEntries(["start", "make", "open", "translate", "irs", "library"].map((x) => [x, !$(`view-${x}`).hidden]));
+  const src = trans.source || {};
+  $("fw-wrap").hidden = !(v.library || (v.make && $("device").value === "ampero")
+    || (v.open && state.breakdown && state.breakdown.device === "ampero")
+    || (v.translate && (src.prst || $("tr-device").value === "ampero")));
 }
 
 // --- views ------------------------------------------------------------------------
 function showView(view, hash = `#${view}`) {
-  for (const v of ["make", "open", "translate", "irs", "library"]) {
+  for (const v of ["start", "make", "open", "translate", "irs", "library"]) {
     $(`view-${v}`).hidden = v !== view;
     $(`tab-${v}`).setAttribute("aria-selected", String(v === view));
   }
   if (location.hash !== hash) history.replaceState(null, "", hash);
   if (view === "library") loadLibrary();
+  showFirmware();
   // One result panel serves Make and Translate: move it to the view on screen.
   const home = view === "translate" ? "tr-out" : "make-out";
   if (view === "translate" || view === "make") {
@@ -271,8 +456,111 @@ function route() {
   const h = location.hash;
   const m = h.match(/^#p\/([A-Za-z0-9_-]{8,40})$/);
   if (m) { lib.current = m[1]; showView("library", h); }
-  else if (["#open", "#library", "#translate", "#irs"].includes(h)) showView(h.slice(1));
-  else showView("make");
+  else if (["#make", "#open", "#library", "#translate", "#irs"].includes(h)) showView(h.slice(1));
+  else showView("start");
+}
+
+// IRs: what each device does with them. The Ampero needs its exact format (converted here);
+// POD Go Edit converts IRs itself on import (POD Go manual: shortened or lengthened to 1,024
+// samples, stereo mixed or one side by its preference); the Zoom G1 On / G1X On can't load IRs.
+const IR_NOTES = {
+  podgo: { steps: [
+    "Connect the POD Go with USB and open POD Go Edit.",
+    "Click the IRs folder and drag your IR files (.wav) into its list: POD Go Edit trims them to 1,024 samples and sends them to the POD Go (128 slots).",
+    "Stereo IRs: in POD Go Edit's Preferences, choose left, right or a mix of both.",
+    "In a preset, pick the IR in the Cab/IR block's IR Select knob." ],
+    why: "No conversion needed for the POD Go: drop the original files straight into POD Go Edit. Finding IRs for a cab works the same below." },
+  zoom: { steps: [
+    "The G1 On and G1X On can't load IRs: their cabs are built into each amp model.",
+    "To use an IR, put an IR loader pedal after the Zoom and set the amp effect's CAB to OFF, so the cab isn't heard twice." ],
+    why: "Finding IRs for a cab below still helps if you have an IR loader." },
+};
+
+function irDeviceChanged() {
+  const id = $("ir-dev").value, kind = id.startsWith("zoom") ? "zoom" : id;
+  localStorage.setItem("irDevice", id);
+  $("ir-form").hidden = kind !== "ampero";
+  $("ir-out").hidden = kind !== "ampero";     // converted files only exist for the Ampero
+  const info = IR_NOTES[kind];
+  $("ir-dev-note").hidden = !info;
+  if (info) $("ir-dev-note").replaceChildren(el("ol", { class: "src-steps" }, ...info.steps.map((t) => el("li", {}, t))),
+    el("p", { class: "hint" }, info.why));
+}
+
+// --- Start: everyday use cases, each opening the right tool already set up -----------------------
+function useCases() {
+  const g = make.guitars.find((x) => x.shape === "strat") || make.guitars[0];
+  const toMake = (src) => {
+    showView("make");
+    const r = document.querySelector(`input[name="src"][value="${src}"]`);
+    r.checked = true;
+    setSource();
+  };
+  const scrollTo = (id) => $(id).scrollIntoView({ behavior: "smooth", block: "start" });
+  return [
+    { title: "Get the tone of a song", art: Art.pedal("drive", { on: true }),
+      text: "Heard it on a record, a reel or a video? Name the song and the part; Claude builds it for your guitar and pedal.",
+      go: () => { toMake("request"); $("request").placeholder = "e.g. the clean intro of 'Where the Streets Have No Name' by U2, on the neck pickup"; $("request").focus(); } },
+    { title: "Start from a ready-made tone", art: Art.pedal("reverb", { on: true }),
+      text: "Worship cleans, crunch, nu-metal, ambient swells: tested tones, adjusted to your pickups.",
+      go: () => { toMake("saved"); scrollTo("src-saved"); } },
+    { title: "Play a friend's patch on my pedal", art: Art.device("podgo"),
+      text: "Their patch is on a different processor? Translate it, and see part by part what changes.",
+      go: () => { trans.keepSame = false; showView("translate"); renderSourcePanel(); scrollTo("tr-src-cards"); } },
+    { title: "Move a patch to another guitar", art: g ? Art.guitar(g) : Art.icon("guitar"),
+      text: "Same pedal, different guitar or pickup: gain, EQ and noise gate are re-balanced for the new pickups.",
+      go: () => {
+        showView("translate");
+        trans.keepSame = true;
+        $("tr-device").value = $("tr-src-dev").value;
+        $("tr-device").dispatchEvent(new Event("change"));
+        scrollTo("tr-to-pick");
+        toast("Pick the processor and the patch in step 1, then the guitar it was made on and the one you'll play.");
+      } },
+    { title: "Fix a patch that sounds wrong", art: Art.pedal("eq", { on: true }),
+      text: "Too harsh, muddy, thin, too much reverb? Open the patch and say what's wrong: the right knobs move a little.",
+      go: () => { showView("open"); $("drop").focus(); } },
+    { title: "Fit delays to a song's tempo", art: Art.pedal("delay", { on: true }),
+      text: "Type the song's BPM: delays set to a note value (like a dotted eighth) stay in time.",
+      go: () => { showView("open"); $("drop").focus(); toast("Open the patch, then type the tempo next to its name."); } },
+    { title: "Put a tone on a Zoom pedal", art: Art.device("zoom-g1x-on"),
+      text: "Make or translate a tone, then send it to the G1 On / G1X On over USB, straight from the browser.",
+      go: () => {
+        showView("make");
+        if (!$("device").value.startsWith("zoom")) { $("device").value = "zoom-g1x-on"; $("device").dispatchEvent(new Event("change")); }
+        scrollTo("make-form");
+      } },
+    { title: "Share a tone with friends", art: Art.pedal("chorus", { on: true }),
+      text: "Save patches to your library with every version, share a link; friends can copy, rate and remake it for their gear.",
+      go: () => showView("library") },
+    { title: "Make my cab sound real (IRs)", art: Art.cab("2x12"),
+      text: "Find impulse responses for the cab in your patch, or convert IR files so your device can load them.",
+      go: () => showView("irs") },
+  ];
+}
+
+// The Start page's rig: guitar, three pedals and an amp joined by cables with signal running.
+function renderRig() {
+  const g = make.guitars.find((x) => x.id === localStorage.getItem("guitar")) || make.guitars[0];
+  const cable = () => el("span", { class: "rig-cable" });
+  const parts = [];
+  if (g) parts.push(el("span", { class: "rig-gtr" }, deco(Art.guitar(g, [g.default_pickup]))), cable());
+  for (const [fam, title, basedOn] of [["drive", "Drive", "TS808"], ["delay", "Delay", ""], ["reverb", "Reverb", ""]]) {
+    parts.push(el("span", { class: "rig-pedal" }, deco(Art.pedal(fam, { title, basedOn, knobs: [.35, .6, .5] }))), cable());
+  }
+  parts.push(el("span", { class: "rig-amp" }, deco(Art.amp("Clean", { basedOn: "Fender Twin" }))));
+  $("hero-rig").replaceChildren(...parts);
+}
+
+function renderStart() {
+  if ($("hero-rig") && make.guitars.length) renderRig();
+  $("cases").replaceChildren(...useCases().map((c) => {
+    const b = el("button", { type: "button", class: "case", onclick: c.go },
+      el("span", { class: "case-art" }, deco(c.art)),
+      el("span", { class: "case-title" }, c.title),
+      el("span", { class: "case-text" }, c.text));
+    return b;
+  }));
 }
 
 // --- library (#16) ----------------------------------------------------------------
@@ -424,7 +712,8 @@ function renderLibDetail() {
 
 function resetLibDetail() {
   $("lib-detail").replaceChildren(el("article", { class: "card empty" }, el("h2", {}, "Your library"),
-    el("p", { class: "muted" }, "Pick a patch on the left.")));
+    el("p", { class: "muted" }, "Pick a patch on the left, or make a new one."),
+    el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"))));
 }
 
 async function saveFromEditor() {
@@ -463,10 +752,6 @@ const make = { tones: [], guitars: [], devices: [], claude: false, result: null 
 
 // --- Zoom G1 On / G1X On: show the patch, send it over USB MIDI (#19) ----------------
 function renderZoom(r) {
-  $("z-effects").replaceChildren(...r.zoom.effects.map((e, i) => el("tr", {},
-    el("td", { class: "slot" }, `FX${i + 1}`),
-    el("td", { class: "what" }, el("b", {}, e.model), e.on ? "" : " (off)"),
-    el("td", { class: "why" }, Object.entries(e.values).filter(([, v]) => v !== null).map(([k, v]) => `${k} ${v}`).join(" · ")))));
   $("z-status").textContent = window.ZoomMidi && ZoomMidi.connected() ? ZoomMidi.describe() : "";
   $("z-send").disabled = $("z-store").disabled = !(window.ZoomMidi && ZoomMidi.connected());
   $("z-warn").replaceChildren(...r.report.by_hand.filter((b) => /can't be sent|G1Xon,/.test(b)).map((b) => el("li", {}, b)));
@@ -510,21 +795,77 @@ function fillMemories() {
 function fillPickups() {
   const g = make.guitars.find((x) => x.id === $("guitar").value);
   if (!g) return;
-  $("pickup").replaceChildren(el("option", { value: "" }, "Whatever suits the tone"),
+  $("pickup").replaceChildren(el("option", { value: "", "data-hint": "Auto: the tone picks the pickup it suits best. Click a pickup or a switch position to choose one yourself." }, "Auto"),
     ...g.positions.map((p) => el("option", { value: p }, p)));
   localStorage.setItem("guitar", g.id);
+}
+
+// The guitar and pickup a made or translated patch is set up for.
+function resultGuitar(r) {
+  const id = (r.recipe.guitar || {}).profile;
+  return id && make.guitars.some((g) => g.id === id) ? { id, pickup: r.report.pickup || "" } : null;
+}
+
+// Where a made or translated patch came from, for the editor's header.
+function resultOrigin(r) {
+  const g = make.guitars.find((x) => x.id === (r.recipe.guitar || {}).profile);
+  const gpart = g ? ` for the ${g.name}, ${r.report.pickup} pickup` : "";
+  if (r.translated) {
+    const src = ([...make.devices, ...(make.sources || [])].find((d) => d.id === r.source.device) || {}).name || "another device";
+    return `Translated from the ${src} patch '${r.source.name}'${gpart}`;
+  }
+  const t = make.tones.find((x) => x.id === r.tone_id);
+  return t ? `Made from the saved tone '${t.name}'${gpart}` : `Made here: '${r.recipe.name || r.name}'${gpart}`;
+}
+
+// Saved tones (#14): a grid of small picture tiles with role chips; only the picked tone shows
+// its full description, so the list stays short instead of scrolling.
+const toneView = { role: "all" };
+
+function toneFamily(t) {
+  const words = `${t.name} ${t.styles.join(" ")}`.toLowerCase();
+  if (t.role === "ambient") return /shimmer|swell/.test(words) ? "pitch" : "reverb";
+  if (t.role === "lead") return "delay";
+  if (t.role === "heavy" || /metal/.test(words)) return "dist";
+  if (/clean|chime|jazz/.test(words)) return /chime/.test(words) ? "chorus" : "comp";
+  return "drive";
+}
+
+function renderToneChips() {
+  const roles = [...new Set(make.tones.map((t) => t.role))].sort();
+  const count = (r) => make.tones.filter((t) => r === "all" || t.role === r).length;
+  $("tone-chips").replaceChildren(...["all", ...roles].map((r) => el("button", {
+    type: "button", class: "tone-chip", "aria-pressed": String(toneView.role === r),
+    onclick: () => { toneView.role = r; renderToneChips(); renderTones(); },
+  }, `${r === "all" ? "All" : r[0].toUpperCase() + r.slice(1)} `, el("span", { class: "tone-chip-n" }, String(count(r))))));
 }
 
 function renderTones() {
   const q = $("tone-filter").value.trim().toLowerCase();
   const chosen = document.querySelector('input[name="tone"]:checked')?.value;
-  const shown = make.tones.filter((t) => !q ||
-    [t.name, t.description, t.role, ...t.styles].join(" ").toLowerCase().includes(q));
-  $("tones").replaceChildren(...(shown.length ? shown.map((t) => el("label", { class: "tone" },
-    el("input", { type: "radio", name: "tone", value: t.id, checked: t.id === chosen }),
-    el("div", { class: "tone-name" }, t.name),
+  const shown = make.tones.filter((t) => (toneView.role === "all" || t.role === toneView.role) && (!q ||
+    [t.name, t.description, t.role, t.written_for || "", ...t.styles].join(" ").toLowerCase().includes(q)));
+  $("tones").replaceChildren(...(shown.length ? shown.map((t) => el("label", { class: "tone", title: t.description },
+    el("input", { type: "radio", name: "tone", value: t.id, checked: t.id === chosen, onchange: renderToneDetail }),
+    el("span", { class: "tone-art" }, Art.el(Art.pedal(toneFamily(t), { on: true }))),
+    el("span", { class: "tone-text" },
+      el("span", { class: "tone-name" }, t.name),
+      el("span", { class: "tone-meta" }, [t.role, t.styles.slice(0, 2).join(", ")].filter(Boolean).join(" · ")))))
+    : [el("p", { class: "muted small" }, "No saved tone matches.")]));
+  renderToneDetail();
+}
+
+function renderToneDetail() {
+  const id = document.querySelector('input[name="tone"]:checked')?.value;
+  const t = make.tones.find((x) => x.id === id);
+  const box = $("tone-detail");
+  box.hidden = !t;
+  if (!t) return;
+  box.replaceChildren(
+    el("div", { class: "tone-detail-name" }, t.name),
     el("div", { class: "tone-meta" }, [t.role, t.styles.join(", "), t.pickup && `${t.pickup} pickup`].filter(Boolean).join(" · ")),
-    el("div", { class: "tone-desc" }, t.description))) : [el("p", { class: "muted small" }, "No saved tone matches.")]));
+    el("p", { class: "tone-desc" }, t.description),
+    t.written_for ? el("p", { class: "muted small" }, `Written for: ${t.written_for}. It's adjusted to the guitar you picked above.`) : "");
 }
 
 function setSource() {
@@ -555,10 +896,11 @@ async function makePatch(ev) {
   const go = $("make-go");
   go.disabled = true;
   $("make-wait").hidden = false;
-  $("make-wait").replaceChildren(el("span", { class: "spinner" }),
+  $("make-wait").replaceChildren(el("span", { class: "eqbars", "aria-hidden": "true" }, el("i"), el("i"), el("i"), el("i"), el("i")),
     src === "request" ? "Asking Claude for the tone, then building the patch. This can take a minute or two." : "Building the patch…");
   try {
     make.result = await api("/api/make", spec);
+    make.result.tone_id = spec.tone.saved || null;
     $("make-out").append($("make-result"));
     renderResult();
   } catch (e) {
@@ -577,12 +919,21 @@ function isZoom() {
   return $("device").value.startsWith("zoom");
 }
 
+const MAKE_EMPTY = {
+  ampero: "You'll get a .prst file to import with Ampero Editor, a list of what was chosen and why, and anything to set by hand.",
+  zoom: "You can send it straight to the pedal over USB (or save it), with a list of what was chosen and why, and anything to set by hand.",
+  podgo: "You'll get a .pgp preset to import with POD Go Edit, a list of what was chosen and why, and anything to set by hand.",
+};
+
 function deviceChanged() {
   const zoom = isZoom();
+  const kind = zoom ? "zoom" : $("device").value === "podgo" ? "podgo" : "ampero";
+  $("make-empty-text").replaceChildren("Pick your guitar and a tone, then press ", el("b", {}, "Make patch"), `. ${MAKE_EMPTY[kind]}`);
   $("zoom-out-wrap").hidden = !zoom;
   $("make-name").maxLength = zoom ? 10 : 16;
   $("make-name").value = $("make-name").value.slice(0, $("make-name").maxLength);
   localStorage.setItem("device", $("device").value);
+  showFirmware();
 }
 
 function renderResult() {
@@ -594,7 +945,7 @@ function renderResult() {
   $("make-result").hidden = false;
   $("r-name").textContent = r.name;
   const dev = (make.devices.find((d) => d.id === (r.device || "ampero")) || {}).name || "";
-  const srcDev = r.source ? (make.devices.find((d) => d.id === r.source.device) || {}).name : "";
+  const srcDev = r.source ? ([...make.devices, ...(make.sources || [])].find((d) => d.id === r.source.device) || {}).name : "";
   const gpart = guitar ? `${guitar.name} · ${rep.pickup} pickup` : "";
   const who = r.translated ? [`translated from ${srcDev} '${r.source.name}'`, gpart].filter(Boolean).join(" · ") : gpart;
   $("r-sub").textContent = zoom ? `${dev} · ${who}`
@@ -602,17 +953,31 @@ function renderResult() {
     : `${dev} · ${who} · firmware ${r.breakdown.firmware} · ${r.breakdown.tempo} BPM`;
   renderMissing(r.missing);
   renderToneIrs(r.irs);
+  // Auto pickup: light the position the tone chose on the switch.
+  const [pSel, redraw] = r.translated ? [$("tr-to-p"), trans.drawTo] : [$("pickup"), make.drawGuitar];
+  if (pSel && redraw && !pSel.value) { pSel.dataset.autoPicked = rep.pickup || ""; redraw(); }
+  $("r-dev-art").replaceChildren(Art.el(Art.device(r.device || "ampero", { title: dev })));
   $("r-summary").textContent = zoom || podgo ? r.summary : r.breakdown.summary;
-  $("r-ampero-actions").hidden = $("r-ampero-note").hidden = zoom || podgo;
+  $("ampero-card").hidden = zoom || podgo;
+  renderDial(r, dev);
   $("zoom-card").hidden = !zoom;
   $("podgo-card").hidden = !podgo;
   if (podgo) $("pg-dsp").textContent = `DSP: about ${Math.round(r.podgo.dsp)} on POD Go Edit's scale (the fullest stock presets reach ~79).`;
   if (zoom) renderZoom(r);
-  $("r-blocks").replaceChildren(...rep.blocks.map((b) => el("tr", {},
+  const lost = r.missing ? r.missing.rows.filter((x) => x.level === "lost") : [];
+  $("r-flag-note").hidden = !rep.blocks.some((b) => b.flag) && !lost.length;
+  $("r-blocks").replaceChildren(...rep.blocks.map((b) => el("tr", { class: b.flag ? `lvl-${b.flag}` : "" },
     el("td", { class: "slot" }, b.slot),
     el("td", { class: "what" }, el("b", {}, b.model), b.on ? "" : " (off)", el("br"),
        el("span", { class: "muted small" }, b.type.replace(/-/g, " "))),
-    el("td", { class: "why" }, b.why || "", b.notes.map((n) => el("span", { class: "cnote" }, n))))));
+    el("td", { class: "why" }, b.flag ? el("span", { class: `badge lvl-${b.flag}` }, b.flag === "other" ? "stand-in" : "same kind") : "",
+       b.flag ? " " : "", b.why || "", b.flag ? el("span", { class: "cnote" }, `Not on ${dev}: ${b.flag_words}.`) : "",
+       b.notes.map((n) => el("span", { class: "cnote" }, n))))),
+    ...lost.map((x) => el("tr", { class: "lvl-lost" },
+      el("td", { class: "slot" }, "—"),
+      el("td", { class: "what" }, el("b", {}, x.from || "?"), el("br"), el("span", { class: "muted small" }, x.type.replace(/-/g, " "))),
+      el("td", { class: "why" }, el("span", { class: "badge lvl-lost" }, "left out"), " ", lostWhy(x, rep, dev),
+         x.gap ? el("span", { class: "cnote" }, `To close the gap: ${x.gap}`) : ""))));
   $("r-guitar-card").hidden = !rep.guitar_changes.length;
   list("r-guitar", rep.guitar_changes, "");
   list("r-controls", rep.controls, "No footswitch or pedal assignments.");
@@ -620,7 +985,16 @@ function renderResult() {
   $("r-dropped-wrap").hidden = !rep.dropped.length;
   list("r-dropped", rep.dropped, "");
   list("r-notes", rep.notes, "");
+  showFirmware();
+  renderResultBoard(r);
   $("make-result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Why a part isn't in the patch: the writer's own reason ("only 4 free blocks") when it gave one.
+function lostWhy(row, rep, dev) {
+  const d = rep.dropped.find((x) => x.startsWith(`${row.part} (`));
+  const why = d && d.includes("): ") ? d.slice(d.indexOf("): ") + 3) : "";
+  return why ? `Not in the patch: ${why}.` : `Not in the patch: ${dev} has nothing that can stand in for it.`;
 }
 
 // --- IR suggestions (#18) -------------------------------------------------------------
@@ -646,6 +1020,10 @@ function renderToneIrs(res) {
   $("r-irs-head").textContent = `The tone wants a ${res.words}.` + (res.want.chosen ? ` The recipe names the IR '${res.want.chosen}'.` : "");
   $("r-irs").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet; the device's own cab model is used."));
   $("r-irs-how").textContent = res.how || "";
+  // The Zoom can't load IRs: keep the packs out of the way unless the player has an IR loader.
+  const zoom = Boolean(make.result && make.result.zoom);
+  $("r-irs-fold").open = !zoom;
+  $("r-irs-sum").textContent = zoom ? "Using an IR loader pedal after the Zoom? IR packs for this cab" : "IR packs that capture this cab";
 }
 
 async function irFindInit() {
@@ -669,7 +1047,7 @@ async function irFind(ev) {
 }
 
 // --- translate (#20) ------------------------------------------------------------------
-const trans = { source: null, label: "" };
+const trans = { source: null, label: "", keepSame: false };   // keepSame: same device, another guitar
 
 function renderMissing(m) {
   $("r-missing-card").hidden = !m;
@@ -700,19 +1078,34 @@ function renderMissing(m) {
 function setTransSource(source, label) {
   trans.source = source;
   trans.label = label;
-  $("tr-source").textContent = `Patch: ${label}`;
+  $("tr-source").replaceChildren(el("span", { class: "ok-mark", "aria-hidden": "true" }, "✓"), ` Patch loaded: ${label} `,
+    el("button", { type: "button", class: "link", onclick: () => {
+      trans.source = null;
+      $("tr-source").textContent = "No patch yet.";
+      $("tr-go").disabled = true;
+      renderSourceLoaded();
+    } }, "Change"));
+  renderSourceLoaded();
   $("tr-source").classList.remove("muted");
   $("tr-go").disabled = false;
+  showFirmware();
 }
 
 async function transFile(file) {
   if (!file) return;
-  if (file.size > 256 * 1024) return toast("That file is too big to be a patch.", true);
+  if (file.size > PATCH_MAX) return toast("That file is too big to be a patch.", true);
   try {
+    const kind = /\.prst$/i.test(file.name) ? "ampero" : /\.pgp$/i.test(file.name) ? "podgo" : /\.hlx$/i.test(file.name) ? "helix" : "zoom";
+    if (!$("tr-src-dev").value.startsWith(kind)) {
+      $("tr-src-dev").value = kind === "zoom" ? "zoom-g1x-on" : kind;
+      $("tr-src-dev").dispatchEvent(new Event("change"));
+    }
     if (/\.prst$/i.test(file.name)) {
       setTransSource({ prst: toBase64(await file.arrayBuffer()) }, `${file.name} (Ampero, firmware ${state.firmware})`);
     } else if (/\.pgp$/i.test(file.name)) {
       setTransSource({ pgp: toBase64(await file.arrayBuffer()) }, `${file.name} (POD Go)`);
+    } else if (/\.hlx$/i.test(file.name)) {
+      setTransSource({ hlx: toBase64(await file.arrayBuffer()) }, `${file.name} (Helix)`);
     } else {
       const doc = JSON.parse(await file.text());
       const patch = doc.patch || doc;
@@ -724,11 +1117,77 @@ async function transFile(file) {
         $("tr-from-g").value = g.profile;
         $("tr-from-g").dispatchEvent(new Event("change"));
         $("tr-from-p").value = (doc.report && doc.report.pickup) || g.pickup || "";
+        $("tr-from-p").dispatchEvent(new Event("change"));
       }
     }
   } catch (e) {
     toast(e.message, true);
   }
+}
+
+// Step 1 of Translate: which processor the patch is on now, and how to get it from there.
+// Only the Zoom can be read straight off the pedal (standard USB MIDI); the Ampero and POD Go
+// talk only to their own editor apps, so for them the panel walks through exporting the file.
+const SOURCE_STEPS = {
+  ampero: { ext: ".prst", steps: [
+    "Connect the Ampero to the computer with USB and open Hotone's Ampero Editor.",
+    "Select the patch, then export it: you get a .prst file.",
+    "Choose that file below, or drop it on this box." ],
+    why: "The Ampero only talks to its own editor app, so a browser can't read it directly." },
+  podgo: { ext: ".pgp", steps: [
+    "Connect the POD Go with USB and open Line 6 POD Go Edit.",
+    "Select the preset, then export it: you get a .pgp file.",
+    "Choose that file below, or drop it on this box." ],
+    why: "The POD Go only talks to POD Go Edit, so a browser can't read it directly." },
+  helix: { ext: ".hlx", steps: [
+    "In HX Edit (Helix Floor, LT, Rack, HX Stomp) or the Helix Native plugin, select the preset.",
+    "Export it (Preset menu → Export, or drag it out of the list): you get a .hlx file.",
+    "Choose that file below, or drop it on this box. Presets from the Line 6 site or friends work too." ],
+    why: "The site reads Helix presets but can't write them: it puts the tone on your Ampero, Zoom or POD Go. Helix models the POD Go doesn't have are listed as unread." },
+  zoom: { ext: ".zoom.json", steps: [
+    "Connect the pedal to this computer with a USB cable and switch it on.",
+    "Close Zoom Guitar Lab if it's open (only one app can use the pedal).",
+    "Select the patch on the pedal, then press Read from the pedal." ],
+    why: "" },
+};
+
+function renderSourcePanel() {
+  const id = $("tr-src-dev").value;
+  const dev = make.devices.find((d) => d.id === id) || {};
+  const kind = id.startsWith("zoom") ? "zoom" : id;
+  const info = SOURCE_STEPS[kind];
+  const pickBtn = el("button", { type: "button", class: kind === "zoom" ? "" : "primary", onclick: () => $("tr-file").click() },
+    kind === "zoom" ? "Or choose a .zoom.json file" : `Choose the ${info.ext} file`);
+  const actions = el("div", { class: "result-actions" });
+  if (kind === "zoom") {
+    const read = el("button", { type: "button", id: "tr-read", class: "primary", onclick: transRead }, `Read from the ${dev.name || "pedal"}`);
+    if (!ZoomMidi.available()) { read.disabled = true; read.title = ZoomMidi.unavailableReason(); }
+    actions.append(read);
+  }
+  actions.append(pickBtn);
+  $("tr-src-panel").replaceChildren(
+    el("ol", { class: "src-steps" }, ...info.steps.map((t) => el("li", {}, t))),
+    actions,
+    info.why ? el("p", { class: "hint" }, info.why) : "",
+    kind === "zoom" && !ZoomMidi.available() ? el("p", { class: "hint" }, ZoomMidi.unavailableReason()) : "");
+  $("tr-file").accept = kind === "zoom" ? ".json" : info.ext;
+  localStorage.setItem("trSource", id);
+  // Translating to the device it's already on only makes sense to move it to another guitar.
+  if (trans.keepSame) {
+    if ($("tr-device").value !== id) { $("tr-device").value = id; $("tr-device").dispatchEvent(new Event("change")); }
+  } else if ($("tr-device").value === id) {
+    const other = [...$("tr-device").options].find((o) => !o.disabled && o.value !== id && o.value === $("device").value)
+      || [...$("tr-device").options].find((o) => !o.disabled && o.value !== id && !(o.value.startsWith("zoom") && id.startsWith("zoom")));
+    if (other) { $("tr-device").value = other.value; $("tr-device").dispatchEvent(new Event("change")); }
+  }
+  renderSourceLoaded();
+}
+
+// Once a patch is loaded, step 1 shrinks to a line saying which one, with a way to change it.
+function renderSourceLoaded() {
+  const loaded = Boolean(trans.source);
+  $("tr-src-panel").classList.toggle("done", loaded);
+  $("tr-source").classList.toggle("ok-line", loaded);
 }
 
 async function transRead() {
@@ -742,7 +1201,7 @@ async function transRead() {
     await ZoomMidi.sendAll([{ hex: `f0 52 00 ${id} 50 f7`, wait_ms: 250, label: "Editor mode on" }]);
     const hex = await ZoomMidi.request({ hex: `f0 52 00 ${id} 29 f7`, expect: `f0 52 00 ${id} 28`, timeout_ms: 3000 });
     const { patch, unknown } = await api("/api/zoom/decode", { hex });
-    setTransSource({ zoom: patch }, `'${patch.name}' read from the ${ZoomMidi.info().model === 0x63 ? "G1 On" : "G1X On"}`
+    setTransSource({ zoom: patch }, `'${patch.name}' read from the ${ZoomMidi.modelName()}`
       + (unknown.length ? ` (${unknown.length} effect${unknown.length > 1 ? "s" : ""} not recognised)` : ""));
   } catch (e) {
     $("tr-source").textContent = e.message;
@@ -750,9 +1209,9 @@ async function transRead() {
   }
 }
 
-function guitarPickups(gid, sel, first) {
+function guitarPickups(gid, sel, first, hint) {
   const g = make.guitars.find((x) => x.id === gid);
-  sel.replaceChildren(el("option", { value: "" }, first), ...(g ? g.positions.map((p) => el("option", { value: p }, p)) : []));
+  sel.replaceChildren(el("option", { value: "", "data-hint": hint }, first), ...(g ? g.positions.map((p) => el("option", { value: p }, p)) : []));
   sel.disabled = !g;
 }
 
@@ -760,8 +1219,10 @@ function fillTransGuitars() {
   const opts = (first) => [el("option", { value: "" }, first), ...make.guitars.map((g) => el("option", { value: g.id }, g.name))];
   $("tr-from-g").replaceChildren(...opts("Don't know (medium humbucker)"));
   $("tr-to-g").replaceChildren(...opts("Same guitar: no change"));
-  const updFrom = () => guitarPickups($("tr-from-g").value, $("tr-from-p"), "Default position");
-  const updTo = () => guitarPickups($("tr-to-g").value, $("tr-to-p"), "Same position");
+  const updFrom = () => guitarPickups($("tr-from-g").value, $("tr-from-p"), "Not sure",
+    "Not sure which pickup the patch was made on: Translate assumes the one the patch suits. Pick one if you know.");
+  const updTo = () => guitarPickups($("tr-to-g").value, $("tr-to-p"), "Same as before",
+    "Plays on the same pickup position as the original. Pick one to move the patch to another pickup.");
   $("tr-from-g").addEventListener("change", updFrom);
   $("tr-to-g").addEventListener("change", updTo);
   updFrom();
@@ -773,6 +1234,7 @@ function transDeviceChanged() {
   $("tr-out-wrap").hidden = !zoom;
   $("tr-name").maxLength = zoom ? 10 : 16;
   $("tr-name").value = $("tr-name").value.slice(0, $("tr-name").maxLength);
+  showFirmware();
 }
 
 async function translatePatch(ev) {
@@ -783,7 +1245,7 @@ async function translatePatch(ev) {
   try {
     const r = await api("/api/translate", { source: trans.source, device: $("tr-device").value, firmware: state.firmware,
       zoom_out: $("tr-device").value.startsWith("zoom") ? $("tr-zoom-out").value : null,
-      name: $("tr-name").value.trim() || null,
+      name: $("tr-name").value.trim() || null, fix: $("tr-fix").value.trim() || null,
       from_guitar: $("tr-from-g").value ? { profile: $("tr-from-g").value, pickup: $("tr-from-p").value || null } : null,
       to_guitar: $("tr-to-g").value ? { profile: $("tr-to-g").value, pickup: $("tr-to-p").value || null } : null });
     make.result = r;
@@ -864,6 +1326,7 @@ async function changeFirmware() {
 }
 
 async function init() {
+  picturesInit();   // icons, theme picker, drawings: work even if the server can't be reached
   try {
     const meta = await api("/api/meta");
     $("firmware").replaceChildren(...meta.firmwares.map((f) => el("option", { value: f, selected: f === "4.0" }, f)));
@@ -871,6 +1334,7 @@ async function init() {
       el("option", { value: d.id, disabled: !d.ready }, d.ready ? d.name : `${d.name} (${d.note})`)));
     make.guitars = meta.guitars;
     make.devices = meta.devices;
+    make.sources = meta.sources || [];
     const dsaved = localStorage.getItem("device");
     if (dsaved && meta.devices.some((d) => d.id === dsaved && d.ready)) $("device").value = dsaved;
     deviceChanged();
@@ -883,7 +1347,11 @@ async function init() {
       : "Needs a Claude API key (not set up on this server). Saved tones work without it.";
     $("claude-status").classList.toggle("status-warn", !meta.claude);
     make.tones = (await api("/api/tones")).tones;
+    renderToneChips();
     renderTones();
+    deviceCards($("dev-cards"), $("device"));
+    $("guitar").addEventListener("change", fillPickups);
+    make.drawGuitar = guitarPicker($("gtr-pick"), $("guitar"), $("pickup"));
     $("chips").replaceChildren(...meta.fixes.map((f) =>
       el("button", { type: "button", class: "chip", title: f.what,
                      onclick: () => { $("fix").value = f.example; $("fix").focus(); } }, f.example)));
@@ -930,6 +1398,7 @@ async function init() {
     if (!prev) return;
     state.current = prev.file;
     state.breakdown = prev.breakdown;
+    if (prev.flags) state.flags = prev.flags;
     $("log").append(el("li", { class: "muted" }, "Undid the last change."));
     state.unsaved.push("Undid a change.");
     render();
@@ -945,13 +1414,38 @@ async function init() {
   });
   $("download").addEventListener("click", download);
 
-  $("guitar").addEventListener("change", fillPickups);
   $("device").addEventListener("change", deviceChanged);
   $("tr-device").replaceChildren(...[...$("device").options].map((o) => o.cloneNode(true)));
   $("tr-zoom-out").replaceChildren(...[...$("zoom-out").options].map((o) => o.cloneNode(true)));
   $("tr-device").value = $("device").value.startsWith("zoom") ? "ampero" : "zoom-g1x-on";
+  $("tr-src-dev").replaceChildren(...[...$("device").options].filter((o) => !o.disabled).map((o) => o.cloneNode(true)),
+    ...(make.sources || []).map((s) => el("option", { value: s.id }, s.name)));
+  const srcSaved = localStorage.getItem("trSource");
+  $("tr-src-dev").value = [...$("tr-src-dev").options].some((o) => o.value === srcSaved) ? srcSaved : $("device").value;
+  $("tr-src-dev").addEventListener("change", renderSourcePanel);
+  deviceCards($("tr-src-cards"), $("tr-src-dev"), { drag: false });
+  renderSourcePanel();
+  const srcPanel = $("tr-src-panel");
+  for (const t of ["dragenter", "dragover"]) srcPanel.addEventListener(t, (ev) => {
+    if (hasType(ev, "Files")) { ev.preventDefault(); srcPanel.classList.add("over"); } });
+  for (const t of ["dragleave", "drop"]) srcPanel.addEventListener(t, () => srcPanel.classList.remove("over"));
+  srcPanel.addEventListener("drop", (ev) => {
+    if (!ev.dataTransfer.files.length) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    transFile(ev.dataTransfer.files[0]);
+  });
   transDeviceChanged();
   fillTransGuitars();
+  if (make.guitars.length) {
+    deviceCards($("tr-dev-cards"), $("tr-device"));
+    $("tr-dev-cards").addEventListener("click", () => { trans.keepSame = false; }, true);
+    guitarPicker($("tr-from-pick"), $("tr-from-g"), $("tr-from-p"));
+    trans.drawTo = guitarPicker($("tr-to-pick"), $("tr-to-g"), $("tr-to-p"));
+  }
+  // Drag a device card onto a finished patch: the same tone, remade for that device.
+  remakeDrop($("make-out"), $("device"), () => Boolean(make.result && !make.result.translated), () => $("make-form").requestSubmit());
+  remakeDrop($("tr-out"), $("tr-device"), () => Boolean(trans.source), () => $("tr-form").requestSubmit());
   $("ir-pick").addEventListener("click", (ev) => { ev.stopPropagation(); $("ir-file").click(); });
   $("ir-drop").addEventListener("click", () => $("ir-file").click());
   $("ir-drop").addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); $("ir-file").click(); } });
@@ -962,22 +1456,33 @@ async function init() {
   $("ir-form").addEventListener("submit", irConvert);
   $("irf-form").addEventListener("submit", irFind);
   irFindInit();
+  $("ir-dev").replaceChildren(...[...$("device").options].filter((o) => !o.disabled).map((o) => o.cloneNode(true)));
+  const irSaved = localStorage.getItem("irDevice");
+  $("ir-dev").value = [...$("ir-dev").options].some((o) => o.value === irSaved) ? irSaved : $("device").value;
+  $("ir-dev").addEventListener("change", irDeviceChanged);
+  deviceCards($("ir-dev-cards"), $("ir-dev"), { drag: false });
+  irDeviceChanged();
   $("ir-zip").addEventListener("click", () => saveBlob(new Blob([fromBase64(irs.result.zip)], { type: "application/zip" }), "ampero-irs.zip"));
   $("tr-device").addEventListener("change", transDeviceChanged);
-  $("tr-pick").addEventListener("click", () => $("tr-file").click());
   $("tr-file").addEventListener("change", (ev) => { transFile(ev.target.files[0]); ev.target.value = ""; });
-  $("tr-read").addEventListener("click", transRead);
   $("tr-form").addEventListener("submit", translatePatch);
-  $("to-translate").addEventListener("click", () => {
-    setTransSource({ prst: state.current }, `${$("name").value || state.fileName} (Ampero, from the editor)`);
-    location.hash = "#translate";
-  });
+  $("to-translate").addEventListener("click", () => editorToTranslate());
   fillMemories();
+  // The pedal can be unplugged at any time: keep the Zoom buttons and status honest.
+  ZoomMidi.onChange((on) => {
+    $("z-send").disabled = $("z-store").disabled = !on;
+    $("z-connect").textContent = on ? "Reconnect" : "Connect pedal";
+    if (!on && make.result && make.result.zoom) $("z-status").textContent = "Pedal disconnected. Plug it in and press Connect.";
+  });
+  if (!ZoomMidi.available()) {
+    $("z-connect").disabled = true;
+    $("z-connect").title = ZoomMidi.unavailableReason();
+  }
   $("z-connect").addEventListener("click", zoomConnect);
   $("z-send").addEventListener("click", () => zoomSend(false));
   $("z-store").addEventListener("click", () => zoomSend(true));
   $("z-json").addEventListener("click", () => saveBlob(new Blob([JSON.stringify({ patch: make.result.zoom, report: make.result.report,
-    recipe: make.result.recipe }, null, 1)], { type: "application/json" }), `${safeName(make.result.name)}.zoom.json`));
+    recipe: make.result.recipe, tempo: (make.result.recipe.tempo || {}).bpm }, null, 1)], { type: "application/json" }), `${safeName(make.result.name)}.zoom.json`));
   $("tone-filter").addEventListener("input", renderTones);
   for (const r of document.querySelectorAll('input[name="src"]')) r.addEventListener("change", setSource);
   $("make-form").addEventListener("submit", makePatch);
@@ -986,7 +1491,22 @@ async function init() {
     new Blob([JSON.stringify(make.result.recipe, null, 1)], { type: "application/json" }), `${safeName(make.result.name)}.json`));
   $("pg-download").addEventListener("click", () => savePatch(make.result.pgp, make.result.name, "pgp"));
   $("pg-recipe").addEventListener("click", () => $("r-recipe").click());
-  $("r-edit").addEventListener("click", () => openPatch(make.result.file, `${make.result.name}.prst`, make.result.breakdown, make.result.saved || null));
+  $("r-edit").addEventListener("click", () => openPatch(make.result.file, `${make.result.name}.prst`, make.result.breakdown,
+                                                         make.result.saved || null, resultFlags(make.result), resultOrigin(make.result),
+                                                         resultGuitar(make.result)));
+  const openResult = async (b64, ext) => {
+    try {
+      const breakdown = await api("/api/describe", { file: b64, firmware: state.firmware });
+      openPatch(b64, `${make.result.name}.${ext}`, breakdown, null, resultFlags(make.result), resultOrigin(make.result),
+                resultGuitar(make.result));
+    } catch (e) {
+      toast(e.message, true);
+    }
+  };
+  $("pg-edit").addEventListener("click", () => openResult(make.result.pgp, "pgp"));
+  $("z-edit").addEventListener("click", () => openResult(toBase64(new TextEncoder().encode(JSON.stringify(
+    { patch: make.result.zoom, recipe: { guitar: make.result.recipe.guitar }, tempo: (make.result.recipe.tempo || {}).bpm }))), "zoom.json"));
+  $("ed-send").addEventListener("click", editorSend);
   $("r-save").addEventListener("click", saveFromMake);
   $("save-lib").addEventListener("click", saveFromEditor);
   $("player-name").value = playerName();
@@ -1006,6 +1526,7 @@ async function init() {
   });
   let filterTimer;
   $("lib-filter").addEventListener("input", () => { clearTimeout(filterTimer); filterTimer = setTimeout(loadLibrary, 250); });
+  renderStart();
   window.addEventListener("hashchange", route);
   route();
 }

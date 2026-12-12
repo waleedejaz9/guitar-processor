@@ -58,5 +58,23 @@ Item numbers stay fixed; this is the order they get built in.
 ## Phase 6: Audio
 | # | Feature | Status |
 |---|---|---|
-| 23 | YouTube link → separate the guitar → estimate the tone → recipe → patch | ⬜ |
+| 23 | Song link (YouTube / Instagram reel) → tone. Step 1: the link's title and channel (oEmbed, no download) → Claude designs the tone → patch (needs #8 credits). Step 2: a clip you record or own → analysed for gain, EQ, reverb and delay. Downloading audio from YouTube or Instagram breaks their terms, so it isn't done | ⬜ |
 | 24 | Automatic matching: record the Ampero over USB audio, compare with a target tone, adjust the EQ | ⬜ |
+
+## Phase 7: Pictorial site
+| # | Feature | Status |
+|---|---|---|
+| 25 | Zoom MIDI connection edge cases: unplugged mid-way, port held by Zoom Guitar Lab, silent pedal, other Zoom models, double clicks, overlapping sends, insecure (http LAN) page; page explains why only the Zoom can be read off the pedal | ✅ |
+| 26 | Pictures everywhere: drawn icons for every effect type, amp, cab, device and guitar (`web/static/art.js`, the site's own SVG art; manufacturers' photos are copyrighted), colour themes (Auto, Light, Dark, Stage, Tweed) | ✅ |
+| 27 | Pictorial signal chain: pedalboard in the editor with drag and drop to reorder (all three devices), add from the tray, drag to Remove; footswitches on the pictures; stand-ins outlined (`web/static/pictures.js`, `order` edit in `patch_api.py` / `device_edit.py`) | ✅ |
+| 28 | Pick device, guitar and pickup by picture: device cards, guitar cards (click or drag onto the stage), clickable pickups and a pickup switch with a draggable lever | ✅ |
+| 29 | Translate before → after: both chains as pictures with lines between matching parts (green same gear or family, amber same kind, red stand-in), left-out parts crossed out | ✅ |
+| 31 | Realistic drawings: product-illustration shading for every pedal, amp, cab, device and guitar (gradients, chrome, tolex, grille cloth, gloss, glowing LEDs), still interactive and themed | ✅ |
+| 32 | Easier for every player: Start page of use cases; saved tones as tiles with role chips; editor header names the device and the patch's origin; convert a patch for another pedal from the editor; Translate asks which processor the patch is on; Auto pickup toggle | ✅ |
+| 33 | Guitar Rig-style browser: every model on the device beside the board, grouped by the manual's categories, search, click or drag to add; tray grouped by family | ✅ |
+| 35 | Hands-on gear: every block in the editor drawn as its own panel whose knobs turn and faders slide with the settings (drag them too); pedals and amps coloured after the gear each model is based on (no logos); model pictures in the browser; "Get it on the pedal" steps and a slot-by-slot settings card with dials for every device; live rig on Start, patch cables, stomp press | ✅ |
+| 34 | UI QA agent (`.claude/agents/ui-qa.md` + `tests/ui/screenshot.mjs`): screenshots every flow, reports and applies usability fixes | ✅ |
+| 36 | Helix import: Line 6 Helix / HX Stomp / Helix Native presets (.hlx) as a Translate source (podgo/helix.py lays them out the POD Go way: both DSPs, amp + its cab, parallel paths in series, both footswitch/pedal layouts); Helix-only models reported as unread | ✅ |
+| 37 | Guitar Rig 6 import (.ngrr): waits on sample presets from the user (format unpublished) | ⬜ |
+| 30 | Friends' tone swaps: share link with a picture card, "borrow this tone" onto your device and guitar in one click, tone requests | ⬜ |
+

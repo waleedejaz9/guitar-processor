@@ -4,39 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patch Lab: make, read and tweak guitar patches</title>
+<script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand">Patch Lab</div>
+  <div class="brand"><span class="brand-mark" data-art="brand"></span>Patch Lab</div>
   <nav class="tabs" role="tablist">
-    <a href="#make" id="tab-make" role="tab">Make a patch</a>
-    <a href="#open" id="tab-open" role="tab">Open a patch</a>
-    <a href="#translate" id="tab-translate" role="tab">Translate</a>
-    <a href="#irs" id="tab-irs" role="tab">IRs</a>
-    <a href="#library" id="tab-library" role="tab">Library</a>
+    <a href="#start" id="tab-start" role="tab"><span data-icon="start"></span>Start</a>
+    <a href="#make" id="tab-make" role="tab"><span data-icon="make"></span>Make a patch</a>
+    <a href="#open" id="tab-open" role="tab"><span data-icon="open"></span>Open a patch</a>
+    <a href="#translate" id="tab-translate" role="tab"><span data-icon="translate"></span>Translate</a>
+    <a href="#irs" id="tab-irs" role="tab"><span data-icon="irs"></span>IRs</a>
+    <a href="#library" id="tab-library" role="tab"><span data-icon="library"></span>Library</a>
   </nav>
-  <label class="fw">Firmware
+  <label class="fw theme-pick"><span data-icon="theme"></span><span class="sr-only">Colour theme</span>
+    <select id="theme">
+      <option value="auto">Auto</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="stage">Stage</option>
+      <option value="tweed">Tweed</option>
+    </select>
+  </label>
+  <label class="fw" id="fw-wrap" title="Ampero firmware: which models and knobs the Ampero patches use">Ampero firmware
     <select id="firmware"></select>
   </label>
 </header>
 
 <main>
+  <section id="view-start" hidden>
+    <div class="start-head">
+      <div id="hero-rig" class="hero-rig" aria-hidden="true"></div>
+      <h1>What do you want to play today?</h1>
+      <p class="muted">Pick what you're trying to do: the right tool opens, already set up. Works for the Hotone Ampero, Zoom G1 On / G1X On and Line 6 POD Go.</p>
+    </div>
+    <div id="cases" class="cases"></div>
+  </section>
   <section id="view-make" hidden>
     <div class="make-grid">
       <form id="make-form" class="card make-form" novalidate>
         <h2>1. Your gear</h2>
-        <div class="row2">
-          <label class="field">Device
-            <select id="device"></select>
-          </label>
-          <label class="field">Guitar
-            <select id="guitar"></select>
-          </label>
+        <div class="pick-label">Device <span class="muted small">(click one; drag one onto a finished patch to remake it there)</span></div>
+        <div id="dev-cards" class="dev-cards"></div>
+        <div class="pick-label">Guitar and pickup</div>
+        <div id="gtr-pick" class="gtr-pick"></div>
+        <div class="sr-only">
+          <label>Device <select id="device"></select></label>
+          <label>Guitar <select id="guitar"></select></label>
+          <label>Pickup <select id="pickup"></select></label>
         </div>
-        <label class="field">Pickup
-          <select id="pickup"></select>
-        </label>
         <label class="field" id="zoom-out-wrap" hidden>The pedal feeds
           <select id="zoom-out">
             <option value="LINE">Headphones, PA or a full-range speaker (LINE)</option>
@@ -54,8 +72,12 @@
           <label><input type="radio" name="src" value="request"> Describe it</label>
         </div>
         <div id="src-saved">
-          <input id="tone-filter" class="filter" placeholder="Filter: worship, clean, lead…" autocomplete="off">
+          <div class="tone-tools">
+            <div id="tone-chips" class="tone-chips" role="group" aria-label="Show tones for"></div>
+            <input id="tone-filter" class="filter" placeholder="Search: worship, U2, jazz…" autocomplete="off" aria-label="Search saved tones">
+          </div>
           <div id="tones" class="tones" role="radiogroup" aria-label="Saved tones"></div>
+          <div id="tone-detail" class="tone-detail" aria-live="polite" hidden></div>
         </div>
         <div id="src-request" hidden>
           <textarea id="request" rows="4" maxlength="1000"
@@ -82,11 +104,12 @@
       <div id="make-out">
         <article class="card empty" id="make-empty">
           <h2>Your patch will appear here</h2>
-          <p class="muted">Pick your guitar and a tone, then press <b>Make patch</b>. You'll get the file to import with Ampero Editor, a list of what was chosen and why, and anything you need to set by hand.</p>
+          <p class="muted" id="make-empty-text">Pick your guitar and a tone, then press <b>Make patch</b>. You'll get the patch, a list of what was chosen and why, and anything you need to set by hand.</p>
         </article>
         <div id="make-result" hidden>
           <article class="card result-head">
             <div class="result-title">
+              <div class="result-dev" id="r-dev-art"></div>
               <div>
                 <div class="role">New patch</div>
                 <div class="model big" id="r-name"></div>
@@ -94,25 +117,39 @@
               </div>
             </div>
             <p id="r-summary"></p>
+          </article>
+          <article class="card get-card" id="ampero-card" hidden>
+            <h2>Get it on the Ampero</h2>
+            <ol class="steps">
+              <li>Download the patch (.prst).</li>
+              <li>Connect the Ampero by USB and open Hotone's Ampero Editor.</li>
+              <li>Import the file into a patch slot, then save it on the unit.</li>
+            </ol>
             <div class="result-actions" id="r-ampero-actions">
-              <button type="button" id="r-download" class="primary">Download patch</button>
+              <button type="button" id="r-download" class="primary">Download patch (.prst)</button>
               <button type="button" id="r-edit">Open in editor</button>
               <button type="button" id="r-recipe" class="ghost">Download recipe</button>
               <button type="button" id="r-save" class="ghost">Save to library</button>
             </div>
-            <p class="muted small" id="r-ampero-note">Import the .prst with Ampero Editor. The recipe (.json) is the device-neutral version: keep it to remake the patch later or for another device.</p>
+            <p class="muted small" id="r-ampero-note">Only the Zoom takes a patch straight from the browser; the Ampero takes patches through Ampero Editor. No computer at the gig? Dial it in by hand from the settings below. The recipe (.json) is the device-neutral version: keep it to remake the patch later or for another device.</p>
           </article>
-          <article class="card" id="podgo-card" hidden>
-            <h2>Load it on the POD Go</h2>
+          <article class="card get-card" id="podgo-card" hidden>
+            <h2>Get it on the POD Go</h2>
+            <ol class="steps">
+              <li>Download the preset (.pgp).</li>
+              <li>Connect the POD Go by USB and open POD Go Edit (firmware 2.50 or newer).</li>
+              <li>Pick an empty preset slot, Import the file (or drag it onto the list), then save.</li>
+            </ol>
             <div class="result-actions">
               <button type="button" id="pg-download" class="primary">Download preset (.pgp)</button>
+              <button type="button" id="pg-edit">Open in editor</button>
               <button type="button" id="pg-recipe" class="ghost">Download recipe</button>
             </div>
-            <p class="muted small">Open POD Go Edit (firmware 2.50 or newer), pick an empty preset slot and use Import (or drag the .pgp onto the preset list), then save. The preset uses POD Go's stock layout: Volume on EXP 2, Wah on EXP 1 (toe switch), FX Loop, Amp, Cab, Preset EQ, plus up to four effects.</p>
+            <p class="muted small">Only the Zoom takes a patch straight from the browser; the POD Go takes presets through POD Go Edit. The preset uses POD Go's stock layout: Volume on EXP 2, Wah on EXP 1 (toe switch), FX Loop, Amp, Cab, Preset EQ, plus up to four effects.</p>
             <p class="small" id="pg-dsp"></p>
           </article>
-          <article class="card" id="zoom-card" hidden>
-            <h2>Send it to the pedal</h2>
+          <article class="card get-card" id="zoom-card" hidden>
+            <h2>Get it on the Zoom: send it straight to the pedal</h2>
             <p class="muted small">Connect the G1 On / G1X On by USB and use Chrome or Edge. The browser asks once for permission to use MIDI devices (with system-exclusive messages).</p>
             <div class="result-actions">
               <button type="button" id="z-connect">Connect pedal</button>
@@ -121,12 +158,28 @@
                 <select id="z-slot"></select>
               </label>
               <button type="button" id="z-store" disabled>Load there</button>
+              <button type="button" id="z-edit">Open in editor</button>
               <button type="button" id="z-json" class="ghost">Download (.json)</button>
             </div>
             <p class="muted small">"Send" plays the patch at once. "Load there" first switches the pedal to that memory. Either way, press the pedal's store button to keep it: nothing is saved over a patch without you.</p>
             <p id="z-status" class="small muted"></p>
             <ul id="z-warn" class="plain small"></ul>
-            <table class="choices"><tbody id="z-effects"></tbody></table>
+          </article>
+          <article class="card" id="dial-card" hidden>
+            <h2 id="dial-head">Settings, slot by slot</h2>
+            <p class="muted small" id="dial-note">Every block as it is in the patch: check it after loading, or dial it in by hand on the unit.</p>
+            <ol id="dial" class="dial"></ol>
+          </article>
+          <article class="card" id="r-board-card">
+            <h2 id="r-board-head">The signal chain</h2>
+            <div id="r-before-wrap" hidden>
+              <div class="board-label" id="r-before-label">Before</div>
+              <div id="r-before" class="board mini"></div>
+            </div>
+            <svg id="r-links" class="links" aria-hidden="true"></svg>
+            <div class="board-label" id="r-after-label" hidden>After</div>
+            <div id="r-after" class="board mini"></div>
+            <p class="muted small" id="r-board-note"></p>
           </article>
           <article class="card" id="r-missing-card" hidden>
             <h2>What you're missing</h2>
@@ -148,12 +201,16 @@
           </article>
           <article class="card" id="r-irs-card" hidden>
             <h2>IRs for this tone</h2>
-            <p id="r-irs-head" class="small"></p>
-            <div id="r-irs"></div>
-            <p id="r-irs-how" class="muted small"></p>
+            <details id="r-irs-fold" open>
+              <summary id="r-irs-sum">IR packs that capture this cab</summary>
+              <p id="r-irs-head" class="small"></p>
+              <div id="r-irs"></div>
+              <p id="r-irs-how" class="muted small"></p>
+            </details>
           </article>
           <article class="card">
             <h2>What was chosen</h2>
+            <p class="muted small" id="r-flag-note" hidden>Highlighted rows have no exact match on this device: <span class="badge lvl-near">same kind</span> is a different model of the same kind of effect, <span class="badge lvl-other">stand-in</span> a related effect, <span class="badge lvl-lost">left out</span> isn't in the patch at all.</p>
             <table class="choices"><tbody id="r-blocks"></tbody></table>
           </article>
           <article class="card" id="r-guitar-card">
@@ -181,42 +238,40 @@
     <div class="make-grid">
       <form id="tr-form" class="card make-form" novalidate>
         <h2>1. The patch to translate</h2>
-        <p class="muted small">An Ampero patch (.prst), a Line 6 POD Go preset (.pgp, exported from POD Go Edit), a Zoom G1 On / G1X On patch saved from this site (.zoom.json), or the patch playing on a Zoom pedal right now.</p>
-        <div class="result-actions">
-          <button type="button" id="tr-pick">Choose a file</button>
-          <button type="button" id="tr-read">Read from Zoom pedal</button>
-          <input type="file" id="tr-file" accept=".prst,.pgp,.json" hidden>
-        </div>
+        <div class="pick-label">Which processor is the patch on now?</div>
+        <div id="tr-src-cards" class="dev-cards"></div>
+        <label class="sr-only">Patch is on <select id="tr-src-dev"></select></label>
+        <div id="tr-src-panel" class="src-panel"></div>
+        <input type="file" id="tr-file" accept=".prst,.pgp,.hlx,.json" hidden>
         <p id="tr-source" class="small muted">No patch yet.</p>
 
         <h2>2. Translate to</h2>
-        <label class="field">Device
-          <select id="tr-device"></select>
-        </label>
+        <div id="tr-dev-cards" class="dev-cards"></div>
+        <label class="sr-only">Device <select id="tr-device"></select></label>
         <label class="field" id="tr-out-wrap" hidden>The pedal feeds
           <select id="tr-zoom-out"></select>
         </label>
         <h2>3. Guitar <span class="muted small">(optional)</span></h2>
-        <div class="row2">
-          <label class="field">Made on
-            <select id="tr-from-g"></select>
-          </label>
-          <label class="field">Pickup
-            <select id="tr-from-p"></select>
-          </label>
-        </div>
-        <div class="row2">
-          <label class="field">Play it on
-            <select id="tr-to-g"></select>
-          </label>
-          <label class="field">Pickup
-            <select id="tr-to-p"></select>
-          </label>
+        <div class="pick-label">Made on</div>
+        <div id="tr-from-pick" class="gtr-pick"></div>
+        <div class="pick-label">Play it on</div>
+        <div id="tr-to-pick" class="gtr-pick"></div>
+        <div class="sr-only">
+          <label>Made on <select id="tr-from-g"></select></label>
+          <label>Pickup <select id="tr-from-p"></select></label>
+          <label>Play it on <select id="tr-to-g"></select></label>
+          <label>Pickup <select id="tr-to-p"></select></label>
         </div>
         <p class="muted small">Moving to another guitar takes off the first pickup's corrections (gain, EQ, gate) and puts on the new one's.</p>
-        <label class="field">Patch name <span class="muted small">(optional)</span>
-          <input id="tr-name" maxlength="16" placeholder="from the patch" autocomplete="off" spellcheck="false">
-        </label>
+        <div class="row2">
+          <label class="field"><span>Patch name <span class="muted small">(optional)</span></span>
+            <input id="tr-name" maxlength="16" placeholder="from the patch" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span>Quick fix <span class="muted small">(optional)</span></span>
+            <input id="tr-fix" placeholder="e.g. a bit harsh and too much reverb" autocomplete="off">
+          </label>
+        </div>
+        <p class="muted small">Understands: harsh, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, too quiet. Add "a bit" for smaller moves, "very" for bigger. Change it and press Translate again to try another tweak; the original file is never changed.</p>
         <p class="muted small">The tone is read back into a device-neutral recipe, then built from the other device's closest models.</p>
         <button type="submit" id="tr-go" class="primary wide" disabled>Translate</button>
       </form>
@@ -231,14 +286,27 @@
 
   <section id="view-open" hidden>
   <section id="drop" class="drop" tabindex="0" aria-label="Choose a patch file">
-    <input type="file" id="file" accept=".prst" hidden>
+    <input type="file" id="file" accept=".prst,.pgp,.hlx,.json" hidden>
     <div class="drop-inner">
-      <div class="drop-title">Drop an Ampero patch (.prst) here</div>
+      <div class="drop-art" id="drop-art"></div>
+      <div class="drop-title">Drop a patch here: Ampero (.prst), POD Go (.pgp) or Zoom (.zoom.json)</div>
       <div class="drop-sub">or <button type="button" id="pick" class="link">choose a file</button>. You'll get a plain-English breakdown, can tweak it, and download the new version. Your original file is never changed.</div>
     </div>
   </section>
 
   <section id="work" hidden>
+    <div class="ed-device">
+      <div class="ed-dev-art" id="ed-dev-art"></div>
+      <div class="ed-dev-text">
+        <div class="ed-dev-kicker">Editing a patch for</div>
+        <div class="ed-dev-name" id="ed-dev-name"></div>
+        <div class="ed-dev-origin" id="ed-dev-origin"></div>
+      </div>
+      <div class="convert" role="group" aria-labelledby="convert-label">
+        <div class="ed-dev-kicker" id="convert-label">Convert it for another pedal (e.g. a friend's)</div>
+        <div id="convert-cards" class="convert-cards"></div>
+      </div>
+    </div>
     <div class="bar">
       <label class="field name">Patch name
         <input id="name" maxlength="16" spellcheck="false" autocomplete="off">
@@ -251,10 +319,12 @@
         <button id="reset" type="button" class="ghost" disabled>Back to original</button>
         <button id="to-translate" type="button" class="ghost">Translate…</button>
         <button id="save-lib" type="button">Save to library</button>
+        <button id="ed-send" type="button" hidden>Send to pedal</button>
         <button id="download" type="button" class="primary">Download patch</button>
       </div>
     </div>
-    <p class="hint">Changing the tempo also moves delays that sit on a note value (e.g. a dotted eighth), so they stay in time.</p>
+    <p class="device-line" id="device-line"></p>
+    <p class="hint" id="tempo-hint">Changing the tempo also moves delays that sit on a note value (e.g. a dotted eighth), so they stay in time.</p>
 
     <div class="grid-top">
       <article class="card summary">
@@ -274,8 +344,18 @@
       </article>
     </div>
 
-    <h2 class="section">Signal chain</h2>
-    <ol id="chain" class="chain"></ol>
+    <h2 class="section">Signal chain <span class="muted small" id="board-hint"></span></h2>
+    <div class="rig">
+      <div class="board-wrap card">
+        <div id="board" class="board" aria-label="Signal chain: drag pedals to reorder"></div>
+        <div class="tray-row">
+          <div id="tray" class="tray" aria-label="Effects to drag onto the board"></div>
+          <div id="bin" class="bin" title="Drop a pedal here to remove it (or switch it off when the device can't remove it)"><span data-icon="trash"></span>Remove</div>
+        </div>
+      </div>
+      <aside id="browser" class="browser card" aria-label="Every model on this device"></aside>
+    </div>
+    <ol id="chain" class="chain" hidden></ol>
     <div id="blocks" class="blocks"></div>
 
     <div class="grid-bottom">
@@ -299,12 +379,19 @@
   <section id="view-irs" hidden>
     <div class="make-grid">
       <div class="ir-left">
+      <div class="card make-form">
+        <h2>Your device</h2>
+        <div id="ir-dev-cards" class="dev-cards"></div>
+        <label class="sr-only">Device <select id="ir-dev"></select></label>
+        <div id="ir-dev-note" class="src-panel" hidden></div>
+      </div>
       <form id="ir-form" class="card make-form" novalidate>
         <h2>Convert IRs for the Ampero</h2>
         <p class="muted small">The Ampero loads 24-bit / 44.1 kHz mono WAV files, 1024 points long, into User IR slots 1–20. Drop any cab IRs here (WAV files or a zipped IR pack) and get files it accepts, with a note of what changed.</p>
         <section id="ir-drop" class="drop small-drop" tabindex="0" aria-label="Choose IR files">
           <input type="file" id="ir-file" accept=".wav,.zip" multiple hidden>
           <div class="drop-inner">
+            <div class="drop-art small" id="ir-drop-art"></div>
             <div class="drop-title">Drop IR files (.wav) or a pack (.zip)</div>
             <div class="drop-sub">or <button type="button" id="ir-pick" class="link">choose files</button></div>
           </div>
@@ -324,7 +411,7 @@
       </form>
       <form id="irf-form" class="card make-form" novalidate>
         <h2>Find IRs for a cab</h2>
-        <p class="muted small">Pick one of the Ampero's cabs to see IR packs of the real cab (or the closest kind), free ones first. Links go to the maker's page; check each pack's license there.</p>
+        <p class="muted small">Pick a cab (listed by the Ampero's cab names, each with the real cab it's based on) to see IR packs of that cab or the closest kind, free ones first. Links go to the maker's page; check each pack's license there.</p>
         <label class="field">Cab
           <select id="irf-cab"></select>
         </label>
@@ -358,7 +445,7 @@
     <div class="lib-grid">
       <aside class="card lib-side">
         <label class="field">Your name (friends see it on ratings and shared patches)
-          <input id="player-name" maxlength="40" autocomplete="off" placeholder="Guitarist">
+          <input id="player-name" maxlength="40" autocomplete="off" placeholder="Your name">
         </label>
         <details class="keybox">
           <summary>Use this library on another device</summary>
@@ -378,6 +465,7 @@
       <div id="lib-detail">
         <article class="card empty"><h2>Your library</h2>
           <p class="muted">Patches you save from <b>Make a patch</b> or the editor show up here, with every version kept. Share a patch to get a link for friends: they can download it, rate it and save a copy.</p>
+          <p class="empty-actions"><a class="button primary" href="#make">Make a patch</a> <a class="button" href="#open">Open a patch file</a></p>
         </article>
       </div>
     </div>
@@ -385,7 +473,9 @@
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/art.js"></script>
 <script src="/zoom-midi.js"></script>
+<script src="/pictures.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

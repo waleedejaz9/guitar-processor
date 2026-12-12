@@ -37,7 +37,7 @@ For a **Line 6 POD Go** (#22):
 The guitar and device choices are remembered in the browser.
 
 ## Open a patch: upload → breakdown → tweak → download (#15)
-Drop an Ampero `.prst` on the page and you get:
+Drop an Ampero `.prst`, a POD Go `.pgp` or a Zoom `.zoom.json` on the page (Zoom and POD Go are covered below) and you get:
 - **What this patch is:** one paragraph covering the amp and its gain character, the effects that are on, what's off at load and what CTRL brings in, and the tempo. Below it are the file format and the patch checker's findings.
 - **Signal chain:** the blocks in signal order. Each card has an on/off switch, the model, the gear it's based on (only when the manufacturer names it), a sentence about what it does, and its knobs in the units the device shows (0–100, ms, dB, Off/On...).
 - **Footswitch and pedal:** what CTRL toggles, and what the built-in pedal or EXP 2 moves.
@@ -57,6 +57,22 @@ What's read-only, and why:
 - **A synced delay's Time:** it holds a note-value code. Turn Sync off to get a time in ms. The note is a best guess until it's confirmed on the device.
 - **Blocks whose model number is unknown, or whose knob count doesn't fit the model:** the number may be mapped wrong.
 
+### Zoom and POD Go patches in the editor
+The editor works out the device from the file and offers only that device's own models. No Ampero models appear for a Zoom or POD Go patch.
+- **Zoom G1 On / G1X On (`.zoom.json`):** the pedal has no patch file of its own; it's edited over USB MIDI. `.zoom.json` is this site's file: the patch plus the guitar it was made for. You get five slots, FX1 to FX5. An empty slot can take any effect the site can send, and "(none)" removes one. Names are up to 10 characters. The patch stores no tempo, so delays are set in ms. "Send to pedal" plays the edited patch on a connected pedal, and Download saves `.zoom.json`.
+- **Line 6 POD Go (`.pgp`):** Blocks 1 to 10 in signal order. Stock blocks (volume, wah, FX loop, amp, cab, preset EQ) swap only within their own kind. The four free blocks take any effect, and only free blocks can be removed. Footswitch (FS1–FS6, toe switch) and snapshot assignments are kept. Download saves `.pgp` for POD Go Edit.
+- The Ampero firmware picker only matters to Ampero patches, so it's hidden for the others. Saving to the library is Ampero-only for now.
+
+Made or translated patches open straight in the editor ("Open in editor" on each device's card).
+
+### Highlighted blocks: what the device doesn't have
+When a patch is made or translated, a block that isn't what the tone asked for is highlighted. This shows up in "What was chosen" and in the editor's block cards and chain:
+- **amber, "same kind":** the device has no such model, so a different model of the same kind of effect stands in (another compressor, its own graphic EQ);
+- **red, "stand-in":** the device has nothing of that kind, so a related effect stands in (an auto-wah for a filter);
+- **red, "left out":** nothing could go in, and the reason is given (no such effect, or no free block left).
+
+For a translation the original model is named ("stands in for the Comparoma 4"). Picking a model by hand clears the highlight on that block.
+
 ## Library (#16)
 - **Save:** "Save to library" from a new patch (the recipe is kept with it) or from the editor. Saving again from the editor adds a **new version**, with the change list as its note. Every version is kept and can be downloaded or opened in the editor.
 - **Find:** search by title, guitar or description.
@@ -68,6 +84,7 @@ What's read-only, and why:
 Moves a patch to another device, with a "What you're missing" report.
 1. **The patch:** choose an Ampero `.prst` (it is read with the firmware chosen at the top right), a POD Go `.pgp` exported from POD Go Edit, or a `.zoom.json` saved from this site. You can also press **Read from Zoom pedal** to read the patch playing on a connected G1 On / G1X On. A patch open in the editor has a **Translate…** button too.
 2. **Translate to:** Ampero, Zoom G1X On, Zoom G1 On or POD Go, plus an optional name. POD Go to POD Go keeps the same models.
+   An optional **quick fix** ("a bit harsh", "too much reverb"…) tweaks the translated patch; the original file is never changed.
 3. **Guitar (optional, #21):**
    - **Made on:** the guitar and pickup the patch was set up for. If you leave it unknown, a medium passive humbucker is assumed. A `.zoom.json` saved from this site fills it in.
    - **Play it on:** move the patch to that guitar. Gain, EQ and gate are re-corrected, and the report says what the new pickups can't reproduce. Choose the same device to change only the guitar.
@@ -92,13 +109,56 @@ A share link only works for people who can reach your server:
 - **Same Wi-Fi:** run `python web/server.py --host 0.0.0.0`, open the site on your laptop's network address (e.g. `http://192.168.1.20:8000`), and share from there so the links carry that address.
 - **Anywhere:** host it on a small server (any VPS works; it's one Python process and one file) behind HTTPS. Until there are real accounts, keep it to people you know: anyone who can reach it can create a library.
 
+## Pictures, themes and the pedalboard (#26-#29)
+Everything is drawn by the site itself (`static/art.js`, SVG): a stompbox for each kind of effect, amps (combo or head), cabs (1, 2 or 4 speakers), the three devices and the guitars. They're shaded like product illustrations (gradients, chrome footswitches and knobs, tolex and grille cloth, glossy finishes, glowing LEDs) but stay interactive and follow the theme. No photos or logos are used, since manufacturers' pictures are copyrighted.
+- **Themes:** Auto (follows the system), Light, Dark, Stage and Tweed, from the header. The choice is kept in the browser.
+- **Make a patch:** click a device card, a guitar card, and a pickup. You can click the pickup in the picture, click a position on the switch, or drag the switch lever. The **Auto** toggle leaves it to the tone (in Translate: "Not sure" for the original guitar, "Same as before" for the new one); with Auto on, no switch position is shown as picked. Drag a device card onto a finished patch to remake the same tone for that device.
+- **Editor pedalboard:** the chain as pedals.
+  - Drag a pedal to move it; ◀ ▶ (or Alt+arrow keys) do the same without dragging.
+  - Click a pedal's footswitch to switch it on or off, and click the pedal to jump to its knobs.
+  - Drag an effect from the tray into an empty slot, or onto a pedal to replace it; clicking a tray effect adds it to the first free slot.
+  - Drag a pedal to Remove (Delete key too). Blocks a device can't remove (the Ampero's nine, POD Go's stock blocks) are switched off instead.
+  - Reordering works on all three devices. On the POD Go, footswitches and pedal assignments follow their block.
+- **Browser:** beside the board (like Guitar Rig's), every model the device has, grouped by the categories in its manual and listed in signal-chain order, with a search box. Click a model to add it (a free slot first, else it replaces that kind of effect, after asking), or drag it onto a pedal. Models already in the patch are marked "in use". The tray groups its effect families the same way (Dynamics, Drive, Filter & wah, Amp & cab, Modulation, Pitch & synth, Delay & reverb, EQ & utility).
+- **Editor header:** the device the patch is for, where it came from (a saved tone, a translation, a library version or a file), and **Convert it for another pedal**: one click translates the patch for another device, e.g. a friend's.
+- **Results:** the made patch as a chain of pedals. A translation shows **before → after**: the original chain above, the new one below, with a line from each part to what plays it now (green same gear or family, amber same kind, red stand-in). Parts left out are crossed out.
+
+Security: the server sends a strict Content-Security-Policy (only the site's own scripts and styles), no-referrer, no framing. Unexpected server errors come back as a plain 500 rather than a dropped connection.
+
+## Start page and saved tones
+- **Start** (the home page) lists everyday jobs, each opening the right tool already set up: get a song's tone, start from a ready tone, play a friend's patch on my pedal, move a patch to another guitar, fix a patch that sounds wrong, fit delays to a tempo, put a tone on a Zoom pedal, share a tone, find IRs.
+- **Saved tones** (Make a patch) are small picture tiles with role chips (Ambient, Heavy, Lead, Rhythm) and a search; the full description shows only for the picked tone.
+- **Translate, step 1** asks which processor the patch is on now. The Zoom can be read straight off the pedal; for the Ampero and POD Go the panel walks through exporting the file from their editor apps, and a file can be dropped on it.
+
+## IRs per device
+The IRs page asks which device you have. The Ampero gets its exact format converted here. The POD Go needs no conversion: POD Go Edit trims imported IRs to 1,024 samples itself (POD Go manual), so the page shows its steps. The Zoom G1 On / G1X On can't load IRs: use an IR loader after it with the amp's CAB set to OFF.
+
+## UI QA
+`.claude/agents/ui-qa.md` is a Claude Code agent that screenshots every page and flow (`node tests/ui/screenshot.mjs <url> <out.png> [width] [js] [waitMs] [theme]`, headless Chrome), reviews them as a player would use them and reports fixes; asked to, it applies them and re-checks.
+
 ## Layout
-- `patch_api.py` — read and tweak: `describe(bytes)`, `apply(bytes, edits)`, `meta()`.
+- `patch_api.py` — read and tweak an Ampero patch: `describe(bytes)`, `apply(bytes, edits)`, `meta()`.
+- `device_edit.py` — the same for Zoom (`.zoom.json`) and POD Go (`.pgp`) patches; `detect(bytes)` picks the device, and `/api/describe` and `/api/apply` route by it.
 - `make_api.py` — make: `library()`, `guitars()`, `make(spec)`, `translate(body)` (#20), and `zoom_plan(body)` / `zoom_decode(body)` for the Zoom MIDI messages.
 - `ir_api.py` — IR conversion (`/api/ir/convert`, using `ir/convert.py`).
 - `library.py` — the library store (SQLite): patches, versions, ratings, sharing.
 - `library_api.py` — library routes (`/api/library/...`); the player key comes from the `X-Player-Key` header.
 - `server.py` — a thin HTTP layer: `GET /api/meta`, `GET /api/tones`, `POST /api/make`, `POST /api/translate`, `POST /api/ir/convert`, `POST /api/zoom/sysex`, `POST /api/zoom/decode`, `POST /api/describe`, `POST /api/apply`, `/api/library/...`. Patches travel as base64 and the server keeps no state.
-- `static/` — the page (no build step, no libraries). `static/zoom-midi.js` finds the Zoom pedal and sends the messages the server builds.
+- `static/` — the page (no build step, no libraries). `static/zoom-midi.js` finds the Zoom pedal and sends the messages the server builds; `art.js` draws every picture; `pictures.js` runs the device and guitar pickers, the pedalboard and the result boards; `theme.js` sets the theme before the page paints.
 
-Tests: `python tests/test_web.py`, `python tests/test_library.py`, `python tests/test_zoom.py`, `python tests/test_translate.py`, `python tests/test_ir.py`.
+Tests: `python tests/test_web.py`, `python tests/test_device_edit.py`, `python tests/test_frontend.py` (needs Node.js), `python tests/test_library.py`, `python tests/test_zoom.py`, `python tests/test_translate.py`, `python tests/test_ir.py`.
+
+## Hands-on gear (#35)
+
+- **Panels that move.** Each block in the editor shows its own control panel (`Art.face`): knobs turn and EQ faders slide as the sliders change, with a little spring. Drag a knob or fader up or down to change it (Shift for fine moves); the slider, number and patch follow. The slider stays for keyboard and screen-reader use.
+- **Looks from the original gear.** Pedals and amps take generic colours and shapes from what a model is based on: a green Tube Screamer-style box, Boss-style compact pedals with a footplate, slim MXR-style boxes, tweed, blackface, Vox, Marshall, Mesa and Orange-style amps. No logos or names, and no photos: product photos belong to their makers, and the page's CSP allows no outside images.
+- **Real knob positions.** Board pedals, result boards and the settings card draw each knob where the patch has it.
+- **Every device gets a "Get it on the …" card.** Only the Zoom accepts a patch straight from the browser (USB MIDI). The Ampero (Ampero Editor) and POD Go (POD Go Edit) cards give the three import steps.
+- **Settings, slot by slot.** `/api/make` and `/api/translate` return `dial`: every block with its knobs, the same shape for each device. The result shows it with a drawing and a small dial per setting, to check after loading or to dial in by hand.
+- **Browser pictures.** Each model has its drawing beside its name, drawn when its group opens.
+
+## Helix presets (#36)
+
+Translate step 1 has a **Line 6 Helix / HX** card: export a preset from HX Edit or Helix Native (.hlx) and drop it in. The site reads Helix presets but can't write them: it puts the tone on the Ampero, Zoom or POD Go. `podgo/helix.py` lays the preset out as one POD Go chain (DSP 1 then DSP 2, each amp followed by the cab its `@cab` names, parallel path B after path A) and `podgo/read.py` reads it; the model ids and units are the POD Go's. Helix models the POD Go catalog lacks are listed as unread and counted in "What you're missing". Opening a .hlx in the editor says to use Translate. `/api/meta` lists read-only `sources`; `/api/translate` takes `{"source": {"hlx": base64}}`.
+
+Line 6 doesn't publish the format: the layout was taken from a community dump of Helix presets and MatchPatch's notes, and the test preset (`tests/fixtures/helix/test-crunch.hlx`) is hand-made. A real exported preset is the next check.

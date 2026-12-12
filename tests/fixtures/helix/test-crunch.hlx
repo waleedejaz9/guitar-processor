@@ -1,0 +1,161 @@
+{
+	"schema": "L6Preset",
+	"version": 6,
+	"meta": {
+		"original": 0,
+		"pbn": 0,
+		"premium": 0
+	},
+	"data": {
+		"device": 2162689,
+		"device_version": 16973856,
+		"meta": {
+			"name": "Helix Test Crunch",
+			"application": "HX Edit"
+		},
+		"tone": {
+			"global": {
+				"@model": "@global_params",
+				"@tempo": 120.0,
+				"@topology0": "A",
+				"@topology1": "A"
+			},
+			"dsp0": {
+				"inputA": {
+					"@input": 1,
+					"@model": "HD2_AppDSPFlow1Input",
+					"noiseGate": true,
+					"threshold": -48.0,
+					"decay": 0.5
+				},
+				"outputA": {
+					"@model": "HD2_AppDSPFlowOutput",
+					"@output": 2,
+					"gain": 0.0,
+					"pan": 0.5
+				},
+				"split": {
+					"@model": "HD2_AppDSPFlowSplitY",
+					"@position": 0,
+					"@enabled": true
+				},
+				"join": {
+					"@model": "HD2_AppDSPFlowJoin",
+					"@position": 8
+				},
+				"block0": {
+					"@model": "HD2_CompressorRedSqueezeMono",
+					"@type": 0,
+					"@position": 0,
+					"@path": 0,
+					"@enabled": true,
+					"@stereo": false,
+					"Sensitivity": 0.45,
+					"Level": 1.0
+				},
+				"block1": {
+					"@model": "HD2_DistScream808Mono",
+					"@type": 0,
+					"@position": 1,
+					"@path": 0,
+					"@enabled": false,
+					"@stereo": false,
+					"Gain": 0.3,
+					"Tone": 0.55,
+					"Level": 0.7
+				},
+				"block2": {
+					"@model": "HD2_AmpUSDeluxeNrm",
+					"@type": 3,
+					"@position": 2,
+					"@path": 0,
+					"@enabled": true,
+					"@cab": "cab0",
+					"@bypassvolume": 1.0,
+					"Drive": 0.62,
+					"Bass": 0.5,
+					"Mid": 0.6,
+					"Treble": 0.55,
+					"Presence": 0.4,
+					"ChVol": 0.8,
+					"Master": 0.9,
+					"Sag": 0.5
+				},
+				"cab0": {
+					"@model": "HD2_Cab1x12USDeluxe",
+					"@enabled": true,
+					"@mic": 0,
+					"Distance": 1.0,
+					"LowCut": 80.0,
+					"HighCut": 8000.0,
+					"Level": 0.0,
+					"EarlyReflections": 0.0
+				},
+				"block3": {
+					"@model": "HD2_HelixOnlyFancyPolyThing",
+					"@type": 0,
+					"@position": 3,
+					"@path": 0,
+					"@enabled": true
+				}
+			},
+			"dsp1": {
+				"inputA": {
+					"@input": 3,
+					"@model": "HD2_AppDSPFlow1Input",
+					"noiseGate": false
+				},
+				"outputA": {
+					"@model": "HD2_AppDSPFlowOutput",
+					"@output": 1,
+					"gain": -1.5,
+					"pan": 0.5
+				},
+				"block0": {
+					"@model": "HD2_DelaySimpleDelayStereo",
+					"@type": 7,
+					"@position": 0,
+					"@path": 0,
+					"@enabled": true,
+					"@trails": true,
+					"Time": 0.375,
+					"Feedback": 0.3,
+					"Mix": 0.25,
+					"TempoSync1": false
+				},
+				"block1": {
+					"@model": "HD2_ReverbPlateStereo",
+					"@type": 7,
+					"@position": 1,
+					"@path": 1,
+					"@enabled": true,
+					"@trails": true,
+					"Mix": 0.3,
+					"Decay": 0.5
+				}
+			},
+			"footswitches": {
+				"@fs7": [
+					{
+						"@dsp": 0,
+						"@group": "block1",
+						"@label": "808",
+						"@enabled": true,
+						"@type": 1
+					}
+				]
+			},
+			"controllers": {
+				"@expPedal1": [
+					{
+						"@dsp": 1,
+						"@group": "block1",
+						"@param": "Mix",
+						"@min": 0.1,
+						"@max": 0.6
+					}
+				]
+			}
+		}
+	}
+}

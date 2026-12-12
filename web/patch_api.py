@@ -8,6 +8,7 @@ Plain functions over bytes and dicts, so the HTTP layer (web/server.py) stays th
 Edits (all optional, applied in this order):
   {"name": "WP Rhythm",
    "slots": {"DLY": {"model": "Pure Eko", "on": true, "knobs": {"0": 35}}},
+   "order": ["FX1", "FX2", "AMP", ...],  # the new signal order: each of the 9 slots once
    "bpm": 72,                     # moves delays that sit on a note value (ampero/retempo.py)
    "fix": "a bit harsh"}          # quick fix (recipe/fix.py)
 Knob values are display values (what the device shows: 0-100, ms, dB...), not stored ones.
@@ -31,6 +32,10 @@ from retempo import SYNC_FOR, retempo_patch  # noqa: E402
 from tempo import check_bpm, delay_ms, nearest_division  # noqa: E402
 from validate import TAXONOMY  # noqa: E402
 from write import _opts, default_value, number_index  # noqa: E402
+
+# What the editor needs to know about the device, next to every Ampero breakdown.
+DEVICE_INFO = {"device": "ampero", "device_id": "ampero", "device_name": "Hotone Ampero MP-100",
+               "name_max": NAME_MAX, "ext": "prst"}
 
 FIX_EXAMPLES = {"harsh": "too harsh", "fizzy": "fizzy", "dark": "too dark", "boomy": "too boomy",
                 "muddy": "muddy", "thin": "too thin", "honky": "honky", "scooped": "lost in the mix",
@@ -239,8 +244,9 @@ def describe(data: bytes, firmware: str = "4.0") -> dict:
         b = {"slot": slot_name, "role": SLOT_ROLE[slot_name], "on": s.on, "number": s.model,
              "confidence": m.confidence, "model": None, "based_on": None, "type": None,
              "category": None, "knobs": [], "sentence": "", "ctrl": bool(p.ctrl_targets[i]),
-             "models": [{"name": n, "category": next((x["category"] for x in catalog[slot_name]["models"]
-                                                      if x["name"] == n), None), "confidence": c}
+             "models": [{"name": n, "category": (cm := next((x for x in catalog[slot_name]["models"]
+                                                             if x["name"] == n), {})).get("category"),
+                         "type": cm.get("tags", {}).get("type"), "confidence": c, "based_on": cm.get("based_on")}
                         for n, (num, c) in sorted(numbers[i].items(), key=lambda kv: kv[1][0])
                         if c != "tentative"]}
         if m.user_ir_slot is not None:
@@ -254,12 +260,11 @@ def describe(data: bytes, firmware: str = "4.0") -> dict:
             b.update(model=m.model["name"], based_on=m.model.get("based_on"),
                      type=m.model["tags"].get("type"), category=m.model.get("category"))
             if slot_name == "CAB":
-                b["knobs"] = [{"index": 0, "name": "Stored values", "stored": None, "value": None,
-                               "display": ", ".join(str(v) for v in s.knobs()),
+                b["knobs"] = [{"index": 0, "name": "Mic and cut", "stored": None, "value": None,
+                               "display": "kept as they are", "raw": ", ".join(str(v) for v in s.knobs()),
                                "min": None, "max": None, "unit": "", "options": None, "editable": False,
                                "confidence": "unknown",
-                               "note": "Mic, distance and cut knobs: their order isn't decoded yet, so they're "
-                                       "shown raw and kept as they are."}]
+                               "note": "Set the mic and cut knobs on the Ampero itself; the site keeps them as they are."}]
             elif m.knobs_fit:
                 b["knobs"] = _knobs(slot_name, s, m.model, tempo)
             else:
@@ -373,6 +378,15 @@ def apply(data: bytes, edits: dict, firmware: str = "4.0") -> tuple[bytes, list[
         if name != p.name:
             changes.append(f"name '{p.name}' -> '{name}'")
             p.name = name
+
+    if edits.get("order") is not None:
+        order = edits["order"]
+        if not isinstance(order, list) or sorted(map(str, order)) != sorted(SLOT_NAMES):
+            raise ValueError("order must list each of the 9 slots once: " + ", ".join(SLOT_NAMES))
+        chain = [SLOT_NAMES.index(n) for n in order]
+        if chain != p.chain:
+            p.chain = chain
+            changes.append("signal order: " + " > ".join(order))
 
     for slot_name, e in (edits.get("slots") or {}).items():
         if slot_name not in SLOT_NAMES or not isinstance(e, dict):

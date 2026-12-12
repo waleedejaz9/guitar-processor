@@ -28,6 +28,13 @@ REVERSE = {kind: {pid: key for key, pids in reversed(list(keys.items())) for pid
 MIC_NAMES = {idx: name for name, (idx, _) in CAB_MICS.items()}
 
 
+def _alt_id(mid: str, known: dict) -> str | None:
+    """Helix and POD Go spell some ids with or without a Mono/Stereo ending (HD2_VolPanVol vs
+    HD2_VolPanVolStereo): the same model under the other spelling, if the catalog has one."""
+    base = re.sub(r"(Mono|Stereo)$", "", mid)
+    return next((c for c in (base, base + "Mono", base + "Stereo") if c != mid and c in known), None)
+
+
 def _pct(x: float) -> float:
     return max(0.0, min(100.0, round(float(x), 1)))
 
@@ -65,7 +72,8 @@ def unconvert(key: str, raw, p: dict):
     return _pct((raw - lo) / (hi - lo) * 100) if hi != lo else None
 
 
-def _block_settings(b: dict, model: dict, kind: str, tempo: float, notes: list[str], where: str) -> dict:
+def _block_settings(b: dict, model: dict, kind: str, tempo: float, notes: list[str], where: str,
+                    word: str = "POD Go") -> dict:
     params = {p["symbolicID"]: p for p in model["params"]}
     st: dict = {}
     rev = REVERSE.get(kind, {})
@@ -89,7 +97,7 @@ def _block_settings(b: dict, model: dict, kind: str, tempo: float, notes: list[s
     if kind == "delay" and "Time" in b and "Time" in params:
         ms = float(b["Time"]) if params["Time"]["max"] > 10 else float(b["Time"]) * 1000
         if b.get("TempoSync1"):
-            notes.append(f"{where}: the delay is synced to tempo on the POD Go; read as its stored time "
+            notes.append(f"{where}: the delay is synced to tempo on the {word}; read as its stored time "
                          f"({ms:.0f} ms), the note value isn't decoded")
         div = nearest_division(ms, tempo) if 30 <= tempo <= 300 else None
         if div:
@@ -130,15 +138,21 @@ def _block_settings(b: dict, model: dict, kind: str, tempo: float, notes: list[s
 
 def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
     """A .pgp -> (recipe, origin per block id, notes). Same shape as translate.from_ampero."""
+    return read_doc(data if isinstance(data, dict) else pgp.load(data))
+
+
+def read_doc(doc: dict, device: str = "podgo", word: str = "POD Go", stock_wah: bool = True,
+             extra_notes: list[str] | None = None) -> tuple[dict, dict, list[str]]:
+    """A POD Go-layout preset doc -> recipe. Helix presets come here too, laid out the POD Go way
+    by podgo/helix.py (device "helix"): same model ids and parameter units."""
     from translate import _importance, _match, _origin, _slug, _unique  # recipe/translate.py helpers
 
-    doc = data if isinstance(data, dict) else pgp.load(data)
     tone = doc["data"]["tone"]
     name = (doc["data"].get("meta", {}).get("name") or "").strip()
     tempo = float(tone.get("global", {}).get("@tempo") or 120)
     fs = tone.get("footswitch", {}).get("dsp0", {})
     ctl = tone.get("controller", {}).get("dsp0", {})
-    notes, blocks, origin, taken = [], [], {}, set()
+    notes, blocks, origin, taken = list(extra_notes or []), [], {}, set()
     by_key: dict[str, tuple[str, dict, str]] = {}
     off = []
     tagged, src = pgp.catalog(), pgp.source_catalog()
@@ -150,8 +164,8 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
         bid = _unique("noise-gate", taken)
         blocks.append({"id": bid, "type": "noise-gate", "enabled": True, "importance": "optional",
                        "settings": {"threshold": _pct((float(th) + 96) / 0.96)},
-                       "why": f"The POD Go input's noise gate (threshold {th:g} dB)."})
-        origin[bid] = {"device": "podgo", "slot": "input", "model": "Input Noise Gate", "based_on": None,
+                       "why": f"The {word} input's noise gate (threshold {th:g} dB)."})
+        origin[bid] = {"device": device, "slot": "input", "model": "Input Noise Gate", "based_on": None,
                        "tags": {"type": "noise-gate"}}
 
     for key, b in pgp.chain(doc):
@@ -159,14 +173,14 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
         if not mid:
             continue
         role = pgp.role(mid)
-        mname = pgp.model_name(mid)
+        mname = pgp.model_name(mid if mid in tagged or mid in src else (_alt_id(mid, tagged) or _alt_id(mid, src) or mid))
         switched = bool(fs.get(key, {}).get("@fs_index")) and fs[key]["@fs_index"] != pgp.TOE_SWITCH
         if role in SKIP_ROLES:
             if role == "fxloop" and b.get("@enabled"):
                 notes.append(f"{key} {mname}: the FX loop is on (outboard gear); it can't be translated")
             continue
         on = bool(b.get("@enabled", True))
-        if role == "wah" and not on:
+        if role == "wah" and not on and stock_wah:
             continue                     # the stock wah, off until the toe switch: every POD Go preset has it
         if not on and not switched:
             off.append(f"{key} {mname}")
@@ -176,13 +190,13 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
             idx = b.get("Index", 1)
             blocks.append({"id": bid, "type": "cab", "enabled": on, "importance": "core",
                            "settings": {"ir": {"name": f"POD Go IR slot {idx}", "license": "unknown"}},
-                           "why": f"An impulse response (IR slot {idx}) in the POD Go's cab slot."})
-            origin[bid] = _origin("podgo", key, None, {"model": f"IR slot {idx}", "user_ir": f"IR slot {idx}"})
+                           "why": f"An impulse response (IR slot {idx}) in the {word}'s cab slot."})
+            origin[bid] = _origin(device, key, None, {"model": f"IR slot {idx}", "user_ir": f"IR slot {idx}"})
             by_key[key] = (bid, {}, "cab")
             continue
-        model = tagged.get(mid)
+        model = tagged.get(mid) or tagged.get(_alt_id(mid, tagged))
         if model is None:
-            why = "it isn't in the model list" if mid not in src else "no effect type is known for it"
+            why = "it isn't in the model list" if mid not in src and _alt_id(mid, src) not in src else "no effect type is known for it"
             notes.append(f"{key} {mname}: {why}; left out")
             continue
         t = model["tags"].get("type")
@@ -194,9 +208,9 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
             kind = "eq"
         bid = _unique(_slug(t), taken)
         block = {"id": bid, "type": t, "enabled": on, "importance": _importance(t), "match": _match(model),
-                 "why": f"{mname} in the POD Go's {key}" +
+                 "why": f"{mname} in the {word}'s {key}" +
                         (f" ({model['based_on']})" if model.get("based_on") else "") + "."}
-        st = _block_settings(b, model, kind, tempo, notes, key)
+        st = _block_settings(b, model, kind, tempo, notes, key, word)
         if t == "wah":
             st.pop("position", None)
         if st:
@@ -204,7 +218,7 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
         if t == "amp":
             amp_family = model["tags"].get("family")
         blocks.append(block)
-        origin[bid] = _origin("podgo", key, model)
+        origin[bid] = _origin(device, key, model)
         by_key[key] = (bid, model, kind)
     for b in blocks:
         if b["type"] == "cab" and "match" not in b and amp_family:
@@ -251,7 +265,7 @@ def from_podgo(data: bytes | str | dict) -> tuple[dict, dict, list[str]]:
             controls.append({"id": f"exp-{pedal}", "label": f"EXP {pedal} pedal", "input": "pedal",
                              "actions": actions})
     recipe = {"recipe_version": 1, "name": name or "Translated patch",
-              "description": f"Read back from the POD Go preset '{name}' (firmware {pgp.firmware_of(doc)}).",
+              "description": f"Read back from the {word} preset '{name}' (firmware {pgp.firmware_of(doc)}).",
               "chain": blocks, "tempo": {"bpm": tempo, "source": "user"}}
     out = tone["dsp0"].get("output", {}).get("gain")
     if isinstance(out, (int, float)) and out:

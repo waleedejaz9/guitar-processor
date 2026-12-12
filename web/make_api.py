@@ -42,7 +42,11 @@ DEVICES = [
     {"id": "zoom-g1x-on", "name": "Zoom G1X On", "ready": True, "zoom": "g1xon"},
     {"id": "zoom-g1-on", "name": "Zoom G1 On", "ready": True, "zoom": "g1on"},
     {"id": "podgo", "name": "Line 6 POD Go", "ready": True, "podgo": "podgo", "name_max": pgp.NAME_MAX},
-    {"id": "pod-go", "name": "Line 6 POD Go", "ready": False, "note": "coming (roadmap #22)"},
+]
+# Gear the site can read patches from but not write for (Translate step 1 only).
+SOURCES = [
+    {"id": "helix", "name": "Line 6 Helix / HX", "ext": ".hlx",
+     "note": "Helix Floor, LT, Rack, HX Stomp and Helix Native presets (.hlx), exported from HX Edit or the plugin"},
 ]
 LIBRARY_DIRS = [ROOT / "recipe" / "library", ROOT / "recipe" / "examples"]
 MAX_REQUEST = 1000
@@ -70,8 +74,21 @@ def library() -> list[dict]:
     return items
 
 
+def _shape(g: dict) -> str:
+    """Which drawing the page uses for a guitar: tele, strat or superstrat (pointy, humbuckers)."""
+    words = g["name"].lower()
+    if "tele" in words:
+        return "tele"
+    if "strat" in words and "super" not in words:
+        return "strat"
+    if any(w in " ".join(g["pickups"].values()).lower() for w in ("humbuck", "emg", "active")):
+        return "superstrat"
+    return "strat"
+
+
 def guitars() -> list[dict]:
-    return [{"id": k, "name": v["name"], "positions": list(v["positions"]), "default_pickup": v["default_pickup"]}
+    return [{"id": k, "name": v["name"], "positions": list(v["positions"]), "default_pickup": v["default_pickup"],
+             "pickups": v["pickups"], "shape": _shape(v), "look": v.get("look", {})}
             for k, v in PROFILES["guitars"].items()]
 
 
@@ -100,6 +117,20 @@ def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -
         raise ValueError(f"Claude returned an error ({e.status_code}): {e.message}") from None
     except anthropic.APIConnectionError:
         raise ValueError("Couldn't reach Claude; check the internet connection.") from None
+
+
+FIX_WORDS = ("harsh, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
+             "noisy, squashed, too loud, too quiet")
+
+
+def quick_fix(recipe: dict, complaint: str) -> tuple[dict, list[str]]:
+    """The recipe quick fix, with a message the page can show when nothing matches."""
+    try:
+        r, changes, _ = fix_recipe(recipe, complaint)
+    except ValueError:
+        raise ValueError(f"The quick fix doesn't understand '{complaint}'. It knows: {FIX_WORDS} "
+                         f"(add 'a bit' or 'very').") from None
+    return r, changes
 
 
 def make(spec: dict) -> dict:
@@ -155,7 +186,7 @@ def make(spec: dict) -> dict:
         notes.append(note)
     if spec.get("fix"):
         name = recipe["name"]
-        recipe, changes, _ = fix_recipe(recipe, str(spec["fix"]))
+        recipe, changes = quick_fix(recipe, str(spec["fix"]))
         recipe["name"] = name  # a new patch, not a new version of one
         notes.append(f"Quick fix '{spec['fix']}': " + "; ".join(changes))
     if bpm:
@@ -164,8 +195,125 @@ def make(spec: dict) -> dict:
     return _build(dev, recipe, notes, g["pickup"], spec, firmware)
 
 
+FLAG_WORDS = {"near": "same kind of effect, different model", "other": "stand-in: this device has no such effect"}
+
+
+def _flag_level(block: dict, matched: list[str]) -> str | None:
+    """How far a placed model is from what the recipe block asked for: None (fine), 'near' or 'other'."""
+    if "type" not in matched and block["type"] not in ("graphic-eq", "parametric-eq"):
+        return "other"
+    want = block.get("match", {})
+    if want.get("gear") and "gear" not in matched and "family" not in matched:
+        return "near"
+    if not want.get("gear") and want.get("family") and "family" not in matched:
+        return "near"
+    return None
+
+
+def _mark_unapplied(changes: list[str], dropped: list[str]) -> list[str]:
+    """Guitar adjustments name the block they touch ("guitar-eq: ...", "added guitar-gate ..."); a block
+    that was left out for lack of room didn't get its adjustment, so say so instead of listing it as done."""
+    gone = {d.split(" (", 1)[0].strip() for d in dropped or []}
+    out = []
+    for c in changes or []:
+        m = re.match(r"(?:added )?([a-z0-9-]+)[: ]", c)
+        out.append(f"{c} (not applied: {m.group(1)} was left out, no room for it)" if m and m.group(1) in gone else c)
+    return out
+
+
+def flag_blocks(out: dict, recipe: dict, levels: dict[str, str] | None = None,
+                origins: dict[str, str] | None = None) -> None:
+    """Mark report blocks that aren't what the tone asked for, so the page can highlight them.
+    levels (part id -> translate level) wins when given; otherwise the match tags decide."""
+    by_id = {b["id"]: b for b in recipe.get("chain", [])}
+    for b in out["report"]["blocks"]:
+        if levels is not None:
+            lvl = levels.get(b["part"])
+            lvl = lvl if lvl in ("near", "other") else None
+        else:
+            blk = by_id.get(b["part"])
+            lvl = _flag_level(blk, b.get("matched") or []) if blk else None
+        b["flag"] = lvl
+        b["flag_words"] = FLAG_WORDS.get(lvl)
+        if lvl and origins and origins.get(b["part"]):
+            b["flag_words"] += f" (stands in for the {origins[b['part']]})"
+
+
 def _build(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: dict, firmware: str) -> dict:
     """Recipe -> the device's patch and report (shared by make and translate)."""
+    out = _build_one(dev, recipe, notes, pickup, spec, firmware)
+    flag_blocks(out, recipe)
+    _plain_report(out["report"])
+    out["dial"] = dial(out)
+    return out
+
+
+def _dial_knob(k: dict) -> dict:
+    return {"name": k["name"], "display": k.get("display"), "value": k.get("value"),
+            "min": k.get("min"), "max": k.get("max"), "options": k.get("options")}
+
+
+def dial(out: dict) -> list[dict]:
+    """Every block with its knobs as the device shows them: the same table for every device, so a
+    player can dial the patch in by hand or check it after loading."""
+    import device_edit
+    try:
+        if out.get("breakdown"):
+            blocks = out["breakdown"]["blocks"]
+        elif out.get("pgp"):
+            blocks = device_edit.describe(base64.b64decode(out["pgp"]), "podgo")["blocks"]
+        elif out.get("zoom"):
+            data = json.dumps({"patch": out["zoom"], "recipe": {"guitar": out["recipe"].get("guitar")}}).encode()
+            blocks = device_edit.describe(data, "zoom")["blocks"]
+        else:
+            return []
+    except Exception:            # the table is a convenience: never fail the patch over it
+        return []
+    return [{"slot": b["slot"], "role": b.get("role"), "model": b.get("model"), "on": b.get("on", True),
+             "type": b.get("type"), "based_on": b.get("based_on"), "category": b.get("category"),
+             "knobs": [_dial_knob(k) for k in b.get("knobs", []) if k.get("display") not in (None, "")]}
+            for b in blocks if b.get("model") and b.get("model") != "(none)"]
+
+
+# The engine's notes are written for the command line; players get them in plain words.
+PLAIN_IDS = {"guitar-eq": "the guitar EQ", "guitar-gate": "the guitar noise gate", "fxloop": "the FX loop",
+             "fx-loop": "the FX loop", "user-ir": "the IR"}
+PLAIN_KEYS = {"mic_position": "mic position", "mic_distance": "mic distance", "low_cut_hz": "low cut (Hz)",
+              "high_cut_hz": "high cut (Hz)", "early_reflections": "early reflections", "mic": "mic"}
+PLAIN_RULES = [
+    (re.compile(r"^patch volume (\S+) \(location in the file not known yet\)$"),
+     lambda m: f"Patch volume: set the patch level to {m.group(1)} on the device by hand (the site can't write it yet)."),
+    (re.compile(r"^wanted family (\S+): (.+) needs firmware (\S+?)\+?$"),
+     lambda m: f"A closer match ({m.group(2)}) needs firmware {m.group(3)} or newer."),
+]
+
+
+def plain(text: str) -> str:
+    if not isinstance(text, str):
+        return text
+    for rx, fn in PLAIN_RULES:
+        m = rx.match(text)
+        if m:
+            return fn(m)
+    for k, v in PLAIN_KEYS.items():
+        text = re.sub(rf"\b{k}\b", v, text)
+    for k, v in PLAIN_IDS.items():
+        text = re.sub(rf"(?<![\w-]){re.escape(k)}(?![\w-])", v, text)
+    return text[:1].upper() + text[1:] if text else text
+
+
+def _plain_report(rep: dict) -> None:
+    for key in ("notes", "by_hand", "guitar_changes", "dropped"):
+        if isinstance(rep.get(key), list):
+            rep[key] = [plain(x) for x in rep[key]]
+    for b in rep.get("blocks", []):
+        if isinstance(b.get("notes"), list):
+            b["notes"] = [plain(x) for x in b["notes"]]
+
+
+def _build_one(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: dict, firmware: str) -> dict:
+    if not spec.get("name") and "zoom" not in dev and "podgo" not in dev and len(recipe.get("name", "")) > patch_api.NAME_MAX:
+        spec = {**spec, "name": zoom_write.fit_name(recipe["name"], patch_api.NAME_MAX)}   # not cut mid-word
     if spec.get("name"):
         name = str(spec["name"]).strip()
         limit = zoom_write.NAME_MAX if "zoom" in dev else pgp.NAME_MAX if "podgo" in dev else patch_api.NAME_MAX
@@ -183,7 +331,7 @@ def _build(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: 
             out.pop("_res")
         return out
     res = write(recipe, firmware, None, False)
-    breakdown = patch_api.describe(res.data, firmware)
+    breakdown = {**patch_api.describe(res.data, firmware), **patch_api.DEVICE_INFO}
     used = {SLOT_NAMES[c.slot] for c in res.choices}
     for b in breakdown["blocks"]:
         if b["slot"] not in used:
@@ -202,7 +350,7 @@ def _build(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: 
                         "why": c.block.get("why"), "matched": c.matched, "notes": c.notes}
                        for c in res.choices],
             "dropped": res.dropped,
-            "guitar_changes": res.adapt_changes,
+            "guitar_changes": _mark_unapplied(res.adapt_changes, res.dropped),
             "controls": res.controls,
             "by_hand": res.not_written,
         },
@@ -227,7 +375,7 @@ def _make_zoom(dev: dict, recipe: dict, notes: list[str], pickup: str, spec: dic
                         "model": c["model"], "why": c.get("why"), "matched": c["matched"], "notes": c["notes"]}
                        for c in res.choices],
             "dropped": res.dropped,
-            "guitar_changes": res.adapt_changes,
+            "guitar_changes": _mark_unapplied(res.adapt_changes, res.dropped),
             "controls": [],
             "by_hand": res.by_hand,
         },
@@ -248,13 +396,13 @@ def _make_podgo(dev: dict, recipe: dict, notes: list[str], pickup: str | None, s
         "report": {
             "notes": notes,
             "pickup": pickup,
-            "blocks": [{"slot": c["slot"].replace("block", "Block "), "part": c["part"], "type": c["type"],
+            "blocks": [{"slot": f"Block {int(c['slot'][5:]) + 1}", "part": c["part"], "type": c["type"],
                         "on": c["on"], "model": c["model"], "why": c.get("why") or (
                             "POD Go's stock block (every preset has it)" if c["part"] == "(built-in)" else None),
                         "matched": c["matched"], "notes": c["notes"]}
                        for c in res.choices],
             "dropped": res.dropped,
-            "guitar_changes": res.adapt_changes,
+            "guitar_changes": _mark_unapplied(res.adapt_changes, res.dropped),
             "controls": res.controls,
             "by_hand": res.by_hand,
         },
@@ -279,10 +427,12 @@ def podgo_summary(res) -> str:
 def translate(body: dict) -> dict:
     """POST /api/translate: a patch from one device -> the same tone on another, with what's missing.
 
-    body: {"source": {"prst": "<base64>"} or {"zoom": <zoom patch>} or {"pgp": "<base64>"}, "device": target,
+    body: {"source": {"prst": "<base64>"} or {"zoom": <zoom patch>} or {"pgp": "<base64>"} or {"hlx": "<base64>"},
+           "device": target,
            "firmware": "4.0" (Ampero source and/or target), "zoom_out": "LINE", "name": optional,
            "from_guitar": {"profile", "pickup"} (what the patch was set up on; optional),
-           "to_guitar": {"profile", "pickup"} (move it to this guitar, #21; optional)}
+           "to_guitar": {"profile", "pickup"} (move it to this guitar, #21; optional),
+           "fix": "a bit harsh" (quick fix after translating; optional)}
     """
     if not isinstance(body, dict):
         raise ValueError("send an object")
@@ -307,8 +457,14 @@ def translate(body: dict) -> dict:
             raise ValueError("that file is too big to be a POD Go preset")
         recipe, origin, notes = tr.from_podgo(data)
         source = {"device": "podgo", "name": recipe["name"]}
+    elif "hlx" in src:
+        data = base64.b64decode(str(src["hlx"]), validate=True)
+        if len(data) > 2 * 1024 * 1024:
+            raise ValueError("that file is too big to be a Helix preset")
+        recipe, origin, notes = tr.from_helix(data)
+        source = {"device": "helix", "name": recipe["name"]}
     else:
-        raise ValueError("source must be {prst: base64}, {zoom: patch} or {pgp: base64}")
+        raise ValueError("source must be {prst: base64}, {zoom: patch}, {pgp: base64} or {hlx: base64}")
     dev = next((d for d in DEVICES if d["id"] == body.get("device")), None)
     if not dev or not dev["ready"]:
         raise ValueError("pick a device to translate to")
@@ -327,7 +483,16 @@ def translate(body: dict) -> dict:
         recipe, changes, gnotes = move(recipe, src, src_pickup, dst, dst_pickup)
         guitar_move = {"from": src, "from_pickup": src_pickup, "to": dst, "to_pickup": recipe["guitar"]["pickup"],
                        "changes": changes, "notes": gnotes}
-    src_name = next(d["name"] for d in DEVICES if d["id"] == source["device"])
+    compared = recipe                      # "what you're missing" compares the patch's own blocks
+    if body.get("fix"):
+        complaint = str(body["fix"]).strip()
+        if len(complaint) > 200:
+            raise ValueError("keep the quick fix under 200 characters")
+        name = recipe["name"]
+        recipe, fixed = quick_fix(recipe, complaint)
+        recipe["name"] = name
+        notes.append(f"Quick fix '{complaint}': " + ("; ".join(fixed) or "nothing needed changing"))
+    src_name = next((d["name"] for d in DEVICES + SOURCES if d["id"] == source["device"]), source["device"])
     notes = [f"Translated from the {src_name} patch '{source['name']}'"] + notes
     spec = {"name": body.get("name") or None, "zoom_out": body.get("zoom_out")}
     if not spec["name"] and "zoom" in dev:
@@ -339,6 +504,7 @@ def translate(body: dict) -> dict:
         spec["keep_result"] = True
     out = _build(dev, recipe, notes, recipe.get("guitar", {}).get("pickup"), spec, firmware)
     if guitar_move:
+        guitar_move["changes"] = [plain(x) for x in _mark_unapplied(guitar_move["changes"], out["report"]["dropped"])]
         out["report"]["guitar_changes"] = guitar_move["changes"]
     target = dev.get("zoom") or dev.get("podgo") or "ampero"
     if "podgo" in dev:
@@ -360,8 +526,11 @@ def translate(body: dict) -> dict:
         for b in out["report"]["blocks"]:
             m = next(x for x in cat[b["slot"]]["models"] if x["name"] == b["model"])
             placed[b["part"]] = {"model": m["name"], "based_on": m.get("based_on"), "tags": m.get("tags", {})}
-    out["missing"] = tr.missing(recipe, origin, placed, target, out["report"]["by_hand"])
+    unreadable = [n for n in notes if any(w in n for w in ("isn't mapped yet", "no effect type known", "isn't in the model list"))]
+    out["missing"] = tr.missing(compared, origin, placed, target, out["report"]["by_hand"], unreadable)
     out["missing"]["guitar"] = guitar_move
+    flag_blocks(out, recipe, {r["part"]: r["level"] for r in out["missing"]["rows"]},
+                {r["part"]: r["from"] for r in out["missing"]["rows"] if r.get("from")})
     out["source"] = source
     out["translated"] = True
     return out
@@ -420,4 +589,4 @@ def zoom_summary(res) -> str:
 
 
 def meta() -> dict:
-    return {"devices": DEVICES, "guitars": guitars(), "claude": claude_ready()}
+    return {"devices": DEVICES, "sources": SOURCES, "guitars": guitars(), "claude": claude_ready()}

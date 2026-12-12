@@ -108,10 +108,20 @@ def fit_name(name: str, limit: int = NAME_MAX) -> str:
         return out
 
     fit = join(words)
-    short = join([words[0][:limit]] + [w[0] + re.sub(r"[aeiouAEIOU]", "", w[1:]) for w in words[1:]])
-    if len(short.split()) > len(fit.split()):
-        return short
-    return fit or short or name[:limit]
+    novowel = [w[0] + re.sub(r"[aeiouAEIOU]", "", w[1:]) for w in words]
+    short = join([words[0][:limit]] + novowel[1:])
+    best = short if len(short.split()) > len(fit.split()) else (fit or short)
+    # Only one word left of two or three: the first word, then the rest run together with at least
+    # two letters each ('Worship Dotted Lead' -> 'Wrshp DtLd'), so names don't all read 'Worship'.
+    if len(best.split()) == 1 and 2 <= len(words) <= 3:
+        rest = novowel[1:]
+        for n in range(max(len(w) for w in rest), 1, -1):
+            tail = "".join(w[:n] for w in rest)
+            for head in (words[0], novowel[0]):
+                cand = f"{head} {tail}"
+                if len(cand) <= limit:
+                    return cand
+    return best or name[:limit]
 
 
 # --- values -------------------------------------------------------------------

@@ -5,6 +5,7 @@ Usage:
   python recipe/translate.py patch.prst --to zoom-g1x-on [--firmware 4.0] [--out LINE]
   python recipe/translate.py patch.zoom.json --to ampero [--firmware 4.0]
   python recipe/translate.py preset.pgp --to ampero | zoom-g1x-on | podgo
+  python recipe/translate.py preset.hlx --to ampero | zoom-g1x-on | podgo   (Line 6 Helix / HX / Helix Native)
   python recipe/translate.py patch.prst --to podgo
 
 How it works:
@@ -14,6 +15,7 @@ How it works:
      - from_zoom(): a Zoom G1on/G1Xon patch (zoom/write.py output, a downloaded .zoom.json,
        or a dump read from the pedal and decoded by zoom/sysex.py).
      - from_podgo(): a Line 6 POD Go preset (.pgp), in podgo/read.py.
+     - from_helix(): a Line 6 Helix preset (.hlx), in podgo/helix.py (read the POD Go way).
      Each block keeps what the source model is based on (gear, family, group, gain, voicing),
      so the target's writer looks for the same gear first. Off blocks that no footswitch or pedal
      turns on are left out: they don't sound.
@@ -55,7 +57,7 @@ TEMPO_OFF, VERSION_OFF = 0x1B8, 0x0C
 SYNC_STEP = 398
 TAP_DIVIDE = ["1/1", "1/2", "1/2.", "1/2t", "1/4", "1/4.", "1/4t", "1/8", "1/8.", "1/8t", "1/16"]
 MATCH_KEYS = ("family", "group", "gain", "voicing", "size")
-DEVICE_NAMES = {"ampero": "Ampero", "g1xon": "Zoom G1X On", "g1on": "Zoom G1 On", "podgo": "POD Go"}
+DEVICE_NAMES = {"ampero": "Ampero", "g1xon": "Zoom G1X On", "g1on": "Zoom G1 On", "podgo": "POD Go", "helix": "Helix"}
 CAN_IR = ("ampero", "podgo")
 
 
@@ -442,11 +444,14 @@ def suggestion(block: dict, src: dict, level: str, target_name: str, can_ir: boo
     return None
 
 
-def missing(recipe: dict, origin: dict, placed: dict, target: str, by_hand: list[str] | None = None) -> dict:
+def missing(recipe: dict, origin: dict, placed: dict, target: str, by_hand: list[str] | None = None,
+            unreadable: list[str] | None = None) -> dict:
     """The "what you're missing" report.
 
     placed: block id -> {model, based_on, tags} on the target (absent = left out).
     target: device key (ampero / g1xon / g1on).
+    unreadable: notes about source blocks that couldn't be read ("FX2: model #137 isn't mapped yet, ...");
+    each counts as a lost part, so the score and the list don't hide them.
     """
     target_name = DEVICE_NAMES.get(target, target)
     can_ir = target in CAN_IR
@@ -465,6 +470,13 @@ def missing(recipe: dict, origin: dict, placed: dict, target: str, by_hand: list
                      "to": got.get("model") if got else None, "to_based_on": got.get("based_on") if got else None,
                      "level": level, "level_words": LEVEL_WORDS[level],
                      "gap": suggestion(b, src, level, target_name, can_ir)})
+    for i, note in enumerate(unreadable or []):
+        where, _, why = note.partition(":")
+        total += WEIGHT["supporting"]
+        rows.append({"part": f"unread{i + 1}", "type": "other", "importance": "supporting",
+                     "from": where.strip(), "from_based_on": None, "to": None, "to_based_on": None,
+                     "level": "lost", "level_words": "couldn't be read",
+                     "gap": f"{why.strip().capitalize()}: set this part by hand on the {target_name}."})
     pct = round(100 * score / total) if total else 0
     word = ("very close" if pct >= 85 else "close" if pct >= 65 else "partly there" if pct >= 40 else "far off")
     lost_controls = [x for x in (by_hand or []) if re.match(r"('[^']+' (switch|pedal)|(switch|pedal) '[^']+':)", x)]
@@ -504,11 +516,16 @@ def placed_podgo(res) -> dict:
 
 def podgo_prefer(origin: dict) -> dict[str, str]:
     """Block id -> source model, when the source is itself a POD Go preset."""
-    return {bid: o["model"] for bid, o in origin.items() if o.get("device") == "podgo" and o.get("model")}
+    return {bid: o["model"] for bid, o in origin.items() if o.get("device") in ("podgo", "helix") and o.get("model")}
 
 
 def from_podgo(data: bytes) -> tuple[dict, dict, list[str]]:
     from podgo.read import from_podgo as read
+    return read(data)
+
+
+def from_helix(data: bytes) -> tuple[dict, dict, list[str]]:
+    from podgo.helix import from_helix as read
     return read(data)
 
 
@@ -535,6 +552,8 @@ def main(args: list[str]) -> int:
         recipe, origin, notes = from_ampero(path.read_bytes(), firmware)
     elif path.suffix.lower() == ".pgp":
         recipe, origin, notes = from_podgo(path.read_bytes())
+    elif path.suffix.lower() == ".hlx":
+        recipe, origin, notes = from_helix(path.read_bytes())
     else:
         doc = json.loads(path.read_text(encoding="utf-8"))
         recipe, origin, notes = from_zoom(doc.get("patch", doc))

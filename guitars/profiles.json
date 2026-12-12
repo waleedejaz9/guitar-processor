@@ -66,6 +66,30 @@
      "eq": [{"freq_hz": 200, "gain_db": -1.5}],
      "why": "EMG 85 is fat; trim lows so leads don't get boomy."}
    }
+  },
+  "squier-affinity-strat-jr-hss": {
+   "name": "Squier Affinity Stratocaster Junior HSS (3-colour sunburst, laurel)",
+   "owner_note": "User's own guitar. 24-inch short scale, ceramic humbucker (bridge) and two ceramic single-coils, 5-way switch, volume and tone. Output and EQ are estimates from the pickup types.",
+   "pickups": {"neck": "ceramic single-coil", "middle": "ceramic single-coil", "bridge": "ceramic humbucker"},
+   "default_pickup": "bridge",
+   "look": {"finish": "3-tone-sunburst", "board": "laurel", "frets": 20, "knobs": 2},
+   "positions": {
+    "bridge": {"output_db": 1, "voicing": ["bright", "full"], "noise": "low",
+     "eq": [{"freq_hz": 3200, "gain_db": -1.5}, {"freq_hz": 120, "gain_db": 1}],
+     "why": "Ceramic humbucker is a little brittle up top; the short 24-inch scale is looser, so a touch of low end."},
+    "middle+bridge": {"output_db": -2, "voicing": ["sparkle", "full"], "noise": "medium",
+     "eq": [{"freq_hz": 2800, "gain_db": -1}],
+     "why": "Humbucker with the middle single-coil: bright and wide; slight top trim."},
+    "middle": {"output_db": -5, "voicing": ["bright"], "noise": "high",
+     "eq": [{"freq_hz": 3000, "gain_db": -1}, {"freq_hz": 250, "gain_db": 1}],
+     "why": "Ceramic single-coil is thin on a short-scale body: a little body back, less bite."},
+    "neck+middle": {"output_db": -6, "voicing": ["sparkle", "warm"], "noise": "medium",
+     "eq": [{"freq_hz": 800, "gain_db": 1}],
+     "why": "Glassy in-between sound; a touch of mids keeps it in the mix."},
+    "neck": {"output_db": -5, "voicing": ["warm"], "noise": "high",
+     "eq": [{"freq_hz": 200, "gain_db": -1}, {"freq_hz": 2500, "gain_db": 1}],
+     "why": "Round neck tone; trim lows and add a little definition."}
+   }
   }
  }
 }

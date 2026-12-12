@@ -1,0 +1,69 @@
+{
+ "recipe_version": 1,
+ "name": "Linkin Park Rhythm",
+ "description": "Hybrid Theory-style rhythm: a tight Rectifier-type high-gain amp, tightened by a low-gain Tube Screamer, with the amp's gain kept just under full so soft picking or a rolled-back volume knob cleans it up.",
+ "intent": {
+  "styles": ["nu-metal", "rock", "metal"],
+  "role": "rhythm",
+  "dynamics": "Dig in for the heavy chugs; pick softly (or roll the guitar volume to 6-7) and it cleans up for the quieter parts."
+ },
+ "guitar": {
+  "profile": "jackson-ke3-emg",
+  "pickup": "bridge"
+ },
+ "tempo": {"bpm": 105, "source": "default"},
+ "output": {"level": 70},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {"threshold": 40},
+   "why": "Tight stops between chugs. Not too high, or the soft notes get chopped off."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 10, "tone": 55, "level": 75},
+   "why": "Almost no drive, lots of level: cuts the low-end flub so palm mutes stay tight, which is the core of this sound."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "MESA/Boogie Dual Rectifier", "family": "mesa-rectifier", "group": "high-gain-modern", "gain": 3, "voicing": ["tight", "aggressive"]},
+   "settings": {"gain": 48, "bass": 50, "mid": 42, "treble": 60, "presence": 55, "master": 55},
+   "why": "Rectifier-style crunch set at about half gain: heavy when you hit hard, but it still reacts to your picking instead of compressing everything."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"family": "mesa-rectifier", "group": "cab-high-gain", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 85, "high_cut_hz": 7000},
+   "why": "A 4x12 with Vintage 30s; the low cut keeps drop-tuned riffs from getting boomy."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 100, "gain_db": 1.5},
+    {"freq_hz": 400, "gain_db": -2},
+    {"freq_hz": 2500, "gain_db": 1.5}
+   ]},
+   "why": "A light scoop: more chest at 100 Hz, less mud at 400 Hz, a bit of pick attack at 2.5 kHz. Not a full scoop, so it doesn't vanish in a band."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "optional",
+   "match": {"family": "room"},
+   "settings": {"decay": 20, "mix": 8},
+   "why": "Just a small room so it doesn't sound dry. Big reverb smears tight riffs."
+  }
+ ],
+ "notes": "Best on the Jackson's bridge EMG 81 in drop D or drop C#. On the Tele or Strat the gain is raised to match; the soft-picking clean-up works best with the guitar's volume knob."
+}
