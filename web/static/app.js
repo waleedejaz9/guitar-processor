@@ -750,6 +750,33 @@ async function saveFromMake() {
 // --- make a patch (#14) -------------------------------------------------------------
 const make = { tones: [], guitars: [], devices: [], claude: false, result: null };
 
+// --- Ampero: can the browser see it? (first step towards a Send button) -------------------
+async function amperoProbe() {
+  const go = $("amp-probe-go"), verdict = $("amp-probe-verdict"), out = $("amp-probe-out");
+  go.disabled = true;
+  verdict.textContent = "Looking…";
+  try {
+    const r = await MidiProbe.run();
+    const text = MidiProbe.report(r);
+    out.textContent = text;
+    out.hidden = $("amp-probe-copy").hidden = false;
+    $("amp-probe-copy").onclick = () => navigator.clipboard.writeText(text).then(() => toast("Report copied."));
+    verdict.className = "small " + (r.replies.length ? "ok-line" : r.found.length ? "" : "status-warn");
+    verdict.textContent = r.replies.length
+      ? "The Ampero is there and it answered. A Send button looks possible: copy the report and send it, then the next step is a USB recording of Ampero Editor loading a patch."
+      : r.found.length
+        ? "The browser sees the Ampero as a MIDI device, but it didn't answer the question. That still helps: copy the report and send it."
+        : r.ports.length
+          ? "The browser sees MIDI devices, but none looks like the Ampero. Is it plugged in, on, and Ampero Editor closed? If it is, copy the report and send it: the Ampero may use a name the check doesn't know."
+          : "The browser sees no MIDI devices at all. If the Ampero is plugged in and on, it doesn't show up as MIDI, so a browser can't reach it. Copy the report and send it anyway.";
+  } catch (e) {
+    verdict.className = "small status-warn";
+    verdict.textContent = e.message;
+  } finally {
+    go.disabled = false;
+  }
+}
+
 // --- Zoom G1 On / G1X On: show the patch, send it over USB MIDI (#19) ----------------
 function renderZoom(r) {
   $("z-status").textContent = window.ZoomMidi && ZoomMidi.connected() ? ZoomMidi.describe() : "";
@@ -1327,6 +1354,7 @@ async function changeFirmware() {
 
 async function init() {
   picturesInit();   // icons, theme picker, drawings: work even if the server can't be reached
+  $("amp-probe-go").addEventListener("click", amperoProbe);
   try {
     const meta = await api("/api/meta");
     $("firmware").replaceChildren(...meta.firmwares.map((f) => el("option", { value: f, selected: f === "4.0" }, f)));

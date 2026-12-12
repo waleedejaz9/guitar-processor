@@ -131,6 +131,16 @@
               <button type="button" id="r-recipe" class="ghost">Download recipe</button>
               <button type="button" id="r-save" class="ghost">Save to library</button>
             </div>
+            <details class="probe" id="amp-probe">
+              <summary>Help get a Send button for the Ampero: check whether this browser can see it</summary>
+              <p class="small">Plug the Ampero into this computer by USB, switch it on, close Ampero Editor, and use Chrome or Edge. The check lists the MIDI devices the browser sees and asks the Ampero the standard MIDI "who are you?" question, which changes nothing on it.</p>
+              <div class="result-actions">
+                <button type="button" id="amp-probe-go">Look for the Ampero</button>
+                <button type="button" id="amp-probe-copy" class="ghost" hidden>Copy the report</button>
+              </div>
+              <p id="amp-probe-verdict" class="small"></p>
+              <pre id="amp-probe-out" class="probe-out" hidden></pre>
+            </details>
             <p class="muted small" id="r-ampero-note">Only the Zoom takes a patch straight from the browser; the Ampero takes patches through Ampero Editor. No computer at the gig? Dial it in by hand from the settings below. The recipe (.json) is the device-neutral version: keep it to remake the patch later or for another device.</p>
           </article>
           <article class="card get-card" id="podgo-card" hidden>
@@ -475,6 +485,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="/art.js"></script>
 <script src="/zoom-midi.js"></script>
+<script src="/midi-probe.js"></script>
 <script src="/pictures.js"></script>
 <script src="/app.js"></script>
 </body>

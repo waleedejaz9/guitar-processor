@@ -696,3 +696,9 @@ button.primary:active:not(:disabled) { transform: translateY(1px); box-shadow: n
 .start-head h1 { letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) { .rig-cable, .rig-pedal svg, .eqbars i { animation: none !important; } }
 .board .pedal-card.empty-slot::before, .board .pedal-card + .pedal-card.empty-slot::before { display: none; }
+
+/* Ampero MIDI check */
+.probe { margin: .4rem 0 .6rem; border: 1px dashed var(--line); border-radius: 8px; padding: .45rem .7rem; }
+.probe summary { cursor: pointer; font-size: .88rem; font-weight: 600; }
+.probe-out { white-space: pre-wrap; font-size: .75rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: .5rem; max-height: 14rem; overflow: auto; }
