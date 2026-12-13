@@ -94,7 +94,7 @@
             <input id="make-bpm" type="number" min="40" max="250" placeholder="120">
           </label>
           <label class="field">Adjust
-            <input id="make-fix" placeholder="e.g. a bit harsh, too dark" autocomplete="off">
+            <input id="make-fix" placeholder="e.g. a bit dark, less boomy" autocomplete="off">
           </label>
         </div>
         <button type="submit" id="make-go" class="primary wide">Make patch</button>
@@ -281,7 +281,7 @@
             <input id="tr-fix" placeholder="e.g. a bit harsh and too much reverb" autocomplete="off">
           </label>
         </div>
-        <p class="muted small">Understands: harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, too quiet. Add "a bit" for smaller moves, "very" for bigger. Change it and press Translate again to try another tweak; the original file is never changed.</p>
+        <p class="muted small">Understands: harsh, dark, brighter, darker, fizzy, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, too quiet. Add "a bit" for smaller moves, "very" for bigger. Change it and press Translate again to try another tweak; the original file is never changed.</p>
         <p class="muted small">The tone is read back into a device-neutral recipe, then built from the other device's closest models.</p>
         <button type="submit" id="tr-go" class="primary wide" disabled>Translate</button>
       </form>
@@ -431,11 +431,14 @@
           <select id="irf-cab"></select>
         </label>
         <button type="submit" class="wide">Find IRs</button>
-        <p id="irf-head" class="small"></p>
-        <div id="irf-list"></div>
       </form>
       </div>
       <div id="ir-out">
+        <article class="card" id="irf-result" hidden>
+          <h2>IR packs for this cab</h2>
+          <p id="irf-head" class="small"></p>
+          <div id="irf-list"></div>
+        </article>
         <article class="card empty" id="ir-empty">
           <h2>Converted IRs will appear here</h2>
           <p class="muted">Then load them with Ampero Editor into User IR slots and pick the slot in the CAB block. Your original files are never changed.</p>

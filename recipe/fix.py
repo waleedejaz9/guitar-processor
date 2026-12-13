@@ -46,7 +46,8 @@ class Fix:
 #   ("level", delta)                   patch output level
 #   ("gate", threshold)                add a noise gate if there is none
 FIXES = [
-    Fix("harsh", r"harsh|shrill|ice ?pick|piercing|brittle|too bright|spiky|painful",
+    Fix("harsh", r"harsh|shrill|ice ?pick|piercing|brittle|too bright|spiky|painful|(?<!not )(?<!not too )\bbright\b(?! enough)"
+        r"|\bdarker\b|\bwarmer\b|smoother|less (bright|treble|top|highs?|sparkle)|not dark enough|tame the (top|highs?|treble)",
         "less upper-mid bite and top end",
         [("knob", "amp", "treble", -10), ("knob", "amp", "presence", -10), ("knob", "drive", "tone", -10),
          ("eq", 3500, -2.0), ("cab", "high_cut_hz", -1500, 9000)],
@@ -56,7 +57,8 @@ FIXES = [
         [("eq", 6000, -3.0), ("cab", "high_cut_hz", -2000, 9000), ("knob", "amp", "presence", -10),
          ("knob", "amp", "gain", -5)],
         "Still fizzy: lower the amp gain further; fizz grows fast above about 70."),
-    Fix("dark", r"dull|too dark|muffled|lifeless tone|not bright enough|needs? (more )?(sparkle|brightness|treble|clarity)",
+    Fix("dark", r"dull|too dark|muffled|lifeless tone|not bright enough|needs? (more )?(sparkle|brightness|treble|clarity)"
+        r"|(?<!not )(?<!not too )\bdark\b(?! enough)|\bbrighter\b|crisper|more (treble|top|highs?|sparkle|clarity|presence|brightness)",
         "more brightness and clarity",
         [("knob", "amp", "treble", 10), ("knob", "amp", "presence", 10), ("eq", 3000, 2.0),
          ("cab", "high_cut_hz", 1500, 7000)],

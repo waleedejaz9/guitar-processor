@@ -182,8 +182,8 @@ def candidates(block: dict, slot: int, catalog: dict, numbers: dict, allow_tenta
         if m["name"] not in numbers[slot]:
             continue
         n, conf = numbers[slot][m["name"]]
-        # An acoustic body with a guessed number still beats a guitar cab in its place.
-        if conf == "tentative" and not (allow_tentative or block["type"] == "acoustic-body"):
+        # Never a guessed number by default: a wrong one can crash Ampero Editor on import.
+        if conf == "tentative" and not allow_tentative:
             continue
         sc = score(block, m)
         if sc is None:

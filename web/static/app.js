@@ -76,7 +76,8 @@ function toBase64(buf) {
 // --- loading ------------------------------------------------------------------
 // True when the editor holds changes that were neither downloaded nor saved to the library.
 function editsAtRisk() {
-  return Boolean(state.current && state.current !== state.original && state.current !== state.kept);
+  return Boolean(state.current && state.current !== state.original && state.current !== state.kept)
+    || (typeof ctlDraft !== "undefined" && ctlDraft.dirty && ctlDraft.origin === state.original);
 }
 
 async function loadFile(file) {
@@ -1192,7 +1193,11 @@ function renderToneIrs(res) {
 async function irFindInit() {
   try {
     const { cabs } = await api("/api/ir/cabs");
-    $("irf-cab").replaceChildren(...cabs.map((c) => el("option", { value: c.name }, c.based_on ? `${c.name} (${c.based_on})` : c.name)));
+    // Start on the cab picked last time, or a common one (not the first in the list, a tiny 1x6).
+    const want = localStorage.getItem("irf-cab") || "Black Twin 2x12";
+    const pick = cabs.some((c) => c.name === want) ? want : (cabs.find((c) => /2x12|4x12/.test(c.name)) || cabs[0] || {}).name;
+    $("irf-cab").replaceChildren(...cabs.map((c) => el("option", { value: c.name, selected: c.name === pick },
+      c.based_on ? `${c.name} (${c.based_on})` : c.name)));
   } catch (e) {
     $("irf-head").textContent = e.message;
   }
@@ -1202,9 +1207,13 @@ async function irFind(ev) {
   ev.preventDefault();
   try {
     const res = await api("/api/ir/suggest", { cab: $("irf-cab").value });
+    localStorage.setItem("irf-cab", $("irf-cab").value);
+    $("irf-result").hidden = false;
+    $("ir-empty").hidden = true;
     $("irf-head").textContent = `IR packs for a ${res.words}:`;
     $("irf-list").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet."),
       ...onlineIrs({ cab: $("irf-cab").value }));
+    if (window.innerWidth < 900) $("irf-result").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) {
     toast(e.message, true);
   }

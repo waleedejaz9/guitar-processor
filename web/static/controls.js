@@ -18,7 +18,8 @@ function rig() {
 function saveRig(r) { localStorage.setItem(RIG_KEY, JSON.stringify(r)); }
 
 // A working copy of this patch's controls, edited on the page and saved in one go.
-const ctlDraft = { key: null, ctrl: [], exp: [], volume: { min: 0, max: 100, curve: "line" } };
+// dirty: the player changed it and hasn't saved; then other edits to the patch keep the draft.
+const ctlDraft = { key: null, origin: null, dirty: false, ctrl: [], exp: [], volume: { min: 0, max: 100, curve: "line" } };
 
 function ctlFromBreakdown(b) {
   const c = b.controls;
@@ -32,13 +33,39 @@ function ctlFromBreakdown(b) {
                                       curve: e.curve })).filter((e) => e.knob !== null);
   ctlDraft.volume = { ...c.volume };
   ctlDraft.key = state.current;
+  ctlDraft.origin = state.original;
+  ctlDraft.dirty = false;
+}
+
+// The patch changed under unsaved picks (a knob turned, a block swapped): keep the picks that still fit.
+function ctlKeepDraft(b) {
+  const live = (slot) => b.blocks.find((x) => x.slot === slot && x.model && !x.empty);
+  const before = ctlDraft.ctrl.length + ctlDraft.exp.length;
+  ctlDraft.ctrl = ctlDraft.ctrl.filter(live);
+  ctlDraft.exp = ctlDraft.exp.filter((t) => { const k = live(t.slot) && live(t.slot).knobs.find((x) => x.index === t.knob); return k && k.pedal; });
+  const lost = before - ctlDraft.ctrl.length - ctlDraft.exp.length;
+  if (lost) toast(`${lost} of your unsaved footswitch/pedal picks no longer fit the changed blocks and were dropped.`);
+  ctlDraft.key = state.current;
+}
+
+// A new pedal target starts where the knob is now, so pressing the pedal back to the heel changes nothing.
+function ctlRange(blk, k) {
+  if (/wah|position|range|pitch/i.test(k.name)) return { min: 0, max: 100 };
+  const v = Math.max(0, Math.min(100, Math.round(Number(k.value) || 0)));
+  return v >= 90 ? { min: 60, max: v } : { min: v, max: Math.min(100, Math.max(v + 40, 60)) };
 }
 
 function renderControlsEditor(b) {
   const box = $("ctl-edit");
   if (b.device !== "ampero") { box.replaceChildren(); $("rig").hidden = true; return; }
   $("rig").hidden = false;
-  if (ctlDraft.key !== state.current) ctlFromBreakdown(b);
+  if (ctlDraft.key !== state.current) {
+    if (ctlDraft.dirty && ctlDraft.origin === state.original) ctlKeepDraft(b);
+    else ctlFromBreakdown(b);
+  }
+  const unsaved = el("p", { class: "ctl-unsaved small", hidden: !ctlDraft.dirty, role: "status" },
+    "Unsaved picks: press \"Save footswitch and pedal\" to put them in the patch.");
+  const touch = () => { ctlDraft.dirty = true; unsaved.hidden = false; };
   const r = rig();
   const usable = b.blocks.filter((x) => x.model && !x.empty);
   const pedalBlocks = usable.filter((x) => x.knobs.some((k) => k.pedal));
@@ -50,6 +77,7 @@ function renderControlsEditor(b) {
       title: `${x.slot}: ${x.model}${x.on ? "" : " (off at load)"}`,
       onclick: () => {
         ctlDraft.ctrl = ctlDraft.ctrl.includes(x.slot) ? ctlDraft.ctrl.filter((s) => s !== x.slot) : [...ctlDraft.ctrl, x.slot];
+        ctlDraft.dirty = true;
         renderControlsEditor(b);
       },
     }, el("b", {}, x.slot), el("span", {}, x.model))));
@@ -67,6 +95,7 @@ function renderControlsEditor(b) {
         onchange: (ev) => {
           t[key] = Math.max(0, Math.min(100, Number(ev.target.value) || 0));
           ev.target.value = t[key];
+          touch();
           rev.hidden = !(t.min > t.max);
         },
       }));
@@ -74,16 +103,25 @@ function renderControlsEditor(b) {
         el("select", { "aria-label": "Block", onchange: (ev) => {
           t.slot = ev.target.value;
           const nb = b.blocks.find((x) => x.slot === t.slot);
-          t.knob = (nb.knobs.find((k) => k.pedal) || {}).index ?? 0;
+          const nk = nb.knobs.find((k) => /mix|wah|position|range/i.test(k.name) && k.pedal) || nb.knobs.find((k) => k.pedal);
+          t.knob = nk ? nk.index : 0;
+          if (nk) Object.assign(t, ctlRange(nb, nk));
+          ctlDraft.dirty = true;
           renderControlsEditor(b);
         } }, ...pedalBlocks.map((x) => el("option", { value: x.slot, selected: x.slot === t.slot }, `${x.slot} ${x.model}`))),
-        el("select", { "aria-label": "Knob", onchange: (ev) => { t.knob = Number(ev.target.value); } },
+        el("select", { "aria-label": "Knob", onchange: (ev) => {
+          t.knob = Number(ev.target.value);
+          const nk = knobs.find((k) => k.index === t.knob);
+          if (nk) Object.assign(t, ctlRange(blk, nk));
+          ctlDraft.dirty = true;
+          renderControlsEditor(b);
+        } },
           ...knobs.map((k) => el("option", { value: k.index, selected: k.index === t.knob }, k.name))),
         num("min", "Heel"), num("max", "Toe"),
-        el("select", { "aria-label": "Curve", title: "How the knob follows the pedal", onchange: (ev) => { t.curve = ev.target.value; } },
+        el("select", { "aria-label": "Curve", title: "How the knob follows the pedal", onchange: (ev) => { t.curve = ev.target.value; touch(); } },
           ...CURVE_OPTS.map(([c, txt]) => el("option", { value: c, selected: c === t.curve }, txt))),
         el("button", { type: "button", class: "ctl-x", "aria-label": "Remove this target", title: "Remove",
-          onclick: () => { ctlDraft.exp = ctlDraft.exp.filter((e) => e !== t); renderControlsEditor(b); } }, "×"), rev);
+          onclick: () => { ctlDraft.exp = ctlDraft.exp.filter((e) => e !== t); ctlDraft.dirty = true; renderControlsEditor(b); } }, "×"), rev);
     }));
     const add = el("button", { type: "button", class: "ctl-add", disabled: rows.length >= 4 || !pedalBlocks.length,
       onclick: () => {
@@ -92,7 +130,8 @@ function renderControlsEditor(b) {
         const free = pedalBlocks.filter((x) => !ctlDraft.exp.some((e) => e.pedal === pedal && e.slot === x.slot));
         const blk = (free.length ? free : pedalBlocks).slice().sort((a, c) => rank(a) - rank(c))[0];
         const k = blk.knobs.find((x) => /mix|wah|position|range/i.test(x.name) && x.pedal) || blk.knobs.find((x) => x.pedal);
-        ctlDraft.exp.push({ pedal, slot: blk.slot, knob: k.index, min: 0, max: 100, curve: "line" });
+        ctlDraft.exp.push({ pedal, slot: blk.slot, knob: k.index, ...ctlRange(blk, k), curve: "line" });
+        ctlDraft.dirty = true;
         renderControlsEditor(b);
       } }, rows.length >= 4 ? "4 targets is the most" : "+ Add a knob for the pedal");
     return [list, add];
@@ -100,7 +139,7 @@ function renderControlsEditor(b) {
 
   const vol = ctlDraft.volume;
   const volNum = (key, label) => el("label", { class: "ctl-num" }, label, el("input", {
-    type: "number", min: 0, max: 100, value: vol[key], onchange: (ev) => { vol[key] = Math.max(0, Math.min(100, Number(ev.target.value) || 0)); } }));
+    type: "number", min: 0, max: 100, value: vol[key], onchange: (ev) => { vol[key] = Math.max(0, Math.min(100, Number(ev.target.value) || 0)); touch(); } }));
 
   const hints = [];
   const exp1 = ctlDraft.exp.some((e) => e.pedal === 1);
@@ -122,14 +161,19 @@ function renderControlsEditor(b) {
     ...(r.jack === "exp" ? [el("h3", {}, "External pedal (EXP 2)"), ...pedalSection(2)] : []),
     el("details", { class: "ctl-vol" }, el("summary", {}, "Volume pedal range (when EXP 1 is off)"),
       el("div", { class: "ctl-target" }, volNum("min", "Heel"), volNum("max", "Toe"),
-        el("select", { "aria-label": "Curve", title: "How the volume follows the pedal", onchange: (ev) => { vol.curve = ev.target.value; } },
+        el("select", { "aria-label": "Curve", title: "How the volume follows the pedal", onchange: (ev) => { vol.curve = ev.target.value; touch(); } },
           ...CURVE_OPTS.map(([c, txt]) => el("option", { value: c, selected: c === vol.curve }, txt))))),
     hints.length ? el("ul", { class: "ctl-hints" }, ...hints.map((h) => el("li", {}, h))) : "",
     el("div", { class: "ctl-actions" },
-      el("button", { type: "button", class: "primary", onclick: () => edit({ controls: {
-        ctrl: ctlDraft.ctrl, exp: ctlDraft.exp.map(({ pedal, slot, knob, min, max, curve }) => ({ pedal, slot, knob, min, max, curve })),
-        volume: ctlDraft.volume } }, "Footswitch and pedal", "Footswitch and pedal") }, "Save footswitch and pedal"),
-      el("button", { type: "button", onclick: () => { ctlFromBreakdown(b); renderControlsEditor(b); } }, "Undo my picks")));
+      el("button", { type: "button", class: "primary", onclick: async () => {
+        const body = { controls: {
+          ctrl: ctlDraft.ctrl, exp: ctlDraft.exp.map(({ pedal, slot, knob, min, max, curve }) => ({ pedal, slot, knob, min, max, curve })),
+          volume: ctlDraft.volume } };
+        ctlDraft.dirty = false;           // saved: the patch's own controls take over again
+        if (!(await edit(body, "Footswitch and pedal", "Footswitch and pedal"))) { ctlDraft.dirty = true; renderControlsEditor(state.breakdown); }
+      } }, "Save footswitch and pedal"),
+      el("button", { type: "button", onclick: () => { ctlFromBreakdown(b); renderControlsEditor(b); } }, "Undo my picks")),
+    unsaved);
   renderMyRig();
 }
 

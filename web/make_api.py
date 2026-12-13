@@ -130,7 +130,7 @@ def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -
         raise ValueError("Couldn't reach Claude; check the internet connection.") from None
 
 
-FIX_WORDS = ("harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
+FIX_WORDS = ("harsh or brighter/darker, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
              "noisy, squashed, too loud, too quiet")
 
 

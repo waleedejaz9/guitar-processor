@@ -29,7 +29,7 @@ from fix import TYPE_CLASS, merge_changes, parse  # noqa: E402
 from tempo import check_bpm, delay_ms, nearest_division  # noqa: E402
 
 # The words the quick fix knows, for its "doesn't understand" message (as in make_api.FIX_WORDS).
-FIX_WORDS = ("harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
+FIX_WORDS = ("harsh or brighter/darker, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
              "noisy, squashed, too loud, too quiet")
 
 def _bpm_number(v) -> float:

@@ -76,6 +76,17 @@ def test_patch_other_eq_model_goes_by_hand():
     assert any("Guitar EQ 1" in h for h in by_hand)
 
 
+def test_everyday_bright_and_dark_words():
+    """What players actually type: 'a bit dark', 'darker', 'brighter', 'a bit bright'."""
+    from fix import parse
+    cases = {"a bit dark": "dark", "too dark": "dark", "brighter": "dark", "not bright enough": "dark",
+             "more sparkle": "dark", "darker": "harsh", "a bit darker": "harsh", "a bit bright": "harsh",
+             "warmer": "harsh", "not dark enough": "harsh", "less treble": "harsh"}
+    for text, want in cases.items():
+        assert [f.id for f in parse(text)[0]] == [want], text
+    assert parse("a bit dark")[1] == 0.5
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
