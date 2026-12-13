@@ -1,6 +1,6 @@
 {
  "about": "IR packs for ir/suggest.py (#18). Checked 2026-12-11 against each maker's page (or a search result of it, where the note says so). Only 'free-to-share' packs may ship files with this project; none do yet. Check a pack's page before relying on a price.",
- "checked": "2026-12-11",
+ "checked": "2026-12-13",
  "packs": [
   {
    "id": "origin-effects-ir-cab-library",
@@ -585,6 +585,133 @@
      "size": "4x12",
      "family": "orange",
      "group": "cab-british"
+    }
+   ]
+  },
+  {
+   "id": "t3k-dahman-bogner-212c-evm12l",
+   "name": "Bogner 2x12 with EVM12L IR Files",
+   "maker": "DahmanMusic (TONE3000)",
+   "url": "https://www.tone3000.com/tones/bogner-2x12-with-evm12l-ir-files-32526",
+   "price": "free",
+   "license": "free",
+   "license_quote": "Free with a free TONE3000 account. TONE3000 license: use it in your playing and recordings; don't re-upload or share the files without the author's permission.",
+   "formats": "24-bit / 48 kHz WAV, 60 IRs",
+   "note": "Captured from the uploader's own Bogner 212C. Not a Two-Rock or Dumble cab, but the closest free match: EVM12L speakers in a boutique 2x12, the speaker of many Dumble-style rigs. Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Bogner 212C oversize closed-back 2x12",
+     "speakers": "Electro-Voice EVM12L",
+     "size": "2x12",
+     "family": "bogner-ecstasy",
+     "group": "cab-boutique"
+    }
+   ]
+  },
+  {
+   "id": "t3k-dahman-1966-deluxe-reverb-c12n",
+   "name": "1966 Deluxe Reverb Cabinet with Jensen C12N",
+   "maker": "DahmanMusic (TONE3000)",
+   "url": "https://www.tone3000.com/tones/1966-deluxe-reverb-cabinet-with-jensen-c12n-ir-files-32521",
+   "price": "free",
+   "license": "free",
+   "license_quote": "Free with a free TONE3000 account. TONE3000 license: use it in your playing and recordings; don't re-upload or share the files without the author's permission.",
+   "formats": "24-bit / 48 kHz WAV, 35 IRs",
+   "note": "Captured from the uploader's own cab. Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Fender Deluxe Reverb 1x12 (1966)",
+     "speakers": "Jensen C12N",
+     "size": "1x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    }
+   ]
+  },
+  {
+   "id": "t3k-dahman-1976-deluxe-reverb-e120",
+   "name": "1976 Deluxe Reverb Cabinet with JBL E120",
+   "maker": "DahmanMusic (TONE3000)",
+   "url": "https://www.tone3000.com/tones/1976-deluxe-reverb-cabinet-with-jbl-e120-8-ir-collection-5719",
+   "price": "free",
+   "license": "free",
+   "license_quote": "Free with a free TONE3000 account. TONE3000 license: use it in your playing and recordings; don't re-upload or share the files without the author's permission.",
+   "formats": "33 IRs (format not stated on the page)",
+   "note": "Captured from the uploader's own cab. Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Fender Deluxe Reverb 1x12 (1976)",
+     "speakers": "JBL E120",
+     "size": "1x12",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    }
+   ]
+  },
+  {
+   "id": "t3k-timr-jc120",
+   "name": "JC120 Cab Impulses",
+   "maker": "timr (TONE3000)",
+   "url": "https://www.tone3000.com/tones/jc120-cab-impulses-1644",
+   "price": "free",
+   "license": "free",
+   "license_quote": "Free with a free TONE3000 account. TONE3000 license: use it in your playing and recordings; don't re-upload or share the files without the author's permission.",
+   "formats": "15 IRs (AKG C414 and C636, several positions)",
+   "note": "Donations optional. Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Roland JC-120 2x12",
+     "size": "2x12",
+     "family": "roland-jc",
+     "group": "cab-solid-state"
+    }
+   ]
+  },
+  {
+   "id": "cask-audio-daily-driver",
+   "name": "Daily Driver IRs",
+   "maker": "Cask Audio",
+   "url": "https://caskaudio.itch.io/daily-driver-irs-guitar-amp-cab-impulses",
+   "price": "free (name your price)",
+   "license": "unknown",
+   "license_quote": "No license terms stated on the page.",
+   "formats": "20 WAV IRs",
+   "note": "Listed as free (name your own price) on itch.io; the IR names are loose ('Fender Twin Deluxe', 'Recto'). Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Vox AC30 2x12",
+     "size": "2x12",
+     "family": "vox-ac",
+     "group": "cab-class-a"
+    },
+    {
+     "cab": "Fender Twin/Deluxe",
+     "family": "fender-blackface",
+     "group": "cab-american"
+    },
+    {
+     "cab": "Mesa Rectifier",
+     "family": "mesa-rectifier",
+     "group": "cab-high-gain"
+    }
+   ]
+  },
+  {
+   "id": "overloud-taf-gh25",
+   "name": "TAF GH25 (TwoRock 2x12)",
+   "maker": "Overloud",
+   "url": "https://www.overloud.com/",
+   "price": "about €19-29",
+   "license": "paid",
+   "formats": "For TH-U SuperCabinet, which can export WAV IRs",
+   "note": "The only Two-Rock 2x12 capture found from a trustworthy source (Celestion G12M Greenbacks). No free Two-Rock IR was found. Checked 2026-12-13.",
+   "cabs": [
+    {
+     "cab": "Two-Rock 2x12",
+     "speakers": "Celestion G12M Greenback",
+     "size": "2x12",
+     "family": "two-rock",
+     "group": "cab-boutique"
     }
    ]
   }

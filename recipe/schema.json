@@ -284,6 +284,14 @@
      "type": "number",
      "minimum": 0.1,
      "maximum": 10
+    },
+    "shape": {
+     "enum": [
+      "peak",
+      "low-shelf",
+      "high-shelf"
+     ],
+     "description": "Missing = peak. A shelf moves everything below (low) or above (high) freq_hz."
     }
    }
   },
@@ -444,6 +452,18 @@
        ]
       }
      }
+    },
+    "body": {
+     "$ref": "#/$defs/knob",
+     "description": "Acoustic simulator: body resonance (low and low-mid fullness)."
+    },
+    "top": {
+     "$ref": "#/$defs/knob",
+     "description": "Acoustic simulator: top-end sparkle and string detail."
+    },
+    "shape": {
+     "$ref": "#/$defs/knob",
+     "description": "Acoustic refiner: body shape/character."
     }
    }
   },

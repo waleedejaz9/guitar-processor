@@ -74,8 +74,14 @@ function toBase64(buf) {
 }
 
 // --- loading ------------------------------------------------------------------
+// True when the editor holds changes that were neither downloaded nor saved to the library.
+function editsAtRisk() {
+  return Boolean(state.current && state.current !== state.original && state.current !== state.kept);
+}
+
 async function loadFile(file) {
   if (!file) return;
+  if (editsAtRisk() && !confirm(`Open ${file.name}? Your changes to '${state.breakdown.name}' haven't been downloaded or saved, and will be lost.`)) return;
   if (file.size > PATCH_MAX) return toast("That file is too big to be a patch (.prst, .pgp or .zoom.json).", true);
   try {
     const b64 = toBase64(await file.arrayBuffer());
@@ -92,7 +98,7 @@ async function loadFile(file) {
 function openPatch(b64, fileName, breakdown, libraryRef = null, flags = {}, origin = "", guitar = null) {
   const mf = breakdown.made_for;
   guitar = guitar || (mf && mf.profile ? { id: mf.profile, pickup: mf.pickup || "" } : null);
-  Object.assign(state, { guitar, original: b64, current: b64, history: [], breakdown, fileName, libraryRef, unsaved: [], flags,
+  Object.assign(state, { guitar, original: b64, current: b64, kept: b64, history: [], breakdown, fileName, libraryRef, unsaved: [], flags,
     origin: origin || (libraryRef ? `From ${libraryRef.mine ? "your" : `${libraryRef.owner}'s`} library: '${libraryRef.title}', version ${libraryRef.version}`
       : `Opened from the file ${fileName}`) });
   $("log").replaceChildren(el("li", { class: "muted" }, "Nothing changed yet."));
@@ -105,7 +111,7 @@ function openPatch(b64, fileName, breakdown, libraryRef = null, flags = {}, orig
   showView("open");
 }
 
-async function edit(edits, label) {
+async function edit(edits, label, banner = null) {
   try {
     const r = await api("/api/apply", { file: state.current, firmware: state.firmware, edits });
     if (!r.changes.length && !r.by_hand.length) {
@@ -119,12 +125,82 @@ async function edit(edits, label) {
     state.unsaved.push(...(r.changes.length ? r.changes : [label]).filter(Boolean));
     addLog(label, r.changes, r.by_hand);
     render();
+    if (banner) changesBanner(banner, r.changes, r.by_hand, true);
     return true;
   } catch (e) {
     toast(e.message, true);
     render(); // put controls back to the patch's real values
     return false;
   }
+}
+
+// A banner at the side listing what a quick fix changed, knob by knob (old -> new), so every move
+// can be traced. In the editor a click on a line shows the block it changed. Stays until closed
+// while the pointer is on it; otherwise fades after 20 s. The newest is on top, at most three.
+function changesBanner(title, changes, byHand = [], inEditor = false, opts = {}) {
+  const box = $("changes");
+  const slots = inEditor ? (state.breakdown.blocks || []).map((b) => b.slot).sort((a, b) => b.length - a.length) : [];
+  const row = (text) => {
+    const t = text.replace(/^fix:\s*/i, "");
+    const [left, rest] = t.split(/\s+->\s+/);
+    // "amp gain 43 -> 63: the pickup is weaker" : the value, then the reason in small print
+    const [to, reason] = rest === undefined ? [undefined, ""] : (([a, ...b]) => [a, b.join(": ")])(rest.split(/:\s+/));
+    const m = to !== undefined && /^(.*?)\s+([-+]?\d[\d.]*\s*(?:%|s|ms|Hz|kHz|dB)?)$/.exec(left);
+    const slot = slots.find((s) => t.startsWith(`${s} `));
+    const what = m ? m[1] : t;
+    const li = el("li", { class: "chg" },
+      el("span", { class: "chg-what" }, slot ? el("span", { class: "chg-slot" }, slot) : "", slot ? what.slice(slot.length + 1) : what),
+      m ? el("span", { class: "chg-val" }, el("s", {}, m[2]), " → ",
+        el("b", { class: parseFloat(to) > parseFloat(m[2]) ? "up" : parseFloat(to) < parseFloat(m[2]) ? "down" : "" }, to)) : "",
+      reason ? el("span", { class: "chg-reason" }, reason) : "");
+    if (slot) {
+      li.classList.add("go");
+      li.tabIndex = 0;
+      li.title = "Show this block";
+      const show = () => flashBlock(slot);
+      li.addEventListener("click", show);
+      li.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); show(); } });
+    }
+    return li;
+  };
+  const card = el("section", { class: "chg-card", role: "status" },
+    el("header", {}, el("span", { class: "chg-icon", "aria-hidden": "true" }, opts.icon || "✦"), el("b", {}, title),
+      el("button", { type: "button", class: "chg-x", "aria-label": "Close", onclick: () => card.remove() }, "×")),
+    opts.sub ? el("p", { class: "chg-sub" }, opts.sub) : "",
+    changes.length ? el("ol", { class: "chg-list" }, ...changes.map(row))
+      : el("p", { class: "muted small" }, "Nothing needed changing: the patch already fits."),
+    byHand.length ? el("p", { class: "chg-hand" }, `Set by hand: ${byHand.join("; ")}`) : "",
+    opts.why && opts.why.length ? el("details", { class: "chg-whys", open: true }, el("summary", {}, "Why"),
+      el("ul", {}, ...opts.why.map((w) => el("li", {}, w)))) : "",
+    el("div", { class: "chg-foot muted small" }, `${changes.length} change${changes.length === 1 ? "" : "s"}${inEditor ? " · also in Changes below · Undo takes them back" : ""}`));
+  box.prepend(card);
+  while (box.children.length > 3) box.lastElementChild.remove();
+  let timer;
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { card.classList.add("gone"); setTimeout(() => card.remove(), 400); }, opts.ms || 20000); };
+  card.addEventListener("mouseenter", () => clearTimeout(timer));
+  card.addEventListener("focusin", () => clearTimeout(timer));
+  card.addEventListener("mouseleave", later);
+  later();
+  if (inEditor) for (const s of new Set(changes.map((c) => slots.find((x) => c.replace(/^fix:\s*/i, "").startsWith(`${x} `))).filter(Boolean))) flashBlock(s, false);
+}
+
+// The same tone on another guitar: what moved and why, so players learn how pickups change a patch.
+function guitarBanner(gc) {
+  if (!gc) return;
+  const side = (s) => `${s.name}${s.pickup ? ` (${s.pickup})` : ""}`;
+  changesBanner("Changed for your guitar", gc.changes || [], [], false, {
+    icon: "⇄", sub: `${side(gc.from)} → ${side(gc.to)}`, why: gc.why || [], ms: 45000 });
+}
+
+// Light up a block on the editor's board (and bring it into view when asked).
+function flashBlock(slot, scroll = true) {
+  const card = document.querySelector(`#work [data-slot="${CSS.escape(slot)}"]`);
+  if (!card) return;
+  card.classList.remove("just-changed");
+  void card.offsetWidth;            // restart the animation
+  card.classList.add("just-changed");
+  if (scroll) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => card.classList.remove("just-changed"), 2600);
 }
 
 function addLog(label, changes, byHand) {
@@ -224,6 +300,7 @@ function render() {
   $("blocks").replaceChildren(...b.blocks.map(renderBlock));
   $("controls").replaceChildren(...b.controls.lines.map((l) => el("li", {}, l)));
   $("controls-note").textContent = b.controls.note;
+  renderControlsEditor(b);
 }
 
 function focusBlock(slot) {
@@ -258,7 +335,8 @@ function renderBlock(blk) {
       onchange: (ev) => {
         if (!ev.target.value) return;
         const v = ev.target.value;
-        const keep = blk.slot === "CAB" || blk.empty ? "" : " Its knobs will be reset to defaults.";
+        const keep = (blk.slot === "CAB" || blk.empty ? "" : " Its knobs will be reset to defaults.") +
+          (state.breakdown.controls.exp.some((e) => e.slot === blk.slot) ? " The expression pedal will stop moving it (set it again under Footswitch and pedal)." : "");
         const ask = v === "(none)" ? `Remove ${blk.model} from ${blk.slot}?` : blk.empty ? `Add ${v} in ${blk.slot}?` : `Change ${blk.slot} to ${v}?${keep}`;
         if (confirm(ask)) {
           if (v !== "(none)") delete state.flags[blk.slot];   // a model picked by hand isn't a stand-in
@@ -394,6 +472,7 @@ function savePatch(b64, name, ext = "prst") {
 }
 
 function download() {
+  state.kept = state.current;
   savePatch(state.current, state.breakdown.name, state.breakdown.ext || "prst");
 }
 
@@ -595,7 +674,9 @@ async function openLibPatch(token) {
   } catch (e) {
     lib.detail = null;
     $("lib-detail").replaceChildren(el("article", { class: "card empty" }, el("h2", {}, "Patch not found"),
-      el("p", { class: "muted" }, "The link may be wrong, or the owner stopped sharing it.")));
+      el("p", { class: "muted" }, "The link may be wrong (check it was copied whole), or the owner stopped sharing it. Ask them to send it again."),
+      el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"), " ",
+        el("a", { class: "button", href: "#start" }, "Start page"))));
     return;
   }
   renderLibDetail();
@@ -673,7 +754,7 @@ function renderLibDetail() {
           p.shared ? el("input", { readonly: true, value: shareUrl(p.token), "aria-label": "Share link", onfocus: (ev) => ev.target.select() }) : null,
           p.shared ? el("button", { type: "button", onclick: () => navigator.clipboard.writeText(shareUrl(p.token)).then(() => toast("Link copied.")) }, "Copy link") : null,
           el("button", { type: "button", class: "danger", onclick: async () => {
-            if (!confirm(`Delete '${p.title}' and all ${p.versions} versions? Friends' copies stay.`)) return;
+            if (!confirm(`Delete '${p.title}'${p.versions === 1 ? "" : ` and all ${p.versions} versions`}? This can't be undone; friends' copies stay.`)) return;
             if (await libAction("delete", {}, "Deleted.")) { lib.current = null; showView("library"); resetLibDetail(); }
           } }, "Delete"))
       : el("div", { class: "share-row" }, el("button", { type: "button", class: "primary", onclick: async () => {
@@ -712,7 +793,7 @@ function renderLibDetail() {
 
 function resetLibDetail() {
   $("lib-detail").replaceChildren(el("article", { class: "card empty" }, el("h2", {}, "Your library"),
-    el("p", { class: "muted" }, "Pick a patch on the left, or make a new one."),
+    el("p", { class: "muted" }, "Pick one of your patches, or make a new one."),
     el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"))));
 }
 
@@ -720,12 +801,13 @@ async function saveFromEditor() {
   const ref = state.libraryRef;
   const own = ref && ref.mine;
   const note = state.unsaved.length ? state.unsaved.join("\n")
-    : own ? "Saved again without changes." : ref ? `Based on ${ref.owner}'s '${ref.title}' v${ref.version}.` : `Uploaded ${state.fileName}.`;
+    : own ? "Saved again without changes." : ref ? `Based on ${ref.owner}'s '${ref.title}' v${ref.version}.` : `${state.origin || `Uploaded ${state.fileName}`}.`;
   try {
     const r = await api("/api/library/save", { file: state.current, firmware: state.firmware, note,
       token: own ? ref.token : null, title: own ? null : (ref ? ref.title : state.breakdown.name) });
     state.libraryRef = { token: r.token, mine: true, version: r.version, title: own ? ref.title : (ref ? ref.title : state.breakdown.name), owner: playerName() };
     state.unsaved = [];
+    state.kept = state.current;
     toast(own ? `Saved as version ${r.version}.` : "Saved to your library.");
     render();
   } catch (e) {
@@ -920,6 +1002,10 @@ async function makePatch(ev) {
     if (!text) return toast("Describe the tone you want.", true);
     spec.tone = { request: text };
   }
+  const prev = make.result;
+  const prevG = prev && !prev.translated && prev.tone_id && prev.tone_id === spec.tone.saved && prev.recipe && prev.recipe.guitar;
+  if (prevG && (prevG.profile !== spec.guitar || (spec.pickup && prevG.pickup !== spec.pickup)))
+    spec.compare_guitar = { profile: prevG.profile, pickup: prevG.pickup };
   const go = $("make-go");
   go.disabled = true;
   $("make-wait").hidden = false;
@@ -930,6 +1016,7 @@ async function makePatch(ev) {
     make.result.tone_id = spec.tone.saved || null;
     $("make-out").append($("make-result"));
     renderResult();
+    guitarBanner(make.result.guitar_compare);
   } catch (e) {
     toast(e.message, true);
   } finally {
@@ -980,6 +1067,11 @@ function renderResult() {
     : `${dev} · ${who} · firmware ${r.breakdown.firmware} · ${r.breakdown.tempo} BPM`;
   renderMissing(r.missing);
   renderToneIrs(r.irs);
+  const fixNote = (rep.notes || []).map((n) => /^Quick fix '(.+?)': (.*)$/.exec(n)).find(Boolean);
+  if (fixNote && !r.fix_shown) {
+    r.fix_shown = true;                 // once per result, not on every redraw
+    changesBanner(`Quick fix: ${fixNote[1]}`, fixNote[2] === "nothing needed changing" ? [] : fixNote[2].split("; "), [], false);
+  }
   // Auto pickup: light the position the tone chose on the switch.
   const [pSel, redraw] = r.translated ? [$("tr-to-p"), trans.drawTo] : [$("pickup"), make.drawGuitar];
   if (pSel && redraw && !pSel.value) { pSel.dataset.autoPicked = rep.pickup || ""; redraw(); }
@@ -1041,11 +1133,55 @@ function irPicks(res, emptyText) {
   return out.length ? out : [el("p", { class: "muted small" }, emptyText)];
 }
 
+// "Find more free IRs online" (#39): Claude searches the web in the background; results come in when ready.
+function onlineIrs(request) {
+  const box = el("div", { class: "ir-online" });
+  const show = (r) => {
+    const packs = r.packs || [];
+    box.replaceChildren(
+      el("h3", { class: "ir-side" }, "Found online ", el("span", { class: "muted small" }, "(free, checked by Claude on the maker's page; not hand-checked here)")),
+      ...packs.map((p) => el("div", { class: "ir-pick" },
+        el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, el("b", {}, p.name)), ` by ${p.maker}`,
+        el("span", { class: `lic ${p.license}` }, p.license === "free-to-share" ? "Free, and may be shared" : "Free download"),
+        el("span", { class: `lic match-${p.match}` }, p.match === "exact" ? "this cab" : "closest free match"),
+        el("br"), el("span", { class: "small" }, p.cab),
+        el("div", { class: "muted small" }, [p.why, p.formats, p.signup ? "needs an email sign-up" : "", p.license_note].filter(Boolean).join(" · ")))),
+      packs.length ? "" : el("p", { class: "muted small" }, "Nothing free found for this cab."),
+      r.summary ? el("p", { class: "muted small" }, r.summary) : "",
+      el("p", { class: "muted small" }, "Check the license on the maker's page before you share any IR files."));
+  };
+  const go = el("button", { type: "button", class: "ghost" }, "Find more free IRs online");
+  go.addEventListener("click", async () => {
+    go.disabled = true;
+    box.replaceChildren(el("p", { class: "muted small" }, el("span", { class: "eqbars", "aria-hidden": "true" }, el("i"), el("i"), el("i")),
+      " Searching the web for free IRs of this cab… keep using the site, this takes a minute or two."));
+    try {
+      let r = await api("/api/ir/online", request);
+      for (let i = 0; r.status === "running" && i < 90; i++) {
+        await new Promise((ok) => setTimeout(ok, 4000));
+        r = await api(`/api/ir/online?job=${encodeURIComponent(r.job)}`);
+      }
+      if (r.status === "error") throw new Error(r.error);
+      if (r.status !== "done") throw new Error("The search didn't finish; try again later.");
+      show(r);
+      if (!box.isConnected) toast(`Free IRs found online: ${(r.packs || []).length} for the ${request.gear || "cab"}.`);
+    } catch (e) {
+      box.replaceChildren(el("p", { class: "err small" }, e.message),
+        el("p", { class: "muted small" }, "The packs listed above were checked by hand and don't need the online search."));
+      go.disabled = false;
+      go.textContent = "Try the online search again";
+    }
+  });
+  return [go, box];
+}
+
 function renderToneIrs(res) {
   $("r-irs-card").hidden = !res || !res.words;
   if (!res || !res.words) return;
   $("r-irs-head").textContent = `The tone wants a ${res.words}.` + (res.want.chosen ? ` The recipe names the IR '${res.want.chosen}'.` : "");
-  $("r-irs").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet; the device's own cab model is used."));
+  const w = res.want || {};
+  $("r-irs").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet; the device's own cab model is used."),
+    ...onlineIrs({ gear: w.gear || res.words, family: w.family, group: w.group, size: w.size }));
   $("r-irs-how").textContent = res.how || "";
   // The Zoom can't load IRs: keep the packs out of the way unless the player has an IR loader.
   const zoom = Boolean(make.result && make.result.zoom);
@@ -1067,7 +1203,8 @@ async function irFind(ev) {
   try {
     const res = await api("/api/ir/suggest", { cab: $("irf-cab").value });
     $("irf-head").textContent = `IR packs for a ${res.words}:`;
-    $("irf-list").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet."));
+    $("irf-list").replaceChildren(...irPicks(res, "No IR pack in the list captures this kind of cab yet."),
+      ...onlineIrs({ cab: $("irf-cab").value }));
   } catch (e) {
     toast(e.message, true);
   }
@@ -1099,6 +1236,11 @@ function renderMissing(m) {
     const gname = (id, p) => (id === "reference" ? "a medium passive humbucker" : guitarName(id)) + (p ? `, ${p}` : "");
     $("r-gmove-head").textContent = `Guitar: from ${gname(g.from, g.from_pickup)} to ${gname(g.to, g.to_pickup)}`;
     list("r-gmove", g.notes, "Nothing the patch can't handle: the settings were adjusted (see \"Adjusted for your guitar\").");
+    if (!g.shown) {
+      g.shown = true;                     // once per result, not on every redraw
+      const side = (id, p) => ({ name: id === "reference" ? "a medium passive humbucker" : guitarName(id), pickup: p });
+      guitarBanner({ from: side(g.from, g.from_pickup), to: side(g.to, g.to_pickup), changes: g.changes, why: g.notes });
+    }
   }
 }
 
@@ -1128,7 +1270,9 @@ async function transFile(file) {
       $("tr-src-dev").dispatchEvent(new Event("change"));
     }
     if (/\.prst$/i.test(file.name)) {
-      setTransSource({ prst: toBase64(await file.arrayBuffer()) }, `${file.name} (Ampero, firmware ${state.firmware})`);
+      const b64 = toBase64(await file.arrayBuffer());
+      await api("/api/describe", { file: b64, firmware: state.firmware });   // a broken file is caught now, not at Translate
+      setTransSource({ prst: b64 }, `${file.name} (Ampero, firmware ${state.firmware})`);
     } else if (/\.pgp$/i.test(file.name)) {
       setTransSource({ pgp: toBase64(await file.arrayBuffer()) }, `${file.name} (POD Go)`);
     } else if (/\.hlx$/i.test(file.name)) {
@@ -1267,8 +1411,12 @@ function transDeviceChanged() {
 async function translatePatch(ev) {
   ev.preventDefault();
   if (!trans.source) return toast("Choose a patch first.", true);
+  const sameGuitar = !$("tr-to-g").value || ($("tr-to-g").value === $("tr-from-g").value && $("tr-to-p").value === $("tr-from-p").value);
+  if ($("tr-src-dev").value === $("tr-device").value && sameGuitar && !$("tr-fix").value.trim())
+    return toast("That's the same device and the same guitar, so there's nothing to translate: pick another device under 2, a guitar under 'Play it on', or type a quick fix.", true);
   const go = $("tr-go");
   go.disabled = true;
+  go.textContent = "Translating…";
   try {
     const r = await api("/api/translate", { source: trans.source, device: $("tr-device").value, firmware: state.firmware,
       zoom_out: $("tr-device").value.startsWith("zoom") ? $("tr-zoom-out").value : null,
@@ -1282,6 +1430,7 @@ async function translatePatch(ev) {
     toast(e.message, true);
   } finally {
     go.disabled = false;
+    go.textContent = "Translate";
   }
 }
 
@@ -1412,6 +1561,7 @@ async function init() {
   $("firmware").addEventListener("change", changeFirmware);
   $("name").addEventListener("change", () => edit({ name: $("name").value }));
   $("tempo").addEventListener("change", () => {
+    if ($("tempo").value.trim() === "") return render();   // cleared the box: keep the tempo it had
     const v = Number($("tempo").value);
     if (!Number.isFinite(v) || v < 40 || v > 250) { toast("Tempo must be 40–250 BPM.", true); return render(); }
     edit({ bpm: v });
@@ -1419,7 +1569,8 @@ async function init() {
   $("fix-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const text = $("fix").value.trim();
-    if (text) edit({ fix: text }, `fix: ${text}`).then((ok) => { if (ok) $("fix").value = ""; });
+    if (!text) { toast("Type what sounds wrong first, e.g. \"a bit harsh\", or click one of the suggestions.", true); $("fix").focus(); return; }
+    edit({ fix: text }, `fix: ${text}`, `Quick fix: ${text}`).then((ok) => { if (ok) $("fix").value = ""; });
   });
   $("undo").addEventListener("click", () => {
     const prev = state.history.pop();
@@ -1432,7 +1583,7 @@ async function init() {
     render();
   });
   $("reset").addEventListener("click", async () => {
-    if (!confirm("Throw away all changes and go back to the uploaded file?")) return;
+    if (!confirm("Throw away all your changes and go back to the patch as it was when you opened it? (Undo can still bring them back.)")) return;
     state.history.push({ file: state.current, breakdown: state.breakdown });
     state.current = state.original;
     state.breakdown = await api("/api/describe", { file: state.original, firmware: state.firmware });
@@ -1556,6 +1707,8 @@ async function init() {
   $("lib-filter").addEventListener("input", () => { clearTimeout(filterTimer); filterTimer = setTimeout(loadLibrary, 250); });
   renderStart();
   window.addEventListener("hashchange", route);
+  // Reloading or closing the tab mid-edit would lose the changes without a word: let the browser ask.
+  window.addEventListener("beforeunload", (ev) => { if (editsAtRisk()) { ev.preventDefault(); ev.returnValue = ""; } });
   route();
 }
 

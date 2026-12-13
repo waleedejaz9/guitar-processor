@@ -1,0 +1,189 @@
+{
+ "recipe_version": 1,
+ "name": "Mayer Overdrive Solo",
+ "description": "A John Mayer-style overdriven solo tone for a maple-neck Strat: a Tube Screamer at low gain pushing a big Fender Vibro-King-style clean amp just into breakup, into an open 2x12. Warm, vocal and touch-sensitive, with the low end trimmed in three places so the low E stays tight and never booms. Spring reverb and a soft delay behind it.",
+ "intent": {
+  "styles": [
+   "blues",
+   "pop",
+   "blues rock"
+  ],
+  "role": "lead",
+  "references": [
+   {
+    "artist": "John Mayer",
+    "aspect": "his signature overdriven Strat solo tone: Tube Screamer into a big clean amp"
+   }
+  ],
+  "dynamics": "Pick lightly and it's almost clean; dig in and it growls. Roll the guitar volume to 7 for a clean-ish rhythm, back to 10 for the solo."
+ },
+ "guitar": {
+  "profile": "strat-mex-pickups",
+  "pickup": "neck"
+ },
+ "tempo": {
+  "bpm": 120,
+  "source": "default"
+ },
+ "output": {
+  "level": 72
+ },
+ "chain": [
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {
+    "family": "keeley-compressor"
+   },
+   "settings": {
+    "sustain": 25,
+    "attack": 65,
+    "level": 55
+   },
+   "why": "Just a little: evens out the bends and adds sustain, with a slow attack so the pick still snaps."
+  },
+  {
+   "id": "drive",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {
+    "gear": "Ibanez TS-808 Tube Screamer",
+    "family": "tube-screamer",
+    "gain": 1,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "settings": {
+    "gain": 30,
+    "tone": 45,
+    "level": 75
+   },
+   "why": "The heart of the sound: a Tube Screamer with gain low and level high. Its mid hump gives the vocal 'cry', and it cuts lows before the amp, which is the first thing that stops the low E booming."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "gear": "Fender Brownface Vibro-King",
+    "family": "fender-brownface",
+    "group": "clean-american",
+    "gain": 0,
+    "voicing": [
+     "warm",
+     "headroom"
+    ]
+   },
+   "settings": {
+    "gain": 60,
+    "bass": 28,
+    "mid": 62,
+    "treble": 50,
+    "master": 62
+   },
+   "why": "A big Fender clean (Vibro-King style) turned up to the edge, so the drive pushes it into a warm, open breakup. Bass at 28 (a Fender's bass knob is strong), mids up for the vocal tone; the maple neck supplies the sparkle."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {
+    "family": "two-rock",
+    "group": "cab-boutique",
+    "size": "2x12"
+   },
+   "settings": {
+    "mic": "dynamic",
+    "mic_position": "cap-edge",
+    "low_cut_hz": 110,
+    "high_cut_hz": 6500
+   },
+   "why": "An open boutique 2x12 for the 3D 'amp in a room' feel. The low cut at 110 Hz is the second step against boom; the high cut keeps the maple-neck sparkle from turning harsh."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 125,
+      "gain_db": -3
+     },
+     {
+      "freq_hz": 250,
+      "gain_db": -1
+     },
+     {
+      "freq_hz": 800,
+      "gain_db": 2
+     },
+     {
+      "freq_hz": 3200,
+      "gain_db": -1.5
+     }
+    ]
+   },
+   "why": "The third step against boom: 3 dB less at 125 Hz, where the low E thumps through the neck pickup. Mids up at 800 Hz so the notes sing; a little less at 3.2 kHz so bends never get spiky."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {
+    "family": "analog"
+   },
+   "settings": {
+    "time_ms": 380,
+    "feedback": 20,
+    "mix": 14,
+    "trails": true
+   },
+   "why": "A dark, quiet analog delay: it thickens held notes without being heard as echoes."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {
+    "family": "spring"
+   },
+   "settings": {
+    "decay": 35,
+    "mix": 20,
+    "tone": 45,
+    "trails": true
+   },
+   "why": "Fender spring reverb, the classic Strat-into-Fender sound."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-drive",
+   "label": "Drive",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "drive",
+     "toggle": true
+    }
+   ]
+  },
+  {
+   "id": "exp-delay",
+   "label": "Delay swell",
+   "input": "pedal",
+   "actions": [
+    {
+     "block": "delay",
+     "setting": "mix",
+     "from": 8,
+     "to": 30
+    }
+   ]
+  }
+ ],
+ "notes": "Neck pickup for the warm, singing solos; position 4 (neck + middle) for the glassy, quacky version. Loads with the drive on: press CTRL to turn it off for the clean, bluesy rhythm sound (the amp is just at the edge). If the low E still sounds big through your speaker, raise the cab's low cut to 130 Hz before touching anything else. Light strings and a thick pick suit this sound."
+}

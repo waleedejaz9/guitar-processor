@@ -123,10 +123,13 @@ def _block_settings(b: dict, model: dict, kind: str, tempo: float, notes: list[s
                 if isinstance(g, (int, float)) and abs(g) >= 0.1:
                     bands.append({"freq_hz": f, "gain_db": round(float(g), 1)})
         else:
+            shelves = "LowShelfHighShelf" in model["id"]
             for s in ("Low", "Mid", "High"):
                 g, f = b.get(f"{s}Gain"), b.get(f"{s}Freq")
                 if isinstance(g, (int, float)) and isinstance(f, (int, float)) and abs(g) >= 0.1:
                     band = {"freq_hz": round(float(f), 1), "gain_db": round(float(g), 1)}
+                    if shelves and s != "Mid":
+                        band["shape"] = f"{s.lower()}-shelf"
                     if isinstance(b.get(f"{s}Q"), (int, float)):
                         band["q"] = round(float(b[f"{s}Q"]), 2)
                     bands.append(band)

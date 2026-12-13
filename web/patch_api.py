@@ -30,6 +30,17 @@ from prst import (CURVES, FIRMWARES, IDS, NAME_MAX, OLDER_FORMATS, SLOT_NAMES, P
                   identify, load_catalog)
 from retempo import SYNC_FOR, retempo_patch  # noqa: E402
 from tempo import check_bpm, delay_ms, nearest_division  # noqa: E402
+
+def _bpm_number(v) -> float:
+    """The tempo as a number, with a plain message for text like 'abc' (not Python's own)."""
+    try:
+        bpm = float(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"the tempo must be a number of beats per minute (40-250), not {str(v)[:20]!r}") from None
+    if bpm != bpm:                       # NaN
+        raise ValueError("the tempo must be a number of beats per minute (40-250)")
+    return bpm
+
 from validate import TAXONOMY  # noqa: E402
 from write import _opts, default_value, number_index  # noqa: E402
 
@@ -78,10 +89,16 @@ def _firmware(firmware: str) -> str:
 def _decode(data: bytes) -> Patch:
     if len(data) > MAX_FILE:
         raise ValueError("file is too big to be an Ampero patch")
+    if not data:
+        raise ValueError("that file is empty (0 bytes): download or export the patch again")
     try:
         return Patch.decode(data)
     except Exception as e:  # struct.error, bad names, short files...
-        raise ValueError(f"not a readable Ampero .prst file ({e})") from None
+        why = str(e)
+        if "shorter" in why or isinstance(e, (EOFError, IndexError)) or "unpack" in why:
+            raise ValueError("that .prst file is cut short (maybe a download or copy didn't finish): "
+                             "get the patch again from Ampero Editor or the person who sent it") from None
+        raise ValueError("that file isn't an Ampero patch (.prst): export the patch from Ampero Editor and open that file") from None
 
 
 # --- knobs --------------------------------------------------------------------
@@ -267,6 +284,8 @@ def describe(data: bytes, firmware: str = "4.0") -> dict:
                                "note": "Set the mic and cut knobs on the Ampero itself; the site keeps them as they are."}]
             elif m.knobs_fit:
                 b["knobs"] = _knobs(slot_name, s, m.model, tempo)
+                for k in b["knobs"]:
+                    k["pedal"] = pedal_knob(m.model, k["index"])
             else:
                 b["fit_warning"] = ("The stored knob count doesn't match this model, so the number may be "
                                     "mapped wrong; knobs are shown raw and can't be edited.")
@@ -374,7 +393,7 @@ def apply(data: bytes, edits: dict, firmware: str = "4.0") -> tuple[bytes, list[
     if "name" in edits:
         name = str(edits["name"]).strip()
         if not name or len(name) > NAME_MAX or not re.fullmatch(r"[ -~]+", name):
-            raise ValueError(f"name must be 1-{NAME_MAX} plain characters (letters, digits, punctuation)")
+            raise ValueError(f"the patch name can have 1-{NAME_MAX} characters: English letters, numbers, spaces and simple symbols (the unit's screen can't show accents, emoji or other alphabets)")
         if name != p.name:
             changes.append(f"name '{p.name}' -> '{name}'")
             p.name = name
@@ -438,19 +457,101 @@ def apply(data: bytes, edits: dict, firmware: str = "4.0") -> tuple[bytes, list[
                     changes.append(f"{slot_name} {names[k]}: {show(old, sc)} -> {show(stored, sc)}")
                     if old and not stored:
                         changes += _unsync(slot_name, s, names, m.model, names[k], tempo, e["knobs"])
+    if edits.get("controls") is not None:
+        changes += _set_controls(p, edits["controls"], catalog, ids, version)
     data = p.encode()
 
     if edits.get("bpm") is not None:
-        bpm = float(edits["bpm"])
+        bpm = _bpm_number(edits["bpm"])
         check_bpm(bpm)
         if round(bpm) != tempo:
             data, ch = retempo_patch(data, bpm, None, firmware)
             changes += ch
     if edits.get("fix"):
-        data, ch, hand, _ = fix_patch(data, str(edits["fix"]), firmware)
+        try:
+            data, ch, hand, _ = fix_patch(data, str(edits["fix"]), firmware)
+        except ValueError as e:
+            if "no quick fix matches" not in str(e):
+                raise
+            raise ValueError(f"The quick fix doesn't understand '{edits['fix']}'. It knows: harsh, fizzy, too dark, boomy, "
+                             "muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, "
+                             "too quiet (add 'a bit' or 'very').") from None
         changes += [f"fix: {c}" for c in ch]
         by_hand += hand
     return data, changes, by_hand
+
+
+def pedal_knob(model: dict, k: int) -> bool:
+    """A knob the expression pedal can sweep: a plain 0-100 knob (the only range whose pedal
+    values are known to be stored as-is)."""
+    rng = (model["params"][k].get("range") or "").replace(" ", "")
+    return bool(re.fullmatch(r"0[~-]100", rng))
+
+
+def _set_controls(p: Patch, c: dict, catalog, ids, version) -> list[str]:
+    """This patch's own footswitch and pedal jobs (the Ampero keeps them per patch):
+    {"ctrl": ["FX1", ...]                     blocks the CTRL footswitch switches on/off,
+     "exp": [{"pedal": 1|2, "slot", "knob", "min", "max", "curve"}, ...]   up to 4 per pedal,
+     "volume": {"min", "max", "curve"}}       the built-in pedal while it's a volume pedal.
+    Each key is optional; a given key replaces that part completely."""
+    if not isinstance(c, dict):
+        raise ValueError("controls must be an object")
+    changes: list[str] = []
+    if "ctrl" in c:
+        want = c["ctrl"] or []
+        if not isinstance(want, list) or any(x not in SLOT_NAMES for x in want):
+            raise ValueError("controls.ctrl must list slots: " + ", ".join(SLOT_NAMES))
+        new = [1 if n in want else 0 for n in SLOT_NAMES]
+        if new != list(p.ctrl_targets):
+            p.ctrl_targets = new
+            changes.append("CTRL switches " + (", ".join(n for n in SLOT_NAMES if n in want) or "nothing")
+                           + " (this patch only)")
+    if "exp" in c:
+        targets = c["exp"] or []
+        if not isinstance(targets, list):
+            raise ValueError("controls.exp must be a list")
+        recs = [[0] * 7 for _ in range(8)]
+        count = {1: 0, 2: 0}
+        lines = []
+        for t in targets:
+            if not isinstance(t, dict):
+                raise ValueError("each pedal target must be an object")
+            pedal, slot = int(t.get("pedal", 1)), t.get("slot")
+            if pedal not in (1, 2) or slot not in SLOT_NAMES:
+                raise ValueError("a pedal target needs pedal 1 or 2 and a slot")
+            if count[pedal] == 4:
+                raise ValueError(f"EXP {pedal} can move at most 4 knobs")
+            i = SLOT_NAMES.index(slot)
+            m = identify(slot, p.slots[i], catalog, ids, version)
+            if m.model is None or slot == "CAB" or not m.knobs_fit:
+                raise ValueError(f"{slot}: the pedal can't be pointed at this block from here")
+            k = int(t.get("knob", -1))
+            if not 0 <= k < len(m.model["params"]) or not pedal_knob(m.model, k):
+                raise ValueError(f"{slot} {m.model['name']}: pick a 0-100 knob for the pedal")
+            lo, hi = (max(0, min(100, int(round(float(t.get(x, d)))))) for x, d in (("min", 0), ("max", 100)))
+            curve = t.get("curve", "line")
+            if curve not in CURVES:
+                raise ValueError("curve must be " + ", ".join(CURVES))
+            recs[(pedal - 1) * 4 + count[pedal]] = [i + 1, p.slots[i].model, 0, k, lo, hi, CURVES.index(curve)]
+            count[pedal] += 1
+            lines.append(f"EXP {pedal} moves {slot} {m.model['name']} {m.model['params'][k]['name']} "
+                         f"(heel {lo}, toe {hi}" + (", reversed" if lo > hi else "") + ("" if curve == "line" else f", {curve} curve") + ")")
+        old = [[e.module, e.model, e.reserved, e.param, e.min, e.max, e.curve] if e.module else [0] * 7 for e in p.exp]
+        if recs != old:
+            for e, r in zip(p.exp, recs):
+                e.module, e.model, e.reserved, e.param, e.min, e.max, e.curve = r
+            changes += lines or ["pedal targets cleared"]
+    if "volume" in c:
+        v = c["volume"] or {}
+        lo, hi = (max(0, min(100, int(round(float(v.get(x, d)))))) for x, d in (("min", 0), ("max", 100)))
+        curve = v.get("curve", "line")
+        if curve not in CURVES:
+            raise ValueError("curve must be " + ", ".join(CURVES))
+        new = (lo, hi, CURVES.index(curve))
+        if new != tuple(p.vol_range):
+            p.vol_range = new
+            changes.append(f"volume pedal range: heel {lo}, toe {hi}" + ("" if curve == "line" else f", {curve} curve"))
+    return changes
 
 
 def _unsync(slot_name, s, names, model, sync_name, tempo, edited) -> list[str]:

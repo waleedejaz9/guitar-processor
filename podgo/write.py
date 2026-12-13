@@ -33,7 +33,7 @@ for d in ("recipe", "guitars", "ampero"):
 sys.path.insert(0, str(ROOT))
 from profile import adapt  # noqa: E402
 from validate import SCHEMA, TAXONOMY, delay_ms, schema_errors, tone_checks  # noqa: E402
-from write import merge_eqs, score  # noqa: E402  (ampero/write.py: device-neutral parts)
+from write import graphic_gains, merge_eqs, score  # noqa: E402  (ampero/write.py: device-neutral parts)
 
 from podgo import pgp  # noqa: E402
 from zoom.write import fit_name  # noqa: E402
@@ -287,12 +287,8 @@ def eq_bands(bands: list[dict], model: dict, values: dict) -> list[str]:
     notes = []
     params = params_of(model)
     if "1kHz" in params:                                       # 10 Band Graphic
-        gains: dict[str, float] = {}
-        for b in bands:
-            n, f = min(GRAPHIC_BANDS, key=lambda x: abs(math.log(x[1] / b["freq_hz"])))
-            gains[n] = gains.get(n, 0) + b["gain_db"]
-            if abs(math.log2(f / b["freq_hz"])) > 0.35:
-                notes.append(f"{b['freq_hz']:g} Hz {b['gain_db']:+g} dB went to the {n.replace('p', '.')} band")
+        gains, eq_notes = graphic_gains(bands, GRAPHIC_BANDS)
+        notes += [n.replace("p", ".") if "went to" in n else n for n in eq_notes]
         for n, g in gains.items():
             p = params[n]
             values[n] = round(_clamp(g, p["min"], p["max"]), 1)

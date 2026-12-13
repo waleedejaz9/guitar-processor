@@ -95,6 +95,55 @@ def test_decoded_pedal_dump_translates():
     assert status == 200 and r["file"] and r["missing"]["rows"], r
 
 
+def test_ampero_keeps_a_choruss_knobs():
+    # A friend's G1X On chorus with depth, rate, tone, mix and level: Liquid C (same family, but only a
+    # mode button) would throw them all away; a chorus with Depth/Rate/Tone keeps most of them.
+    patch = {"name": "Friend", "device": "g1xon", "effects": [
+        {"model": "StereoCho", "on": True, "values": {"Depth": 91, "Rate": 33, "Mix": 60, "Tone": 5, "Level": 133}}]}
+    status, r = handle_api("/api/translate", {"source": {"zoom": patch}, "device": "ampero"})
+    assert status == 200, r
+    chorus = next(d for d in r["dial"] if d["on"] and d["type"] == "chorus")
+    knobs = {k["name"]: k["display"] for k in chorus["knobs"]}
+    assert chorus["model"] != "Liquid C" and knobs.get("Depth") == "91", chorus
+
+
+def test_shelves_spread_over_graphic_bands_and_drive_treble_kept():
+    # A friend's Line 6 preset (as .hlx): Tube Drive with treble, and a -12 dB high shelf at 4.2 kHz.
+    # The shelf must pull down every graphic band above it, not just the nearest; Treble must be set.
+    hlx = {"data": {"meta": {"name": "Shelf"}, "tone": {"dsp0": {
+        "block0": {"@model": "HD2_DM4TubeDrive", "@position": 0, "@path": 0, "@enabled": True,
+                   "Drive": 0.76, "Bass": 0.59, "Mid": 0.5, "Treble": 0.46, "Output": 0.84},
+        "block1": {"@model": "HD2_EQLowShelfHighShelfStereo", "@position": 1, "@path": 0, "@enabled": True,
+                   "LowFreq": 248.0, "LowGain": 4.0, "HighFreq": 4200.0, "HighGain": -12.0, "Level": 0.0}}}}}
+    src = {"hlx": base64.b64encode(json.dumps(hlx).encode()).decode()}
+    for device in ("ampero", "zoom-g1x-on"):          # graphic EQs (the POD Go uses its Parametric)
+        status, r = handle_api("/api/translate", {"source": src, "device": device})
+        assert status == 200, (device, r)
+        eq = next(d for d in r["dial"] if d["type"] in ("graphic-eq", "parametric-eq"))
+        gains = {k["name"]: k["value"] for k in eq["knobs"]}
+        hi = [v for n, v in gains.items() if (W._freq(n) or 0) >= 6000]          # every band above the shelf
+        assert hi and all(v <= -10 for v in hi), (device, gains)
+    status, r = handle_api("/api/translate", {"source": src, "device": "ampero"})
+    drive = next(d for d in r["dial"] if d["type"] == "overdrive")
+    assert {k["name"]: k["value"] for k in drive["knobs"]}.get("Treble") == 46, drive
+
+
+def test_before_picture_is_the_original_patch():
+    # The "before" of a translation is the source patch as its own device shows it: every block
+    # (a POD Go's volume pedal, wah and FX loop too), with its knobs; carried-over blocks name their part.
+    import make_api
+    pg = make_api.make({"device": "podgo", "firmware": "4.0", "tone": {"saved": "library/friends/chaye-solo"},
+                        "guitar": "squier-tele-affinity"})
+    status, r = handle_api("/api/translate", {"source": {"pgp": pg["pgp"]}, "device": "ampero"})
+    assert status == 200, r
+    before = r["source_dial"]
+    assert [b["model"] for b in before] == [b["model"] for b in pg["dial"]], before
+    parts = {b["model"]: b.get("part") for b in before}
+    assert parts["Volume"] is None and parts["Line 6 Litigator"] == "amp" and parts["Valve Driver"] == "overdrive", parts
+    rows = {x["part"] for x in r["missing"]["rows"]}
+    assert {b["part"] for b in before if b.get("part")} <= rows
+
+
 def test_compare_levels():
     tsr = {"model": "Green Drive", "based_on": "Ibanez TS-808 Tube Screamer", "tags": {"type": "overdrive", "family": "tube-screamer"}}
     assert tr.compare(tsr, {"model": "T Scream", "based_on": "Ibanez TS808 Tube Screamer", "tags": {}}) != "lost"

@@ -1,0 +1,86 @@
+{
+ "recipe_version": 1,
+ "name": "Chaye Solo",
+ "description": "A friend's Line 6 Firehawk lead, reworked: a light compressor and a tube-driver boost into a smooth Dumble-style lead amp, a gentle top-end roll-off instead of a hard cut, and a quarter-note delay and plate kept behind the solo. Juicy and singing, with clean note separation and no fizz on held notes.",
+ "intent": {
+  "styles": ["friend's patch", "rock", "instrumental"],
+  "role": "lead",
+  "dynamics": "Sings and sustains when you dig in; lighter picking cleans up enough to hear every note of a fast run."
+ },
+ "guitar": {"profile": "squier-affinity-strat-jr-hss", "pickup": "bridge"},
+ "tempo": {"bpm": 63.8, "source": "user"},
+ "output": {"level": 70},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {"threshold": 30},
+   "why": "Quiet between phrases; low enough that the tails of held notes fade naturally."
+  },
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {"family": "studio-compressor"},
+   "settings": {"sustain": 30, "attack": 60, "level": 55},
+   "why": "Moved before the drive (it was after the amp on the Firehawk, squeezing the distortion). Light, with a slow attack: evens out the notes and adds sustain while the pick attack still comes through."
+  },
+  {
+   "id": "overdrive",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"gear": "Chandler Tube Driver", "family": "tube-driver", "gain": 1, "voicing": ["warm"]},
+   "settings": {"gain": 28, "bass": 48, "mid": 55, "treble": 46, "level": 70},
+   "why": "Still the Firehawk's tube-driver pedal, but used as a boost (gain 76 -> 28): it pushes the amp into sustain instead of stacking a second layer of fuzz on top. That stacking was the clipping sound on long notes."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "Dumble Overdrive Special", "family": "dumble", "group": "smooth-boutique", "gain": 2, "voicing": ["smooth", "mid-forward"]},
+   "settings": {"gain": 68, "bass": 44, "mid": 70, "treble": 52, "presence": 42, "master": 58},
+   "why": "The Firehawk's 'Boutique #1' was a smooth boutique lead amp; a Dumble-style overdrive is that sound done right. Gain at 68 instead of 100 keeps the notes defined; mids forward so the lead sits on top of a mix."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"group": "cab-boutique", "size": "2x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 95, "high_cut_hz": 6500},
+   "why": "An open, warm 2x12. The low cut keeps the lows tight; the high cut at 6.5 kHz takes off fizz without making it dull."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 250, "gain_db": -1.5},
+    {"freq_hz": 800, "gain_db": 2},
+    {"freq_hz": 3200, "gain_db": -1.5},
+    {"freq_hz": 6000, "gain_db": -4, "shape": "high-shelf"}
+   ]},
+   "why": "Replaces the Firehawk's -12.8 dB shelf at 4.2 kHz (which made it boxy): less mud at 250 Hz, a vocal mid push at 800 Hz, a little less harshness at 3.2 kHz, and a gentle roll-off above 6 kHz."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {"family": "digital"},
+   "settings": {"division": "1/4", "sync": true, "feedback": 30, "mix": 20, "high_damp": 45, "trails": true},
+   "why": "The Firehawk's quarter-note delay at the song's 63.8 BPM, a little lower in the mix and with darker repeats so they sit behind the notes instead of on top."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {"family": "plate"},
+   "settings": {"decay": 58, "mix": 24, "pre_delay_ms": 30, "high_damp": 45, "trails": true},
+   "why": "Plate kept, but mix 51 -> 24 and a shorter decay: space around the solo without washing it out. The pre-delay keeps each note's attack clear."
+  }
+ ],
+ "controls": [
+  {"id": "fs-drive", "label": "Drive", "input": "switch", "actions": [{"block": "overdrive", "toggle": true}]}
+ ],
+ "notes": "Reworked from a friend's Line 6 Firehawk patch (photos of the app, 13 Dec 2026); the original reading is in patches/friends/firehawk-chaye-solo.hlx. Changes: compressor moved before the drive, drive gain 76 -> 28 and amp gain 100 -> 68 (the stacked gain was what clipped on held notes), Boutique #1 -> a Dumble-style amp, the -12.8 dB top cut -> a gentle roll-off, reverb mix 51 -> 24. Delay stays a quarter note at 63.8 BPM. CTRL switches the drive."
+}

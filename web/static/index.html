@@ -94,7 +94,7 @@
             <input id="make-bpm" type="number" min="40" max="250" placeholder="120">
           </label>
           <label class="field">Adjust
-            <input id="make-fix" placeholder="e.g. a bit darker" autocomplete="off">
+            <input id="make-fix" placeholder="e.g. a bit harsh, too dark" autocomplete="off">
           </label>
         </div>
         <button type="submit" id="make-go" class="primary wide">Make patch</button>
@@ -281,7 +281,7 @@
             <input id="tr-fix" placeholder="e.g. a bit harsh and too much reverb" autocomplete="off">
           </label>
         </div>
-        <p class="muted small">Understands: harsh, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, too quiet. Add "a bit" for smaller moves, "very" for bigger. Change it and press Translate again to try another tweak; the original file is never changed.</p>
+        <p class="muted small">Understands: harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, noisy, squashed, too loud, too quiet. Add "a bit" for smaller moves, "very" for bigger. Change it and press Translate again to try another tweak; the original file is never changed.</p>
         <p class="muted small">The tone is read back into a device-neutral recipe, then built from the other device's closest models.</p>
         <button type="submit" id="tr-go" class="primary wide" disabled>Translate</button>
       </form>
@@ -372,6 +372,11 @@
       <article class="card">
         <h2>Footswitch and pedal</h2>
         <ul id="controls" class="plain"></ul>
+        <div id="ctl-edit" class="ctl-edit"></div>
+        <details id="rig" class="ctl-rig" hidden>
+          <summary>My footswitch setup (external switches, GLOBAL settings)</summary>
+          <div id="rig-body"></div>
+        </details>
         <p id="controls-note" class="muted small"></p>
       </article>
       <article class="card">
@@ -483,10 +488,12 @@
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<aside id="changes" class="changes" aria-live="polite" aria-label="What the last quick fix changed"></aside>
 <script src="/art.js"></script>
 <script src="/zoom-midi.js"></script>
 <script src="/midi-probe.js"></script>
 <script src="/pictures.js"></script>
+<script src="/controls.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

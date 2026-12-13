@@ -1,0 +1,182 @@
+{
+ "recipe_version": 1,
+ "name": "Tender Surrender",
+ "description": "A friend's Line 6 Firehawk patch for Steve Vai's 'Tender Surrender': a Mesa Dual Rectifier at low gain with a full low end, scooped 900 Hz, delay and plate. Read from photos of the app.",
+ "chain": [
+  {
+   "id": "amp",
+   "type": "amp",
+   "enabled": true,
+   "importance": "core",
+   "match": {
+    "family": "mesa-rectifier",
+    "group": "high-gain-modern",
+    "gain": 4,
+    "voicing": [
+     "thick",
+     "scooped",
+     "aggressive"
+    ],
+    "gear": "MESA/Boogie Dual Rectifier"
+   },
+   "why": "Firehawk '2001 Treadplate Dual' (Mesa Dual Rectifier) at low drive, bass and mids high, presence up.",
+   "settings": {
+    "gain": 24.0,
+    "bass": 84.0,
+    "mid": 84.0,
+    "treble": 53.0,
+    "presence": 91.0,
+    "level": 74.0,
+    "master": 80.0
+   }
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "enabled": true,
+   "importance": "core",
+   "match": {
+    "family": "mesa-rectifier",
+    "group": "cab-high-gain",
+    "size": "4x12",
+    "gear": "4x12\" MESA/Boogie 4FB V30"
+   },
+   "why": "Mesa 4x12 with V30s, the Rectifier's own cab.",
+   "settings": {
+    "low_cut_hz": 80,
+    "high_cut_hz": 8000,
+    "level": 50.0
+   }
+  },
+  {
+   "id": "parametric-eq",
+   "type": "parametric-eq",
+   "enabled": true,
+   "importance": "optional",
+   "match": {
+    "family": "shelf-eq"
+   },
+   "why": "Firehawk 4-band EQ: low shelf +4 dB at 248 Hz, high shelf -3.1 dB at 4.9 kHz.",
+   "settings": {
+    "level": 50.0,
+    "bands": [
+     {
+      "freq_hz": 248.0,
+      "gain_db": 4.0,
+      "shape": "low-shelf"
+     },
+     {
+      "freq_hz": 4900.0,
+      "gain_db": -3.1,
+      "shape": "high-shelf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "parametric-eq-2",
+   "type": "parametric-eq",
+   "enabled": true,
+   "importance": "optional",
+   "match": {
+    "family": "parametric-eq"
+   },
+   "why": "Firehawk 4-band EQ: -7.5 dB at 923 Hz scoops the honk, +3.1 dB at 3 kHz for clarity.",
+   "settings": {
+    "level": 50.0,
+    "bands": [
+     {
+      "freq_hz": 923.0,
+      "gain_db": -7.5,
+      "q": 0.7
+     },
+     {
+      "freq_hz": 3000.0,
+      "gain_db": 3.1,
+      "q": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "enabled": true,
+   "importance": "supporting",
+   "match": {
+    "family": "digital"
+   },
+   "why": "Delay was on; its settings weren't in the photos, so these are the Chaye Solo delay's.",
+   "settings": {
+    "feedback": 39.0,
+    "high_damp": 50.0,
+    "mix": 28.0,
+    "level": 50.0,
+    "division": "1/4",
+    "sync": true
+   }
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "enabled": true,
+   "importance": "supporting",
+   "match": {
+    "family": "plate"
+   },
+   "why": "Reverb was on; its settings weren't in the photos, so these are the Chaye Solo plate's.",
+   "settings": {
+    "decay": 76.0,
+    "mix": 51.0,
+    "level": 50.0,
+    "high_damp": 49.2,
+    "pre_delay_ms": 100
+   }
+  }
+ ],
+ "tempo": {
+  "bpm": 63.8,
+  "source": "user"
+ },
+ "controls": [
+  {
+   "id": "fs3",
+   "label": "Delay",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "delay",
+     "toggle": true
+    }
+   ]
+  },
+  {
+   "id": "fs5",
+   "label": "Reverb",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "reverb",
+     "toggle": true
+    }
+   ]
+  }
+ ],
+ "intent": {
+  "styles": [
+   "friend's patch",
+   "instrumental",
+   "rock"
+  ],
+  "role": "lead",
+  "references": [
+   {
+    "artist": "Steve Vai",
+    "song": "Tender Surrender",
+    "aspect": "warm, vocal lead on a low-gain high-gain amp"
+   }
+  ],
+  "dynamics": "Cleans up with a light touch, sings when dug in."
+ },
+ "notes": "From a friend's Line 6 Firehawk (photos of the app, 13 Dec 2026). Only the amp and EQ pages were photographed; the delay and reverb settings are borrowed from his Chaye Solo patch. The Firehawk patch also had a drive (FS2) and a compressor (FS1), both off and not shown."
+}

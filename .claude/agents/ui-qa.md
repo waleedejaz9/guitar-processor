@@ -37,6 +37,30 @@ manual?
 5. IRs and Library.
 6. Themes light, dark, stage and tweed (the `theme` argument), and a phone width of 420.
 
+## Edge cases to try every run
+
+Try each through the real UI (and the API with `curl` where the UI can't reach it), and say
+what the player sees: a clear message is a pass, a blank area, a stuck spinner, a page error or
+a raw traceback is a fail.
+
+- Files: an empty file, a .txt renamed to .prst, a truncated .prst (first 100 bytes), a .prst
+  from an older firmware (ampero/samples), a 5 MB file, a .pgp and .hlx dropped on the Ampero
+  editor, the same file opened twice, a file name with spaces and non-English letters.
+- Inputs: empty and 300-character patch names, names with emoji or Urdu/Hindi letters, tempo 0,
+  29, 301, "abc" and blank, quick fix with nonsense text, "very very" and an empty box.
+- Flows: Make with no tone picked; Make, then change guitar and pickup and Make again (the
+  "Changed for your guitar" banner must match the move); Translate with no source; Translate to
+  the same device and guitar; Undo past the first change; Back to original; reload mid-flow; the
+  browser Back button between views; double-click on Make and Download.
+- Footswitch and pedal editor (Ampero): CTRL with nothing picked, 4 pedal targets then a 5th,
+  heel above toe, a block swapped after it was a pedal target, the rig set to "EXP" jack.
+- Library: save, new version, share link, copy, rate, delete, an unknown share token in the URL.
+- IRs: no cab in the tone, a cab no pack covers, the "find more online" button with and
+  without a Claude key (it must explain, not fail silently).
+- Layout under stress: phone width 360 and 420, 200% zoom (width 640), very long model and tone
+  names, 9 blocks with every knob, many banners at once, light/dark/stage/tweed themes.
+- Keyboard only: tab through Make and the editor; every control reachable, focus visible.
+
 ## What to look for
 
 - Practicality: steps that could be skipped, defaults that are wrong for most players, jargon

@@ -559,7 +559,8 @@ function miniPedal(b, extra = "") {
   const fam = Art.family(b.type, b.model || "");
   const card = el("div", { class: `pedal-card${fam === "amp" || fam === "cab" ? " wide" : ""}${b.on === false ? " off" : ""}${extra}`,
                            "data-part": b.part || "", title: [b.model, b.based_on].filter(Boolean).join(": ") });
-  card.append(Art.el(Art.block({ type: b.type, model: b.model, based_on: b.based_on, knobs: b.knobs }, { on: b.on !== false, flag: b.flag })),
+  card.append(Art.el(Art.block({ type: b.type, role: b.role, category: b.category, model: b.model, based_on: b.based_on, knobs: b.knobs },
+                              { on: b.on !== false, flag: b.flag })),
     el("div", { class: "pname" }, b.model || "?"), el("div", { class: "pslot" }, b.slot || (b.type || "").replace(/-/g, " ")));
   return card;
 }
@@ -625,17 +626,26 @@ function renderResultBoard(r) {
   $("r-board-head").textContent = "Before → after";
   $("r-before-label").textContent = `Before: ${srcDev} '${r.source.name}'`;
   $("r-after-label").textContent = `After: ${dev}`;
-  $("r-before").replaceChildren(...r.missing.rows.map((x) => miniPedal(
-    { part: x.part, type: x.type, model: x.from, based_on: x.from_based_on, slot: (x.type || "").replace(/-/g, " ") },
-    x.level === "lost" ? " lost flag-lost" : "")));
-  $("r-before").classList.toggle("dense", r.missing.rows.length > 8);
+  // "Before" is the original patch exactly as its device shows it: every block, real knob positions.
+  // (A Helix file has no picture of its own: then it's drawn from what was read.)
+  const level = Object.fromEntries(r.missing.rows.map((x) => [x.part, x.level]));
+  const before = (r.source_dial || []).length
+    ? r.source_dial.map((b) => miniPedal(b, level[b.part] === "lost" ? " lost flag-lost" : b.part ? "" : " untranslated"))
+    : r.missing.rows.map((x) => miniPedal(
+      { part: x.part, type: x.type, model: x.from, based_on: x.from_based_on, slot: (x.type || "").replace(/-/g, " ") },
+      x.level === "lost" ? " lost flag-lost" : ""));
+  for (const c of before) if (c.classList.contains("untranslated")) c.title += " (not part of the tone: nothing to carry over)";
+  $("r-before").replaceChildren(...before);
+  $("r-before").classList.toggle("dense", before.length > 8);
   const lost = r.missing.rows.filter((x) => x.level === "lost").length;
+  const alone = (r.source_dial || []).filter((b) => !b.part).map((b) => b.model);
   // The legend names only the colours actually drawn.
   const used = new Set(r.missing.rows.map((x) => x.level));
   const keys = [(used.has("same") || used.has("close")) && "green is the same gear or family", used.has("near") && "amber the same kind",
                 used.has("other") && "red a stand-in"].filter(Boolean);
   $("r-board-note").textContent = (keys.length ? `Lines join each part to what plays it now: ${keys.join(", ")}.` : "")
-    + (lost ? ` Crossed out: ${lost} part${lost > 1 ? "s" : ""} left out.` : "");
+    + (lost ? ` Crossed out: ${lost} part${lost > 1 ? "s" : ""} left out.` : "")
+    + (alone.length ? ` No line: ${alone.join(", ")} (off or the device's own, nothing to carry over).` : "");
   requestAnimationFrame(() => drawLinks(r));
 }
 

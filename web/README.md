@@ -148,6 +148,11 @@ The IRs page asks which device you have. The Ampero gets its exact format conver
 
 Tests: `python tests/test_web.py`, `python tests/test_device_edit.py`, `python tests/test_frontend.py` (needs Node.js), `python tests/test_library.py`, `python tests/test_zoom.py`, `python tests/test_translate.py`, `python tests/test_ir.py`.
 
+## Quick-fix banner and the "before" picture
+
+- **Quick fix banner:** a quick fix (in the editor, on Make or on Translate) pops a banner at the side listing every change, knob by knob, old → new (▲/▼). In the editor the changed blocks light up, and a click on a line jumps to that block. A banner stays while the pointer is on it and fades after 20 s; the editor's Changes list and Undo still have everything.
+- **Before → after:** the "before" row of a translation is the original patch exactly as its device shows it: every block, including ones that aren't carried over (a POD Go's volume pedal, wah, FX loop), with its real knob positions. `/api/translate` returns it as `source_dial`; each carried-over block names its `part`, which is how the lines are drawn. A Helix file has no picture of its own, so it's drawn from what was read.
+
 ## Hands-on gear (#35)
 
 - **Panels that move.** Each block in the editor shows its own control panel (`Art.face`): knobs turn and EQ faders slide as the sliders change, with a little spring. Drag a knob or fader up or down to change it (Shift for fine moves); the slider, number and patch follow. The slider stays for keyboard and screen-reader use.
@@ -166,3 +171,39 @@ Line 6 doesn't publish the format: the layout was taken from a community dump of
 ## Ampero MIDI check
 
 The Ampero card has a "Look for the Ampero" check (`web/static/midi-probe.js`): the first step towards a Send button like the Zoom's. Hotone doesn't publish how Ampero Editor loads patches, so first we find out whether a browser can reach the unit at all. The check lists every MIDI port the browser sees. If one is named like the Ampero, it sends that port only the standard Universal Identity Request (`F0 7E 7F 06 01 F7`, which changes nothing) and records any answer for 1.5 s. "Copy the report" gives the result as text. If the Ampero shows up, the next step is a USB capture (USBPcap + Wireshark) of Ampero Editor importing a known .prst.
+
+## Footswitch and pedal editor (Ampero)
+
+The editor's "Footswitch and pedal" card sets the patch's own controls. The Ampero keeps these per patch, so a CTRL job added to one patch never reaches another.
+- CTRL: toggle the blocks the CTRL footswitch switches.
+- EXP 1: up to 4 knobs (and EXP 2 when the jack is set to a pedal), each with heel and toe values and a curve.
+- Volume range: the built-in pedal's range when EXP 1 is off.
+
+`POST /api/patch` takes `{"controls": {"ctrl": [...], "exp": [...], "volume": {...}}}` (web/patch_api.py `_set_controls`).
+
+"My footswitch setup" records the player's GLOBAL layout in localStorage and lists the one-time steps:
+- the EXP 2/FS mode and FS5/FS6 jobs;
+- FS4 TAP set to CTRL, not to a "FX1..RVB ON/OFF" global, which switches the same slot in every patch.
+
+That layout drives the editor's hints. For example, "your EXP1 on/off switch does nothing in this patch".
+
+Not written: the CTRL Function setting (Module/Tap, Tap Tempo, EXP1 on/off). Its place in the .prst isn't decoded yet, so set it on the device.
+
+## "Changed for your guitar" banner
+
+When a saved tone is made on a different guitar from the one it was written for, `make()` returns `guitar_compare`: `{from, to, changes, why}`.
+- Both versions are adapted with `guitars/profile.py adapt` and every setting that differs is listed, e.g. "amp gain 36 -> 56" or "eq 3 kHz +0 dB -> -2.5 dB".
+- `why` gives the reasons: the output difference between the pickups, each pickup's EQ note, and their noise.
+
+The page sends `compare_guitar` (the previous make's guitar) when the same tone is remade on another guitar, so the banner shows that step instead.
+
+Translate with "Play it on" shows the same banner from the guitar move's changes and notes.
+
+## Find more free IRs online
+
+The "Find more free IRs online" button sits under the IR packs, both on a made patch and on the IRs tab. It starts a background search, `ir/online.py`:
+- Claude uses web search and web fetch to find packs that are free on the maker's own page, and drops anything paid or without a link.
+- The page polls `GET /api/ir/online?job=`; the player can keep using the site meanwhile.
+- Results are cached for 30 days in data/ir_found.json and are marked "not hand-checked".
+- Only the cab is sent, nothing about the player.
+- It needs a Claude API key with credits; without one the button explains why it can't search.

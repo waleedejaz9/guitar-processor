@@ -1,0 +1,31 @@
+{
+ "patch": {
+  "name": "Friend Ambnt",
+  "device": "g1xon",
+  "effects": [
+   {
+    "model": "StereoCho",
+    "on": true,
+    "values": {
+     "Depth": 91,
+     "Rate": 33,
+     "Mix": 60,
+     "Tone": 5,
+     "Level": 133
+    }
+   },
+   {
+    "model": "ParticleR",
+    "on": true,
+    "values": {
+     "DWELL": 65,
+     "GAIN": 100,
+     "MODE": "STBL",
+     "MIX": 90,
+     "MONO": "ON",
+     "Tail": "OFF"
+    }
+   }
+  ]
+ }
+}

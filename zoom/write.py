@@ -31,7 +31,7 @@ for d in ("recipe", "guitars", "ampero"):
 from profile import adapt  # noqa: E402
 from tempo import delay_ms  # noqa: E402
 from validate import SCHEMA, TAXONOMY, schema_errors, tone_checks  # noqa: E402
-from write import merge_eqs, score  # noqa: E402  (ampero/write.py: device-neutral parts)
+from write import graphic_gains, merge_eqs, score  # noqa: E402  (ampero/write.py: device-neutral parts)
 
 CATALOG = json.loads((HERE / "catalog" / "g1xon.json").read_text(encoding="utf-8"))
 MODELS = {m["name"]: m for m in CATALOG["models"]}
@@ -262,13 +262,8 @@ def set_values(block: dict, model: dict, bpm: float) -> tuple[dict, list[str]]:
         values["Tail"] = "ON" if st["trails"] else "OFF"
         used.add("trails")
     if t in EQ_TYPES and model["name"] == "GraphicEQ":
-        bands = [(n, _freq(n)) for n in names if _freq(n)]
-        gains: dict[str, float] = {}
-        for b in st.get("bands", []):
-            n, f = min(bands, key=lambda x: abs(math.log(x[1] / b["freq_hz"])))
-            gains[n] = gains.get(n, 0) + b["gain_db"]
-            if abs(math.log2(f / b["freq_hz"])) > 0.35:
-                notes.append(f"{b['freq_hz']:g} Hz {b['gain_db']:+g} dB went to the {n} band")
+        gains, eq_notes = graphic_gains(st.get("bands", []), [(n, _freq(n)) for n in names if _freq(n)])
+        notes += eq_notes
         for n, g in gains.items():
             values[n] = int(max(-12, min(12, round(g))))
         used.add("bands")

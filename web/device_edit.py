@@ -28,6 +28,21 @@ sys.path.insert(0, str(ROOT))
 from fix import TYPE_CLASS, merge_changes, parse  # noqa: E402
 from tempo import check_bpm, delay_ms, nearest_division  # noqa: E402
 
+# The words the quick fix knows, for its "doesn't understand" message (as in make_api.FIX_WORDS).
+FIX_WORDS = ("harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
+             "noisy, squashed, too loud, too quiet")
+
+def _bpm_number(v) -> float:
+    """The tempo as a number, with a plain message for text like 'abc' (not Python's own)."""
+    try:
+        bpm = float(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"the tempo must be a number of beats per minute (40-250), not {str(v)[:20]!r}") from None
+    if bpm != bpm:                       # NaN
+        raise ValueError("the tempo must be a number of beats per minute (40-250)")
+    return bpm
+
+
 from podgo import pgp  # noqa: E402
 from podgo import write as podgo_write  # noqa: E402
 from podgo.read import unconvert  # noqa: E402
@@ -77,7 +92,7 @@ def _versioned(name: str, limit: int) -> str:
 def _check_name(name, limit: int) -> str:
     name = str(name).strip()
     if not name or len(name) > limit or not re.fullmatch(r"[ -~]+", name):
-        raise ValueError(f"name must be 1-{limit} plain characters (letters, digits, punctuation)")
+        raise ValueError(f"the patch name can have 1-{limit} characters: English letters, numbers, spaces and simple symbols (the unit's screen can't show accents, emoji or other alphabets)")
     return name
 
 
@@ -356,7 +371,7 @@ def zoom_apply(data: bytes, edits: dict) -> tuple[bytes, list[str], list[str]]:
                     changes.append(f"{slot} {eff['model']} {p['name']}: {old} -> {new}")
     bpm = None
     if edits.get("bpm") is not None:
-        bpm = float(edits["bpm"])
+        bpm = _bpm_number(edits["bpm"])
         check_bpm(bpm)
         changes += _zoom_tempo(patch, bpm, _zoom_bpm(doc))
     if edits.get("fix"):
@@ -402,7 +417,7 @@ def _zoom_role(m: dict) -> str | None:
 def zoom_fix(patch: dict, complaint: str) -> tuple[list[str], list[str]]:
     fixes, scale = parse(complaint)
     if not fixes:
-        raise ValueError(f"The quick fix doesn't understand '{complaint}'.")
+        raise ValueError(f"The quick fix doesn't understand '{complaint}'. It knows: {FIX_WORDS} (add 'a bit' or 'very').")
     effects = patch["effects"]
     changes, by_hand = [], []
 
@@ -896,7 +911,7 @@ def podgo_apply(data: bytes, edits: dict) -> tuple[bytes, list[str], list[str]]:
                     after = _pg_knob(p, new, mid)["display"]
                     changes.append(f"{slot} {pgp.model_name(mid)} {p['name']}: {knob['display']} -> {after}")
     if edits.get("bpm") is not None:
-        bpm = float(edits["bpm"])
+        bpm = _bpm_number(edits["bpm"])
         check_bpm(bpm)
         changes += _pg_tempo(doc, bpm)
     if edits.get("fix"):
@@ -938,7 +953,7 @@ def _pg_tempo(doc: dict, bpm: float) -> list[str]:
 def podgo_fix(doc: dict, complaint: str) -> tuple[list[str], list[str]]:
     fixes, scale = parse(complaint)
     if not fixes:
-        raise ValueError(f"The quick fix doesn't understand '{complaint}'.")
+        raise ValueError(f"The quick fix doesn't understand '{complaint}'. It knows: {FIX_WORDS} (add 'a bit' or 'very').")
     tone = doc["data"]["tone"]
     fs = tone.get("footswitch", {}).get("dsp0", {})
     changes, by_hand = [], []

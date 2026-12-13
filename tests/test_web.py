@@ -178,6 +178,24 @@ def test_translate_with_quick_fix():
     assert status == 200 and t["pgp"], t
 
 
+def test_make_on_another_guitar_shows_what_changed():
+    """A tone written for the Jackson, made for the Strat: the banner lists every setting that moved and why."""
+    tone = {"saved": "library/rock/linkin-park-rhythm"}
+    out = make_api.make({"device": "ampero", "guitar": "strat-mex-pickups", "pickup": "bridge", "tone": tone})
+    gc = out["guitar_compare"]
+    assert gc["from"]["profile"] == "jackson-ke3-emg" and gc["to"]["profile"] == "strat-mex-pickups"
+    amp = next(c for c in gc["changes"] if c.startswith("amp gain"))
+    old, new = (float(x) for x in amp.split("gain ")[1].split(" -> "))
+    assert new > old                                    # weaker single coil: more gain
+    assert any("threshold" in c for c in gc["changes"])  # noisier: the gate moves
+    assert any("weaker" in w for w in gc["why"])
+    same = make_api.make({"device": "ampero", "guitar": "jackson-ke3-emg", "pickup": "bridge", "tone": tone})
+    assert same.get("guitar_compare") is None
+    back = make_api.make({"device": "ampero", "guitar": "jackson-ke3-emg", "pickup": "bridge", "tone": tone,
+                          "compare_guitar": {"profile": "strat-mex-pickups", "pickup": "bridge"}})
+    assert back["guitar_compare"]["from"]["profile"] == "strat-mex-pickups"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

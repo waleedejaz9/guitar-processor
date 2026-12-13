@@ -1,0 +1,89 @@
+{
+ "recipe_version": 1,
+ "name": "Somewhere I Belong Clean",
+ "description": "Meteora-era clean in the style of Linkin Park's 'Somewhere I Belong': a polished, slightly compressed clean with a wide chorus, a soft quarter-note delay and a small plate. Even and glassy for the picked verse figure, with no breakup when you dig in.",
+ "intent": {
+  "styles": ["nu-metal", "rock", "alt-rock"],
+  "role": "rhythm",
+  "references": [
+   {"artist": "Linkin Park", "song": "Somewhere I Belong", "aspect": "the clean picked guitar under the verses"}
+  ],
+  "dynamics": "Stays clean even when you pick hard; the compressor keeps every note at the same level."
+ },
+ "guitar": {"profile": "jackson-ke3-emg", "pickup": "neck"},
+ "tempo": {"bpm": 162, "source": "song"},
+ "output": {"level": 68},
+ "chain": [
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "core",
+   "match": {"family": "keeley-compressor"},
+   "settings": {"sustain": 40, "attack": 55, "level": 60},
+   "why": "The polished studio evenness of the record: every picked note the same height, with the pick click kept."
+  },
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {"threshold": 20},
+   "why": "Low threshold: removes hiss between phrases without cutting the tails of the picked notes."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["headroom", "bright"]},
+   "settings": {"gain": 32, "bass": 42, "mid": 55, "treble": 58, "master": 62, "bright": false},
+   "why": "A Twin-style clean with lots of headroom, so the hot EMGs never break it up. Bass held back, mids slightly up so the figure sits in a dense mix."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"family": "fender-blackface", "group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 100, "high_cut_hz": 7500},
+   "why": "Open-back 2x12 for a clear clean; the low cut keeps it out of the bass guitar's way."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 250, "gain_db": -2},
+    {"freq_hz": 1600, "gain_db": 1},
+    {"freq_hz": 4000, "gain_db": 1.5}
+   ]},
+   "why": "Less low-mid mud from the EMG 85, a little upper-mid and top for the glassy, produced sheen."
+  },
+  {
+   "id": "chorus",
+   "type": "chorus",
+   "importance": "core",
+   "match": {"family": "stereo-chorus"},
+   "settings": {"rate": 30, "depth": 45, "mix": 40},
+   "why": "The wide, shimmery chorus that makes the clean part sound produced rather than dry."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {"family": "digital"},
+   "settings": {"division": "1/4", "sync": true, "feedback": 22, "mix": 16, "trails": true},
+   "why": "Quiet quarter-note repeats at the song's tempo, so the picked notes overlap a little without smearing."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {"family": "plate"},
+   "settings": {"decay": 35, "mix": 16, "high_damp": 50, "trails": true},
+   "why": "A small plate for a studio polish."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-chorus", "label": "Chorus", "input": "switch", "actions": [{"block": "chorus", "toggle": true}]},
+  {"id": "exp-delay", "label": "Delay amount", "input": "pedal", "actions": [{"block": "delay", "setting": "mix", "from": 8, "to": 30}]}
+ ],
+ "notes": "Jackson neck EMG 85 for the warmest version, or both pickups for more sparkle. Tap the tempo (about 162 BPM, the song's tempo) so the delay lines up. Pair it with 'Somewhere I Belong Rhythm' in the next patch slot: clean for the verses, rhythm for the choruses."
+}

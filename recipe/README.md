@@ -86,7 +86,7 @@ The pack checks for:
 
 Patch volume isn't written yet, so match levels by ear after importing.
 
-`recipe/library/` holds ready recipes, written for the reference humbucker like every recipe; the pack adapts them to its guitar. `worship/` has rhythm clean, dotted-eighth lead, shimmer swells, crunch build and gospel/jazz clean.
+`recipe/library/` holds ready recipes, written for the reference humbucker like every recipe; the pack adapts them to its guitar. `worship/` has rhythm clean, dotted-eighth lead, shimmer swells, crunch build and gospel/jazz clean. `rock/` has a Linkin Park-style nu-metal rhythm and a big pop-rock chorus rhythm in the style of Benson Boone's 'Beautiful Things', and Pro Singing Lead: a juicy, clear studio-style solo tone (Soldano-style lead, boosted, compressed, fizz rolled off). `friends/` has patches read from friends' devices (a Line 6 Firehawk and a Zoom G1X On): Chaye Solo, Tender Surrender and Friend Ambient; each recipe's notes say what was in the photos and what was guessed.
 
 ## Translate a patch to another device (#20)
 `python recipe/translate.py patch.prst --to zoom-g1x-on` (or `--to ampero` for a `.zoom.json`). It reads the patch back into a recipe, builds it on the other device, and prints the "what you're missing" report. See the docstring in `translate.py`.

@@ -79,6 +79,35 @@ def test_limits_go_to_by_hand():
     assert any("can only switch modules" in n for n in res.not_written)
 
 
+def test_editor_sets_this_patch_only():
+    """The site's footswitch/pedal editor writes the patch's own CTRL and EXP jobs (#38)."""
+    sys.path.insert(0, str(ROOT / "web"))
+    import patch_api
+    src = (SAMPLES / "CLA-CLEAN-01.prst").read_bytes()
+    base = Patch.decode(src)
+    dly = base.slots[slot("DLY")]
+    knob = next(k for k in patch_api.describe(src)["blocks"] if k["slot"] == "DLY")["knobs"]
+    knob = next(k["index"] for k in knob if k["pedal"])
+    edits = {"controls": {"ctrl": ["FX2"], "exp": [{"pedal": 1, "slot": "DLY", "knob": knob, "min": 10, "max": 45,
+                                                    "curve": "line"}], "volume": {"min": 0, "max": 100}}}
+    out, changes, _ = patch_api.apply(src, edits)
+    p = Patch.decode(out)
+    assert [SLOT_NAMES[i] for i, v in enumerate(p.ctrl_targets) if v] == ["FX2"]
+    t = p.exp[0]
+    assert (t.slot, t.model, t.min, t.max) == (slot("DLY"), dly.model, 10, 45)
+    assert not any(x.module for x in p.exp[1:])
+    assert any("this patch only" in c for c in changes)
+    again, more, _ = patch_api.apply(out, edits)
+    assert not [c for c in more if "CTRL" in c or "EXP" in c]
+    for bad in ({"ctrl": ["XX"]}, {"exp": [{"pedal": 1, "slot": "CAB", "knob": 0, "min": 0, "max": 1}]},
+                {"exp": [{"pedal": 3, "slot": "DLY", "knob": knob, "min": 0, "max": 1}]}):
+        try:
+            patch_api.apply(src, {"controls": bad})
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {bad}")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

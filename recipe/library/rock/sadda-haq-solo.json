@@ -1,0 +1,84 @@
+{
+ "recipe_version": 1,
+ "name": "Sadda Haq Solo",
+ "description": "A hard-rock solo tone in the style of the 'Sadda Haq' solo from the film Rockstar: aggressive and saturated, with a Mark-style singing lead channel pushed by a Tube Screamer, mids forward so it cuts like a scream over the band, fizz rolled off, and a delay and hall behind it for a big, cinematic sound.",
+ "intent": {
+  "styles": ["hard rock", "rock", "film"],
+  "role": "lead",
+  "references": [
+   {"artist": "A. R. Rahman", "song": "Sadda Haq", "aspect": "the aggressive, screaming lead guitar in the solo section (Rockstar, 2011)"}
+  ],
+  "dynamics": "Saturated at any picking strength, with long sustain for held bends; still clear on fast runs. Roll the guitar volume to 8 to tame it for the riffs around the solo."
+ },
+ "guitar": {"profile": "jackson-ke3-emg", "pickup": "bridge"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 74},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "match": {"family": "isp-decimator"},
+   "settings": {"threshold": 30},
+   "why": "Silence between phrases at high gain, set low so held notes and vibrato die away naturally."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 12, "tone": 55, "level": 80},
+   "why": "Low drive, high level: tightens the low end and adds the mid push that makes the lead scream and cut through, without the thin, buzzy clipping of too much pedal gain."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "Mesa/Boogie Mark IIC+", "family": "mesa-mark", "group": "hot-rod", "gain": 3, "voicing": ["mid-forward", "aggressive"]},
+   "settings": {"gain": 62, "bass": 38, "mid": 68, "treble": 58, "presence": 45, "master": 62},
+   "why": "A Mark-style lead channel: the classic singing hard-rock solo sound. Gain past halfway for sustain, bass low so it stays tight, mids high for the vocal scream, presence moderate so it doesn't get ice-picky."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"family": "mesa-rectifier", "group": "cab-high-gain", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 95, "high_cut_hz": 6500},
+   "why": "A 4x12 with Vintage 30s for a big, aggressive voice. Low cut keeps the low notes tight; the high cut takes off the fizz."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 250, "gain_db": -1.5},
+    {"freq_hz": 800, "gain_db": 2},
+    {"freq_hz": 1600, "gain_db": 1.5},
+    {"freq_hz": 3200, "gain_db": -1.5},
+    {"freq_hz": 6000, "gain_db": -4, "shape": "high-shelf"}
+   ]},
+   "why": "Less mud at 250 Hz, a push at 800 Hz and 1.6 kHz so the lead jumps out of the mix, less harshness at 3.2 kHz and a soft roll-off above 6 kHz: aggressive but smooth."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {"family": "analog"},
+   "settings": {"division": "1/4", "sync": true, "feedback": 30, "mix": 22, "trails": true},
+   "why": "Quarter-note repeats (tap the song's tempo): they fill out the held, bent notes and give the big, film-score size."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {"family": "hall"},
+   "settings": {"decay": 45, "mix": 18, "pre_delay_ms": 30, "trails": true},
+   "why": "A hall for a stage-sized sound; the pre-delay keeps the pick attack in front."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-delay", "label": "Delay", "input": "switch", "actions": [{"block": "delay", "toggle": true}]},
+  {"id": "exp-delay", "label": "Delay swell", "input": "pedal", "actions": [{"block": "delay", "setting": "mix", "from": 12, "to": 38}]}
+ ],
+ "notes": "Jackson bridge EMG 81 for the most aggressive version; the neck EMG 85 for smoother, singing held notes. Tap the song's tempo so the delay lands on the beat. Use wide, slow vibrato on the held bends: that's most of the drama in this solo. If held notes crackle, lower the guitar volume a little rather than raising the gain. On the Strat Jr HSS or other guitars the gain is adjusted automatically."
+}

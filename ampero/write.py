@@ -164,6 +164,17 @@ def score(block: dict, model: dict) -> tuple[float, list[str]] | None:
     return s, matched
 
 
+def few_knobs_penalty(block: dict, model: dict) -> float:
+    """An Ampero model that can't take most of the block's settings (a preset-button chorus for a
+    chorus with depth, rate and mix) loses what made it the same family: the knobs are the tone.
+    Ampero only: knob_targets knows the Ampero's knob names."""
+    st = [k for k in block.get("settings", {}) if k not in ("trails", "sync", "division", "time_ms", "bands")]
+    if len(st) < 3 or block["type"] in ("amp", "cab") or not model.get("params"):
+        return 0.0
+    kept = set(knob_targets(block, model)) & set(st)
+    return 60.0 if len(kept) * 2 < len(st) else 0.0
+
+
 def candidates(block: dict, slot: int, catalog: dict, numbers: dict, allow_tentative: bool):
     """(score, model, number, confidence, matched), best first."""
     out = []
@@ -171,12 +182,13 @@ def candidates(block: dict, slot: int, catalog: dict, numbers: dict, allow_tenta
         if m["name"] not in numbers[slot]:
             continue
         n, conf = numbers[slot][m["name"]]
-        if conf == "tentative" and not allow_tentative:
+        # An acoustic body with a guessed number still beats a guitar cab in its place.
+        if conf == "tentative" and not (allow_tentative or block["type"] == "acoustic-body"):
             continue
         sc = score(block, m)
         if sc is None:
             continue
-        out.append((sc[0] - CONFIDENCE_PENALTY[conf], m, n, conf, sc[1]))
+        out.append((sc[0] - CONFIDENCE_PENALTY[conf] - few_knobs_penalty(block, m), m, n, conf, sc[1]))
     return sorted(out, key=lambda c: -c[0])
 
 
@@ -256,6 +268,8 @@ def knob_targets(block: dict, model: dict) -> dict[str, tuple[str, callable]]:
         put("level", _first(names, "Volume", "Level", "Output"))
         put("tone", _first(names, "Tone"))
         put("bass", _first(names, "Bass", "Low"))
+        if "treble" in block.get("settings", {}) and "tone" not in block.get("settings", {}):
+            put("treble", _first(names, "Treble", "High"))
         put("tone", _first(names, "Treble", "High"))
         put("mid", _first(names, "Middle", "Mid"))
         put("treble", _first(names, "Treble", "High"))
@@ -267,6 +281,10 @@ def knob_targets(block: dict, model: dict) -> dict[str, tuple[str, callable]]:
         if block["type"] == "wah":
             put("position", _first(names, "Range"))  # a wah's sweep is its Range knob
         put("semitones", _first(names, "Pitch"), lambda v: v + 24)
+        if block["type"] == "acoustic-sim":      # AC Sim: body resonance and top-end sparkle
+            put("body", _first(names, "Body"))
+            put("top", _first(names, "Top"))
+            put("shape", _first(names, "Shape"))
     elif cls == "delay":
         put("mix", _first(names, "Mix", "Dly Mix", "Mix A"))
         put("feedback", _first(names, "Feedback", "FB A"))
@@ -344,16 +362,34 @@ def _freq(name: str) -> float | None:
     return float(m.group(1)) * (1000 if m.group(2) else 1) if m else None
 
 
-def eq_values(bands: list[dict], params: list[dict], values: list[int]) -> tuple[list[int], list[str]]:
-    """Put each recipe band on the nearest Graphic EQ band (dB + 12, whole dB)."""
-    notes = []
-    freqs = [(i, _freq(p["name"])) for i, p in enumerate(params) if _freq(p["name"])]
-    gains: dict[int, float] = {}
+def graphic_gains(bands: list[dict], freqs: list[tuple]) -> tuple[dict, list[str]]:
+    """Recipe EQ moves -> gain per graphic-EQ band. freqs: [(key, Hz)], keys are what the dict uses.
+
+    A peak goes to the nearest band. A shelf moves every band past its corner: full gain from an
+    octave beyond it, half at the corner, nothing from half an octave before it."""
+    notes: list[str] = []
+    gains: dict = {}
     for b in bands:
-        i, f = min(freqs, key=lambda x: abs(math.log(x[1] / b["freq_hz"])))
-        gains[i] = gains.get(i, 0) + b["gain_db"]
+        shape = b.get("shape", "peak")
+        if shape in ("low-shelf", "high-shelf"):
+            sign = 1 if shape == "high-shelf" else -1
+            for k, f in freqs:
+                w = max(0.0, min(1.0, 0.5 + sign * math.log2(f / b["freq_hz"])))
+                if w:
+                    gains[k] = gains.get(k, 0) + b["gain_db"] * w
+            continue
+        k, f = min(freqs, key=lambda x: abs(math.log(x[1] / b["freq_hz"])))
+        gains[k] = gains.get(k, 0) + b["gain_db"]
         if abs(math.log2(f / b["freq_hz"])) > 0.35:
-            notes.append(f"{b['freq_hz']:g} Hz {b['gain_db']:+g} dB went to the {params[i]['name']} band")
+            notes.append(f"{b['freq_hz']:g} Hz {b['gain_db']:+g} dB went to the {k} band")
+    return gains, notes
+
+
+def eq_values(bands: list[dict], params: list[dict], values: list[int]) -> tuple[list[int], list[str]]:
+    """Put each recipe band on the nearest Graphic EQ band (dB + 12, whole dB); shelves spread."""
+    freqs = [(i, _freq(p["name"])) for i, p in enumerate(params) if _freq(p["name"])]
+    gains, notes = graphic_gains(bands, freqs)
+    notes = [re.sub(r"the (\d+) band", lambda m: f"the {params[int(m.group(1))]['name']} band", n) for n in notes]
     for i, g in gains.items():
         values[i] = max(0, min(24, _round(g + 12)))
     return values, notes
@@ -499,6 +535,10 @@ def write(recipe: dict, firmware: str = "4.0", pickup: str | None = None,
             if newer:
                 c.notes.insert(0, f"wanted family {want['family']}: {', '.join(m['name'] for m in newer)} "
                                   f"needs firmware {min(m['added_in'] for m in newer)}+")
+    for c in choices:
+        if c.mapping == "tentative" and not allow_tentative:
+            not_written.append(f"check the {SLOT_NAMES[c.slot]} block shows {c.model['name']} after loading: its model "
+                               f"number is a best guess; pick {c.model['name']} there if it shows something else")
     controls, by_hand = apply_controls(patch, recipe, choices)
     not_written += by_hand
     patch.chain = chain_order(blocks, choices)

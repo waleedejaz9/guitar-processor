@@ -185,11 +185,17 @@
         "base": 0,
         "confidence": "confirmed",
         "evidence": "Tweed Lux 1x12 with Tweed Lux amp, Jazz Twin with Jazz Clean, Hiway 4x12 in Pink Floyd patches, UK Black 4x12 in Sweet Child, Boger 4x12 in 'Bogner', Rector 4x12 with Rectifier amp"
+      },
+      {
+        "category": "Factory Acoustic IR",
+        "base": 60,
+        "confidence": "tentative",
+        "evidence": "Assumed to follow the 60 factory cabs (Dreadnought 1 = #60). No sample patch yet: a patch exported with an acoustic body would confirm it."
       }
     ],
     "user_ir_base": 144,
     "user_ir_evidence": "cab #144/#145/#147 with USIR chunk slot 0/1/3",
-    "unknown": "Factory acoustic IRs: no samples yet."
+    "unknown": "Factory acoustic IRs: numbering assumed (tentative), not confirmed by a sample."
   },
   "NR": {
     "blocks": [

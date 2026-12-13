@@ -24,7 +24,8 @@ CAB_TYPES = set(TAXONOMY["types"]["cab"])
 SETTINGS_FOR = {
     "dynamics": {"gain", "level", "tone", "bass", "treble", "sustain", "attack", "threshold", "mix", "bright"},
     "drive": {"gain", "level", "tone", "bass", "mid", "treble", "mix", "bright"},
-    "filter": {"level", "tone", "mix", "rate", "depth", "position", "sync", "low_cut_hz", "high_cut_hz", "attack"},
+    "filter": {"level", "tone", "mix", "rate", "depth", "position", "sync", "low_cut_hz", "high_cut_hz", "attack",
+               "body", "top", "shape"},
     "pitch": {"level", "mix", "semitones", "position"},
     "modulation": {"level", "tone", "mix", "rate", "depth", "feedback", "sync", "division"},
     "amp": {"gain", "level", "bass", "mid", "treble", "presence", "master", "bright", "tone"},

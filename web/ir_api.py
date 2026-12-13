@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "ir"))
 import convert as irc  # noqa: E402  (ir/convert.py)
 import suggest as irs  # noqa: E402  (ir/suggest.py)
+import online as iro  # noqa: E402  (ir/online.py)
 sys.path.insert(0, str(ROOT / "ampero"))
 from prst import load_catalog  # noqa: E402
 
@@ -98,3 +99,34 @@ def suggest(body: dict) -> dict:
         if not want:
             raise ValueError("send cab, or family / group / size")
     return irs.suggest(want, limit=limit)
+
+
+def online(body: dict) -> dict:
+    """Start a web search for free IRs of a cab (#39): {cab} or {gear, family, group, size}.
+    Returns the job ({job, status, packs?, summary?}); poll /api/ir/online?job=<job> until it's done."""
+    if body.get("cab"):
+        m = next((m for m in _cabs() if m["name"] == body["cab"]), None)
+        if not m:
+            raise ValueError("pick one of the Ampero's cabs")
+        want = irs.want_from_model(m)
+    else:
+        want = {k: str(body[k])[:80] for k in ("gear", "family", "group", "size") if body.get(k)}
+    if not want:
+        raise ValueError("send cab, or gear / family / group / size")
+    hit = iro.cached(want)
+    if hit:
+        return {"job": iro._key(want), "status": "done", **hit, "cached": True}
+    sys.path.insert(0, str(ROOT / "web"))
+    from make_api import claude_ready
+    if not claude_ready():
+        raise ValueError("Searching the web for IRs needs a Claude API key (in .env), and none is set up. "
+                         "The hand-checked packs above still work.")
+    return iro.start(want, irs.describe(want))
+
+
+def online_status(query: str) -> dict:
+    from urllib.parse import parse_qs
+    job = (parse_qs(query).get("job") or [""])[0]
+    if not job:
+        raise ValueError("send ?job=<job>")
+    return iro.status(job)

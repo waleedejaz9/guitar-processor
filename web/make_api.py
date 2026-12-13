@@ -25,8 +25,19 @@ for d in ("ampero", "recipe", "guitars", "web"):
     sys.path.insert(0, str(ROOT / d))
 import patch_api  # noqa: E402
 from fix import fix_recipe  # noqa: E402
-from profile import PROFILES, REFERENCE, closest_position, move  # noqa: E402
+from profile import PROFILES, REFERENCE, adapt, closest_position, describe_position, move  # noqa: E402
 from tempo import check_bpm, retempo  # noqa: E402
+
+def _bpm_number(v) -> float:
+    """The tempo as a number, with a plain message for text like 'abc' (not Python's own)."""
+    try:
+        bpm = float(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"the tempo must be a number of beats per minute (40-250), not {str(v)[:20]!r}") from None
+    if bpm != bpm:                       # NaN
+        raise ValueError("the tempo must be a number of beats per minute (40-250)")
+    return bpm
+
 import translate as tr  # noqa: E402  (recipe/translate.py)
 from write import SLOT_NAMES, write  # noqa: E402
 
@@ -119,7 +130,7 @@ def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -
         raise ValueError("Couldn't reach Claude; check the internet connection.") from None
 
 
-FIX_WORDS = ("harsh, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
+FIX_WORDS = ("harsh, fizzy, too dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
              "noisy, squashed, too loud, too quiet")
 
 
@@ -153,7 +164,7 @@ def make(spec: dict) -> dict:
         raise ValueError(f"that guitar has no {pickup!r} position")
     bpm = spec.get("bpm")
     if bpm not in (None, ""):
-        bpm = float(bpm)
+        bpm = _bpm_number(bpm)
         check_bpm(bpm)
     else:
         bpm = None
@@ -177,6 +188,11 @@ def make(spec: dict) -> dict:
         raise ValueError("pick a saved tone or describe the tone you want")
 
     g = recipe.setdefault("guitar", {})
+    # Compare with the guitar the tone was written for, or the one the player last made it on.
+    was = spec.get("compare_guitar") if isinstance(spec.get("compare_guitar"), dict) else None
+    was = (was or {}).get("profile") in PROFILES["guitars"] and was or (
+        {"profile": g["profile"], "pickup": g.get("pickup")} if g.get("profile") in PROFILES["guitars"] else None)
+    base_recipe = copy.deepcopy(recipe)
     if g.get("profile") not in (None, guitar):
         notes.append(f"Tone was set up on {PROFILES['guitars'].get(g['profile'], {}).get('name', g['profile'])}; "
                      f"adapted to your {PROFILES['guitars'][guitar]['name']}")
@@ -192,7 +208,64 @@ def make(spec: dict) -> dict:
     if bpm:
         recipe, changes = retempo(recipe, bpm, "song")
         notes += changes[1:]
-    return _build(dev, recipe, notes, g["pickup"], spec, firmware)
+    out = _build(dev, recipe, notes, g["pickup"], spec, firmware)
+    if was:
+        out["guitar_compare"] = compare_guitars(base_recipe, was, {"profile": guitar, "pickup": g["pickup"]})
+    return out
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def compare_guitars(recipe: dict, a: dict, b: dict) -> dict | None:
+    """The same tone set up for guitar a and for guitar b: every setting that differs, in plain lines
+    ("amp gain 43 -> 60"), plus why each guitar needs what it gets. None when it's the same guitar and pickup."""
+    sides = []
+    for g in (a, b):
+        r = copy.deepcopy(recipe)
+        r.pop("adapted_for", None)
+        pickup, _ = closest_position(g["profile"], g.get("pickup") or None)
+        r["guitar"] = {"profile": g["profile"], "pickup": pickup}
+        ad, _ = adapt(r)
+        words, pos, _ = describe_position(g["profile"], pickup)
+        name = PROFILES["guitars"][g["profile"]]["name"].split(" (")[0]
+        sides.append({"recipe": ad, "profile": g["profile"], "pickup": pickup, "name": name, "words": words,
+                      "output_db": pos["output_db"], "noise": pos["noise"], "why": pos.get("why", "")})
+    x, y = sides
+    if (x["profile"], x["pickup"]) == (y["profile"], y["pickup"]):
+        return None
+    blocks_x = {bl["id"]: bl for bl in x["recipe"]["chain"]}
+    lines: list[str] = []
+    for bl in y["recipe"]["chain"]:
+        old = blocks_x.get(bl["id"])
+        if old is None:
+            lines.append(f"added {bl['id']} ({bl['type']}): {bl.get('why', '')}".rstrip(": "))
+            continue
+        so, sn = old.get("settings", {}), bl.get("settings", {})
+        for k, v in sn.items():
+            if k != "bands" and _num(v) and _num(so.get(k)) and so[k] != v:
+                lines.append(f"{bl['id']} {k} {so[k]:g} -> {v:g}")
+        bo = {e["freq_hz"]: e["gain_db"] for e in so.get("bands", [])}
+        bn = {e["freq_hz"]: e["gain_db"] for e in sn.get("bands", [])}
+        for f in sorted(set(bo) | set(bn)):
+            if bo.get(f, 0) != bn.get(f, 0):
+                hz = f"{f / 1000:g} kHz" if f >= 1000 else f"{f:g} Hz"
+                lines.append(f"{bl['id']} {hz} {bo.get(f, 0):+g} dB -> {bn.get(f, 0):+g} dB")
+    ids_y = {bl["id"] for bl in y["recipe"]["chain"]}
+    lines += [f"removed {i}: not needed on this guitar" for i in blocks_x if i not in ids_y]
+    diff = y["output_db"] - x["output_db"]
+    why = []
+    if diff:
+        why.append(f"{y['words'][0].upper() + y['words'][1:]} is {abs(diff):g} dB {'hotter' if diff > 0 else 'weaker'} "
+                   f"than {x['words']}, so drive and amp gain go {'down' if diff > 0 else 'up'} to keep the same saturation.")
+    for s in (x, y):
+        if s["why"]:
+            why.append(f"{s['name']} {s['pickup']}: {s['why']}")
+    if x["noise"] != y["noise"]:
+        why.append(f"Noise: {x['noise']} on the {x['name']}, {y['noise']} on the {y['name']}, so the gate moves.")
+    pick = lambda s: {"profile": s["profile"], "pickup": s["pickup"], "name": s["name"]}
+    return {"from": pick(x), "to": pick(y), "changes": lines, "why": why}
 
 
 FLAG_WORDS = {"near": "same kind of effect, different model", "other": "stand-in: this device has no such effect"}
@@ -318,7 +391,7 @@ def _build_one(dev: dict, recipe: dict, notes: list[str], pickup: str | None, sp
         name = str(spec["name"]).strip()
         limit = zoom_write.NAME_MAX if "zoom" in dev else pgp.NAME_MAX if "podgo" in dev else patch_api.NAME_MAX
         if not name or len(name) > limit or not all(" " <= ch <= "~" for ch in name):
-            raise ValueError(f"name must be 1-{limit} plain characters")
+            raise ValueError(f"the patch name can have 1-{limit} characters: English letters, numbers, spaces and simple symbols (the unit's screen can't show accents, emoji or other alphabets)")
         recipe["name"] = name
     if "zoom" in dev:
         out = _make_zoom(dev, recipe, notes, pickup, spec)
@@ -447,22 +520,26 @@ def translate(body: dict) -> dict:
         patch_api._decode(data)  # size and format checks
         recipe, origin, notes = tr.from_ampero(data, firmware)
         source = {"device": "ampero", "name": recipe["name"]}
+        drawn = {"breakdown": patch_api.describe(data, firmware)}
     elif "zoom" in src:
         recipe, origin, notes = tr.from_zoom(src["zoom"])
         source = {"device": "zoom-g1-on" if src["zoom"].get("device") == "g1on" else "zoom-g1x-on",
                   "name": recipe["name"]}
+        drawn = {"zoom": src["zoom"], "recipe": {}}
     elif "pgp" in src:
         data = base64.b64decode(str(src["pgp"]), validate=True)
         if len(data) > 512 * 1024:
             raise ValueError("that file is too big to be a POD Go preset")
         recipe, origin, notes = tr.from_podgo(data)
         source = {"device": "podgo", "name": recipe["name"]}
+        drawn = {"pgp": src["pgp"]}
     elif "hlx" in src:
         data = base64.b64decode(str(src["hlx"]), validate=True)
         if len(data) > 2 * 1024 * 1024:
             raise ValueError("that file is too big to be a Helix preset")
         recipe, origin, notes = tr.from_helix(data)
         source = {"device": "helix", "name": recipe["name"]}
+        drawn = None                       # no editor for Helix files: drawn from what was read
     else:
         raise ValueError("source must be {prst: base64}, {zoom: patch}, {pgp: base64} or {hlx: base64}")
     dev = next((d for d in DEVICES if d["id"] == body.get("device")), None)
@@ -532,8 +609,31 @@ def translate(body: dict) -> dict:
     flag_blocks(out, recipe, {r["part"]: r["level"] for r in out["missing"]["rows"]},
                 {r["part"]: r["from"] for r in out["missing"]["rows"] if r.get("from")})
     out["source"] = source
+    out["source_dial"] = source_dial(drawn, origin) if drawn else []
     out["translated"] = True
     return out
+
+
+def _model_key(name: str | None) -> str:
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\(legacy\)", "", (name or "").lower()))
+
+
+def source_dial(drawn: dict, origin: dict) -> list[dict]:
+    """The source patch exactly as its device shows it (every block, real knobs), for the "before"
+    picture of a translation. Each block that was carried over gets the recipe part it became, so
+    the page can draw a line from it to what plays it now; the rest (a POD Go's volume pedal, an
+    unused FX loop, a gate) keep no part."""
+    rows = dial(drawn)
+    taken: set[int] = set()
+    for part, o in origin.items():
+        want = _model_key(o.get("model"))
+        i = next((i for i, r in enumerate(rows) if i not in taken and want and _model_key(r["model"]) == want), None)
+        if i is None:
+            i = next((i for i, r in enumerate(rows) if i not in taken and r["slot"] == o.get("slot")), None)
+        if i is not None:
+            taken.add(i)
+            rows[i]["part"] = part
+    return rows
 
 
 def _guitar(g, what: str, allow_reference: bool) -> tuple[str, str | None]:

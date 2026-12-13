@@ -1,0 +1,168 @@
+{
+ "recipe_version": 1,
+ "name": "Studio Acoustic Dreadnought",
+ "description": "Makes an electric guitar sound like a studio-recorded Martin-style dreadnought: an acoustic simulator turns the magnetic pickup into a piezo-like acoustic signal, then an acoustic preamp and a dreadnought body IR give the big, warm low end and the sparkly top of a miked rosewood dreadnought. A studio compressor and a small room finish the 'record' sound. CTRL switches the simulator off when you plug in a real acoustic.",
+ "intent": {
+  "styles": [
+   "acoustic",
+   "worship",
+   "pop",
+   "singer-songwriter"
+  ],
+  "role": "rhythm",
+  "references": [
+   {
+    "artist": "studio acoustic recordings",
+    "aspect": "a miked Martin-style dreadnought: deep, warm bass, clear mids, sparkling highs"
+   }
+  ],
+  "dynamics": "Strum lightly with a thin pick: hard strumming on an electric sounds less like an acoustic. The compressor keeps chords even."
+ },
+ "guitar": {
+  "profile": "strat-mex-pickups",
+  "pickup": "middle+bridge"
+ },
+ "tempo": {
+  "bpm": 90,
+  "source": "default"
+ },
+ "output": {
+  "level": 66
+ },
+ "chain": [
+  {
+   "id": "acoustic",
+   "type": "acoustic-sim",
+   "importance": "core",
+   "match": {
+    "family": "acoustic-sim"
+   },
+   "settings": {
+    "body": 62,
+    "top": 58,
+    "level": 62
+   },
+   "why": "The heart of it: reshapes the electric pickup's response into an acoustic guitar's: less mid honk, more body and string air. Body above halfway for the dreadnought's size, top a little up for the strings' sparkle."
+  },
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {
+    "threshold": 15
+   },
+   "why": "Just enough to remove single-coil hum, which an acoustic never has."
+  },
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {
+    "family": "studio-compressor"
+   },
+   "settings": {
+    "sustain": 35,
+    "attack": 55,
+    "level": 55
+   },
+   "why": "Studio acoustic tracks are always compressed: chords come out even and full, and the pick attack stays."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "group": "acoustic-preamp"
+   },
+   "settings": {
+    "gain": 50,
+    "treble": 55,
+    "level": 60
+   },
+   "why": "An acoustic preamp instead of a guitar amp: flat and full-range, so the acoustic sound isn't coloured like an electric amp."
+  },
+  {
+   "id": "body",
+   "type": "acoustic-body",
+   "importance": "core",
+   "match": {
+    "family": "dreadnought",
+    "group": "acoustic-body"
+   },
+   "settings": {
+    "low_cut_hz": 70,
+    "high_cut_hz": 14000
+   },
+   "why": "A dreadnought body IR: the big, booming-but-warm low end and woody mids of a Martin-style D-size guitar."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 125,
+      "gain_db": 1.5
+     },
+     {
+      "freq_hz": 250,
+      "gain_db": -2
+     },
+     {
+      "freq_hz": 1000,
+      "gain_db": -2
+     },
+     {
+      "freq_hz": 8000,
+      "gain_db": 3,
+      "shape": "high-shelf"
+     }
+    ]
+   },
+   "why": "Low-end warmth at 125 Hz, less boxiness at 250 Hz, less electric 'honk' at 1 kHz, and air above 8 kHz: the studio-acoustic smile."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {
+    "family": "room"
+   },
+   "settings": {
+    "decay": 30,
+    "mix": 16,
+    "pre_delay_ms": 15,
+    "trails": true
+   },
+   "why": "A small wooden room, like a studio live room: space without washing out the strums."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-acoustic",
+   "label": "Electric / real acoustic",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "acoustic",
+     "toggle": true
+    }
+   ]
+  },
+  {
+   "id": "exp-room",
+   "label": "Room size",
+   "input": "pedal",
+   "actions": [
+    {
+     "block": "reverb",
+     "setting": "mix",
+     "from": 8,
+     "to": 35
+    }
+   ]
+  }
+ ],
+ "notes": "Electric guitar: simulator on (as it loads). Strat: position 2 (middle + bridge) or the middle pickup; Tele: the middle position (both pickups). Turn the guitar's tone knob to about 7, use a thin pick and strum lightly, and let open chords ring; capo and open voicings sound the most acoustic. Real acoustic guitar with a pickup: press CTRL to turn the simulator off; the preamp, dreadnought body, EQ and room still shape it. If the low end booms through a PA, raise the body's low cut to 100 Hz."
+}

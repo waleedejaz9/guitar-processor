@@ -1,0 +1,92 @@
+{
+ "recipe_version": 1,
+ "name": "Pro Singing Lead",
+ "description": "A studio-style solo tone: thick, juicy and sustaining, but every note clear. A light compressor and a Tube Screamer used as a clean boost into a Soldano-style lead amp at moderate gain, mids forward, fizz rolled off, with a dark delay and a hall behind it. Built so held notes bloom instead of breaking up into a thin, clipped buzz.",
+ "intent": {
+  "styles": ["rock", "instrumental", "studio"],
+  "role": "lead",
+  "references": [
+   {"artist": "Gary Moore", "aspect": "singing, sustaining lead with big mids"},
+   {"artist": "Slash", "aspect": "thick, warm solo tone that stays clear"}
+  ],
+  "dynamics": "Dig in and notes sustain and bloom; pick lighter and it cleans up for fast, articulate runs. Guitar volume at 8 makes a great rhythm crunch."
+ },
+ "guitar": {"profile": "squier-affinity-strat-jr-hss", "pickup": "bridge"},
+ "tempo": {"bpm": 125, "source": "default"},
+ "output": {"level": 70},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {"threshold": 35},
+   "why": "Kills hiss between phrases. Not higher, or long held notes get chopped as they fade."
+  },
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {"family": "studio-compressor"},
+   "settings": {"sustain": 35, "attack": 60, "level": 55},
+   "why": "Light compression first: notes hold longer and all strings come out even, so the amp doesn't need extra gain (more gain is what makes held notes fizz). The slow attack keeps the pick click."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"gear": "Ibanez TS808 Tube Screamer", "family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 10, "tone": 45, "level": 78},
+   "why": "The pro trick: a Tube Screamer with almost no drive and the level up. It tightens the low end and pushes the mids, so the lead sounds thick and focused instead of loose and fizzy."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "Soldano SLO100", "family": "soldano", "group": "hot-rod", "gain": 3, "voicing": ["smooth", "saturated"]},
+   "settings": {"gain": 56, "bass": 45, "mid": 70, "treble": 50, "presence": 40, "master": 58},
+   "why": "A Soldano-style lead channel: smooth, singing saturation. Gain is kept near the middle (the boost and compressor supply the sustain), mids high for a vocal tone, presence low so it's never ice-picky."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"group": "cab-british", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 100, "high_cut_hz": 6000},
+   "why": "A British 4x12 for weight. Low cut at 100 Hz keeps it tight; high cut at 6 kHz removes the fizz that makes cheap lead tones sound thin."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 125, "gain_db": 1},
+    {"freq_hz": 250, "gain_db": -1.5},
+    {"freq_hz": 800, "gain_db": 2.5},
+    {"freq_hz": 3200, "gain_db": -2},
+    {"freq_hz": 6000, "gain_db": -4, "shape": "high-shelf"}
+   ]},
+   "why": "Body at 125 Hz, less mud at 250 Hz, a 'singing' push at 800 Hz, less harshness at 3.2 kHz and a soft roll-off above 6 kHz: full but smooth."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {"family": "analog"},
+   "settings": {"division": "1/4", "sync": true, "feedback": 28, "mix": 22, "high_damp": 50, "modulation": 15, "trails": true},
+   "why": "Quarter-note repeats (tap the song's tempo), dark and slightly modulated so they thicken the lead without cluttering it."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {"family": "hall"},
+   "settings": {"decay": 50, "mix": 20, "pre_delay_ms": 35, "high_damp": 50, "trails": true},
+   "why": "A hall for a 'record' sound; 35 ms of pre-delay keeps every note's attack in front of the reverb."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-delay", "label": "Delay", "input": "switch", "actions": [{"block": "delay", "toggle": true}]},
+  {"id": "exp-delay", "label": "Delay swell", "input": "pedal", "actions": [{"block": "delay", "setting": "mix", "from": 15, "to": 35}]}
+ ],
+ "notes": "Tap the song's tempo so the delay lands on the beat. Bridge humbucker for cutting leads; on the Jackson KE3 the neck EMG 85 gives the smoothest, most 'vocal' version. If held notes still crackle, lower the guitar volume a little before raising anything on the patch: that crackle is too much signal, not too little gain."
+}

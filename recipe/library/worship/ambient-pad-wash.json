@@ -1,0 +1,89 @@
+{
+ "recipe_version": 1,
+ "name": "Ambient Pad Wash",
+ "description": "A guitar pad that fills the space behind a band like a keyboard pad, but still sounds like a guitar: an auto-swell takes away every pick attack, a slow, shallow chorus widens it, two dark delays smear the notes together and a long modulated reverb holds them. No octave shimmer and no pitch effects, so it never sounds synthy or wobbly: a clean, modern western ambient sound.",
+ "intent": {
+  "styles": ["ambient", "worship", "post-rock"],
+  "role": "ambient",
+  "references": [
+   {"artist": "modern worship bands", "aspect": "the soft guitar pad that sits under the verses and holds the room between songs"}
+  ],
+  "dynamics": "Every note fades in by itself; play slow open chords and single notes, and let them ring. Nothing should be heard as a pick hit."
+ },
+ "guitar": {"profile": "strat-mex-pickups", "pickup": "neck"},
+ "tempo": {"bpm": 72, "source": "default"},
+ "output": {"level": 64},
+ "chain": [
+  {
+   "id": "swell",
+   "type": "auto-swell",
+   "importance": "core",
+   "settings": {"attack": 70},
+   "why": "Fades every note in: the pick attack is what makes a guitar sound like a guitar part instead of a pad, so it goes first."
+  },
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {"family": "keeley-compressor"},
+   "settings": {"sustain": 45, "attack": 70, "level": 55},
+   "why": "Holds the notes up as they decay, so the pad stays at one level instead of dying away between chords."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["headroom", "warm"]},
+   "settings": {"gain": 26, "bass": 45, "mid": 45, "treble": 42, "presence": 30, "master": 55, "bright": false},
+   "why": "A big, warm clean with no breakup at all: any grit would sound like a guitar part again."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "supporting",
+   "match": {"group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "condenser", "mic_position": "edge", "low_cut_hz": 140, "high_cut_hz": 5000},
+   "why": "Open-back 2x12, with the lows cut so the pad doesn't fight the bass and the highs cut so it sits behind the vocal."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 250, "gain_db": -2},
+    {"freq_hz": 800, "gain_db": 1},
+    {"freq_hz": 4000, "gain_db": -5, "shape": "high-shelf"}
+   ]},
+   "why": "Less low-mid mud, a little warmth at 800 Hz and a soft top: a pad should be felt more than heard."
+  },
+  {
+   "id": "chorus",
+   "type": "chorus",
+   "importance": "supporting",
+   "match": {"family": "boss-ce1"},
+   "settings": {"rate": 12, "depth": 30, "mix": 35},
+   "why": "A very slow, shallow chorus for width only. Fast or deep chorus is what gives a warbly, keyboard-like or harmonium-like sound, so it's kept gentle."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "core",
+   "match": {"family": "dual"},
+   "settings": {"division": "1/4", "sync": true, "feedback": 50, "mix": 34, "high_damp": 70, "trails": true},
+   "why": "Long, dark repeats that overlap so notes melt into each other. Dark repeats blur into the pad instead of being heard as echoes."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "core",
+   "match": {"family": "modulated"},
+   "settings": {"decay": 88, "mix": 55, "pre_delay_ms": 30, "high_damp": 60, "trails": true},
+   "why": "A long, softly moving reverb: this is the pad itself. Modulated, not shimmer, so there's no octave-up 'synth' sound."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-swell", "label": "Swell on/off", "input": "switch", "actions": [{"block": "swell", "toggle": true}]},
+  {"id": "exp-reverb", "label": "Pad size", "input": "pedal", "actions": [{"block": "reverb", "setting": "mix", "from": 35, "to": 75}]}
+ ],
+ "notes": "Strat neck pickup, guitar tone knob at about 6 for a softer top. Play slow open chords (Dsus2, Cadd9, Em7, Gsus) or single notes high up the neck and let them ring into each other. The pedal sets how big the pad is; CTRL turns the swell off so you can pick a soft melody over the same wash. Tap the song's tempo so the delays follow the band."
+}

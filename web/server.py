@@ -14,6 +14,8 @@ API (JSON in and out; patch files travel as base64. Only the library (#16) is st
   POST /api/translate {source: prst|zoom|pgp, device} -> make-style result + {missing, source}  (#20)
   GET  /api/ir/cabs                                -> the Ampero's cabs, to find IRs for  (#18)
   POST /api/ir/suggest {cab} or {family, group, size} -> IR packs for that cab  (#18)
+  POST /api/ir/online {cab} or {gear, family, group, size} -> starts a web search for free IRs (#39)
+  GET  /api/ir/online?job=<job>                    -> {status: running|done|error, packs, summary}
   POST /api/ir/convert {files: [{name, data}], channel, keep_delay, normalize} -> converted IRs  (#17)
   POST /api/describe {file, firmware}              -> breakdown (Ampero .prst, Zoom .zoom.json or POD Go .pgp)
   POST /api/apply    {file, firmware, edits}       -> {file, changes, by_hand, breakdown}
@@ -67,6 +69,8 @@ def handle_api(path: str, body: dict | None, query: str = "", key: str | None = 
             return 200, {**patch_api.meta(), **make_api.meta()}
         if path == "/api/ir/cabs" and body is None:
             return 200, ir_api.cabs()
+        if path == "/api/ir/online" and body is None:
+            return 200, ir_api.online_status(query)
         if path == "/api/tones" and body is None:
             return 200, {"tones": make_api.library()}
         if body is None or not isinstance(body, dict):
@@ -81,6 +85,8 @@ def handle_api(path: str, body: dict | None, query: str = "", key: str | None = 
             return 200, ir_api.convert(body)
         if path == "/api/ir/suggest":
             return 200, ir_api.suggest(body)
+        if path == "/api/ir/online":
+            return 200, ir_api.online(body)
         if path == "/api/translate":
             return 200, make_api.translate(body)
         firmware = str(body.get("firmware", "4.0"))

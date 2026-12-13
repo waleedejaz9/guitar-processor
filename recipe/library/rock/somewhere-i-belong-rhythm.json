@@ -1,0 +1,74 @@
+{
+ "recipe_version": 1,
+ "name": "Somewhere I Belong Rhythm",
+ "description": "Chorus rhythm in the style of Linkin Park's 'Somewhere I Belong': a tight Rectifier-style wall, tightened by a low-gain Tube Screamer, mids kept in so the big down-tuned chords stay heavy without the low end blurring. A touch of room, no delay.",
+ "intent": {
+  "styles": ["nu-metal", "rock", "metal"],
+  "role": "rhythm",
+  "references": [
+   {"artist": "Linkin Park", "song": "Somewhere I Belong", "aspect": "the heavy wall of guitar when the chorus hits"}
+  ],
+  "dynamics": "Heavy and tight when you dig in; palm mutes stop dead. Roll the guitar volume to 7 to take the edge off for the pre-chorus."
+ },
+ "guitar": {"profile": "jackson-ke3-emg", "pickup": "bridge"},
+ "tempo": {"bpm": 162, "source": "song"},
+ "output": {"level": 70},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "core",
+   "match": {"family": "isp-decimator"},
+   "settings": {"threshold": 42},
+   "why": "Tight, silent stops between chord hits, the sound of this style. Not set so high that ringing chords get chopped."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 8, "tone": 55, "level": 78},
+   "why": "Almost no drive, lots of level: trims the low flub before the amp, so big low chords stay tight instead of woolly."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "MESA/Boogie Dual Rectifier", "family": "mesa-rectifier", "group": "high-gain-modern", "gain": 3, "voicing": ["tight", "aggressive"]},
+   "settings": {"gain": 55, "bass": 45, "mid": 50, "treble": 58, "presence": 52, "master": 58},
+   "why": "Rectifier-style high gain, just past halfway: heavy and saturated on the EMG 81 without turning into fizz. Mids at noon, not scooped, so it stays big in a band."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"family": "mesa-rectifier", "group": "cab-high-gain", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 90, "high_cut_hz": 7000},
+   "why": "A Rectifier 4x12: the weight of the record. The low cut keeps down-tuned chords from booming; the high cut removes fizz."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 100, "gain_db": 1},
+    {"freq_hz": 400, "gain_db": -2.5},
+    {"freq_hz": 2000, "gain_db": 1.5},
+    {"freq_hz": 6000, "gain_db": -3, "shape": "high-shelf"}
+   ]},
+   "why": "Chest at 100 Hz, less boxiness at 400 Hz, bite at 2 kHz and a soft roll-off up top: a produced, double-tracked-sounding wall instead of raw fizz."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "optional",
+   "match": {"family": "room"},
+   "settings": {"decay": 18, "mix": 8},
+   "why": "Just a small room so it isn't bone-dry. Anything bigger smears the chord stops."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-boost", "label": "Tight boost", "input": "switch", "actions": [{"block": "boost", "toggle": true}]}
+ ],
+ "notes": "Jackson bridge EMG 81. Tune to the song's tuning (check your tab). Pick hard with a stiff pick and mute strings you're not playing; the gate does the rest. CTRL turns the tight boost off for a looser, slightly darker sound. On the Strat or Tele the gain is raised to match and the gate works harder."
+}

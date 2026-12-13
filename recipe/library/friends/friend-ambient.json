@@ -1,0 +1,50 @@
+{
+ "recipe_version": 1,
+ "name": "Friend Ambient",
+ "description": "A friend's Zoom G1X On ambient patch: a deep stereo chorus into a very wet particle reverb. Read from photos of the pedal.",
+ "chain": [
+  {
+   "id": "chorus",
+   "type": "chorus",
+   "enabled": true,
+   "importance": "supporting",
+   "match": {
+    "family": "stereo-chorus"
+   },
+   "why": "Zoom StereoCho: deep, slow chorus, dark tone, a lot of it in the mix.",
+   "settings": {
+    "depth": 91.0,
+    "rate": 65.3,
+    "mix": 60.0,
+    "tone": 50.0,
+    "level": 83.0
+   }
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "enabled": true,
+   "importance": "supporting",
+   "match": {
+    "family": "ambient",
+    "gear": "Line 6 M9 Particle Verb"
+   },
+   "why": "Zoom Particle Reverb: grainy, almost all wet; the space is the sound.",
+   "settings": {
+    "decay": 65.0,
+    "mix": 90.0,
+    "trails": false
+   }
+  }
+ ],
+ "intent": {
+  "styles": [
+   "friend's patch",
+   "pads",
+   "worship"
+  ],
+  "role": "ambient",
+  "dynamics": "Soft and washy; play slow, sparse notes."
+ },
+ "notes": "From a friend's Zoom G1X On (photos of the pedal, 13 Dec 2026). Only the chorus and reverb were photographed; play it into a clean amp."
+}
