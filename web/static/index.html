@@ -94,7 +94,7 @@
             <input id="make-bpm" type="number" min="40" max="250" placeholder="120">
           </label>
           <label class="field">Adjust
-            <input id="make-fix" placeholder="e.g. a bit dark, less boomy" autocomplete="off">
+            <input id="make-fix" placeholder="e.g. make it warm, less boomy" autocomplete="off">
           </label>
         </div>
         <button type="submit" id="make-go" class="primary wide">Make patch</button>
@@ -129,7 +129,7 @@
               <button type="button" id="r-download" class="primary">Download patch (.prst)</button>
               <button type="button" id="r-edit">Open in editor</button>
               <button type="button" id="r-recipe" class="ghost">Download recipe</button>
-              <button type="button" id="r-save" class="ghost">Save to library</button>
+              <button type="button" id="r-save" class="ghost lib-save">Save to library</button>
             </div>
             <details class="probe" id="amp-probe">
               <summary>Help get a Send button for the Ampero: check whether this browser can see it</summary>
@@ -153,6 +153,7 @@
             <div class="result-actions">
               <button type="button" id="pg-download" class="primary">Download preset (.pgp)</button>
               <button type="button" id="pg-edit">Open in editor</button>
+              <button type="button" id="pg-save" class="ghost lib-save">Save to library</button>
               <button type="button" id="pg-recipe" class="ghost">Download recipe</button>
             </div>
             <p class="muted small">Only the Zoom takes a patch straight from the browser; the POD Go takes presets through POD Go Edit. The preset uses POD Go's stock layout: Volume on EXP 2, Wah on EXP 1 (toe switch), FX Loop, Amp, Cab, Preset EQ, plus up to four effects.</p>
@@ -170,6 +171,7 @@
               <button type="button" id="z-store" disabled>Load there</button>
               <button type="button" id="z-edit">Open in editor</button>
               <button type="button" id="z-json" class="ghost">Download (.json)</button>
+              <button type="button" id="z-save" class="ghost lib-save">Save to library</button>
             </div>
             <p class="muted small">"Send" plays the patch at once. "Load there" first switches the pedal to that memory. Either way, press the pedal's store button to keep it: nothing is saved over a patch without you.</p>
             <p id="z-status" class="small muted"></p>
@@ -345,9 +347,9 @@
       </article>
       <article class="card fix">
         <h2>Quick fix</h2>
-        <p class="muted small">Describe what's wrong; the right knobs move a little. Say "a bit" for smaller moves, "very" for bigger.</p>
+        <p class="muted small">Say what bothers you in your own words ("too clinky on the high strings", "make it warm", "notes die too fast"); the right knobs move a little. Add "a bit" for smaller moves, "very" for bigger. Tap the words below to combine them.</p>
         <form id="fix-form" class="fix-row">
-          <input id="fix" placeholder="e.g. a bit harsh and too much reverb" autocomplete="off">
+          <input id="fix" placeholder="e.g. a bit clinky, make it warm" autocomplete="off">
           <button type="submit" class="primary">Apply</button>
         </form>
         <div id="chips" class="chips"></div>
@@ -460,33 +462,44 @@
   </section>
 
   <section id="view-library" hidden>
-    <div class="lib-grid">
-      <aside class="card lib-side">
+    <div id="lib-browse">
+      <header class="lib-head">
+        <div class="lib-heading">
+          <h1>Saved patches</h1>
+          <p id="lib-count" class="muted small"></p>
+        </div>
+        <div class="lib-tools">
+          <input id="lib-filter" type="search" class="filter" placeholder="Search name, song, guitar, amp…" autocomplete="off" aria-label="Search your patches">
+          <select id="lib-guitar" aria-label="Guitar"><option value="">All guitars</option></select>
+          <select id="lib-sort" aria-label="Sort">
+            <option value="updated">Recently changed</option>
+            <option value="title">Name A–Z</option>
+            <option value="rating">Best rated</option>
+          </select>
+        </div>
+        <div class="lib-filters">
+          <div id="lib-devices" class="chipset" role="group" aria-label="Device"></div>
+          <div id="lib-kinds" class="chipset" role="group" aria-label="Kind of sound"></div>
+        </div>
+      </header>
+      <div id="lib-list" class="lib-cards" aria-live="polite"></div>
+      <details class="card lib-settings">
+        <summary>Library settings: your name, and using this library on another device</summary>
         <label class="field">Your name (friends see it on ratings and shared patches)
           <input id="player-name" maxlength="40" autocomplete="off" placeholder="Your name">
         </label>
-        <details class="keybox">
-          <summary>Use this library on another device</summary>
-          <p class="muted small">Your library belongs to a private key kept in this browser. Copy it into another browser (same server) to see the same library there. Don't share it: shared links are for friends.</p>
-          <div class="fix-row">
-            <input id="player-key" readonly aria-label="Your player key">
-            <button type="button" id="key-copy">Copy</button>
-          </div>
-          <div class="fix-row">
-            <input id="key-import" placeholder="Paste a key from your other device" autocomplete="off" aria-label="Key to use">
-            <button type="button" id="key-use">Use</button>
-          </div>
-        </details>
-        <input id="lib-filter" class="filter" placeholder="Search your patches…" autocomplete="off">
-        <div id="lib-list" class="lib-list"></div>
-      </aside>
-      <div id="lib-detail">
-        <article class="card empty"><h2>Your library</h2>
-          <p class="muted">Patches you save from <b>Make a patch</b> or the editor show up here, with every version kept. Share a patch to get a link for friends: they can download it, rate it and save a copy.</p>
-          <p class="empty-actions"><a class="button primary" href="#make">Make a patch</a> <a class="button" href="#open">Open a patch file</a></p>
-        </article>
-      </div>
+        <p class="muted small">Your library belongs to a private key kept in this browser. Copy it into another browser (same server) to see the same library there. Don't share it: shared links are for friends.</p>
+        <div class="fix-row">
+          <input id="player-key" readonly aria-label="Your player key">
+          <button type="button" id="key-copy">Copy</button>
+        </div>
+        <div class="fix-row">
+          <input id="key-import" placeholder="Paste a key from your other device" autocomplete="off" aria-label="Key to use">
+          <button type="button" id="key-use">Use</button>
+        </div>
+      </details>
     </div>
+    <div id="lib-detail" class="lib-detail" hidden></div>
   </section>
 </main>
 

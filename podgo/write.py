@@ -36,7 +36,7 @@ from validate import SCHEMA, TAXONOMY, delay_ms, schema_errors, tone_checks  # n
 from write import graphic_gains, merge_eqs, score  # noqa: E402  (ampero/write.py: device-neutral parts)
 
 from podgo import pgp  # noqa: E402
-from zoom.write import fit_name  # noqa: E402
+from zoom.write import fit_name, patch_name  # noqa: E402
 
 TYPE_CLASS = {t: cls for cls, types in TAXONOMY["types"].items() for t in types}
 IMPORTANCE = {"core": 0, "supporting": 1, "optional": 2}
@@ -595,7 +595,7 @@ def write(recipe: dict, pickup: str | None = None, device: str = "podgo",
 
     # Name, device, firmware.
     meta = doc["data"]["meta"]
-    meta["name"] = fit_name(recipe["name"], pgp.NAME_MAX)
+    meta["name"] = patch_name(recipe, pgp.NAME_MAX)
     meta["modifieddate"] = int(time.time())
     doc["data"]["device"] = pgp.DEVICE_IDS[device]
     doc["data"]["device_version"] = pgp.version_word()

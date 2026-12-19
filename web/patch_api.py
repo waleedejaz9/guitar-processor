@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 for d in ("ampero", "recipe", "guitars"):
     sys.path.insert(0, str(ROOT / d))
 from check import check, stored_range  # noqa: E402
-from fix import FIXES, fix_patch  # noqa: E402
+from fix import FIXES, GROUPS as FIX_GROUPS, fix_patch  # noqa: E402
 from prst import (CURVES, FIRMWARES, IDS, NAME_MAX, OLDER_FORMATS, SLOT_NAMES, Patch,  # noqa: E402
                   identify, load_catalog)
 from retempo import SYNC_FOR, retempo_patch  # noqa: E402
@@ -48,11 +48,6 @@ from write import _opts, default_value, number_index  # noqa: E402
 DEVICE_INFO = {"device": "ampero", "device_id": "ampero", "device_name": "Hotone Ampero MP-100",
                "name_max": NAME_MAX, "ext": "prst"}
 
-FIX_EXAMPLES = {"harsh": "too harsh", "fizzy": "fizzy", "dark": "too dark", "boomy": "too boomy",
-                "muddy": "muddy", "thin": "too thin", "honky": "honky", "scooped": "lost in the mix",
-                "gain_down": "too much gain", "gain_up": "more gain", "reverb_down": "too much reverb",
-                "reverb_up": "more reverb", "delay_down": "too much delay", "delay_up": "more delay",
-                "noisy": "too noisy", "squashed": "too squashed", "loud": "too loud", "quiet": "too quiet"}
 VERSION_OFF = 0x0C
 TEMPO_OFF = 0x1B8
 MAX_FILE = 64 * 1024
@@ -575,4 +570,5 @@ def _unsync(slot_name, s, names, model, sync_name, tempo, edited) -> list[str]:
 
 def meta() -> dict:
     return {"firmwares": list(FIRMWARES), "name_max": NAME_MAX,
-            "fixes": [{"id": f.id, "what": f.what, "example": FIX_EXAMPLES.get(f.id, f.id.replace("_", " "))} for f in FIXES]}
+            "fixes": [{"id": f.id, "what": f.what, "example": f.example, "group": f.group} for f in FIXES],
+            "fix_groups": FIX_GROUPS}

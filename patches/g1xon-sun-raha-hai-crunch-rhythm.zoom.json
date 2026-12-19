@@ -1,0 +1,81 @@
+{
+ "patch": {
+  "name": "SunRaCrnch",
+  "effects": [
+   {
+    "model": "ZNR",
+    "on": true,
+    "values": {
+     "THRSH": 5,
+     "DETCT": "GtrIn",
+     "Level": 100
+    },
+    "block": "gate"
+   },
+   {
+    "model": "T Scream",
+    "on": true,
+    "values": {
+     "Gain": 13,
+     "Tone": 50,
+     "Level": 118
+    },
+    "block": "push"
+   },
+   {
+    "model": "MS CRUNCH",
+    "on": true,
+    "values": {
+     "Gain": 53,
+     "Tube": 50,
+     "Level": 105,
+     "Trebl": 55,
+     "Middl": 62,
+     "Bass": 45,
+     "Prese": 48,
+     "CAB": "HW STACK 4x12",
+     "OUT": "LINE"
+    },
+    "block": "amp"
+   },
+   {
+    "model": "GraphicEQ",
+    "on": true,
+    "values": {
+     "160Hz": 2,
+     "400Hz": -2,
+     "800Hz": 1,
+     "3.2kHz": -2,
+     "6.4kHz": 0,
+     "12kHz": 0,
+     "Level": 100
+    },
+    "block": "eq"
+   },
+   {
+    "model": "Plate",
+    "on": true,
+    "values": {
+     "PreD": 20,
+     "Decay": 30,
+     "Mix": 14,
+     "Color": 50,
+     "LoDMP": 50,
+     "HiDMP": 50,
+     "Tail": "OFF",
+     "Level": 100
+    },
+    "block": "reverb"
+   }
+  ],
+  "level": 118,
+  "device": "g1xon"
+ },
+ "recipe": {
+  "guitar": {
+   "profile": "squier-affinity-strat-jr-hss",
+   "pickup": "bridge"
+  }
+ },
+ "tempo": 90
+}

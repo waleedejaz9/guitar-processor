@@ -1,7 +1,7 @@
 """Library routes (#16). Called from server.handle_api with the player taken from request headers.
 
   GET  /api/library/mine?q=                     my patches
-  POST /api/library/save    {file, firmware, note, recipe?, title?, guitar?, token?}   token -> new version
+  POST /api/library/save    {file (.prst, .zoom.json or .pgp), firmware, note, recipe?, title?, guitar?, token?}   token -> new version
   GET  /api/library/p/<token>                   patch, versions, ratings (owner, or anyone if shared)
   GET  /api/library/p/<token>/v/<n>             one version's file (+ recipe)
   POST /api/library/p/<token>/rate    {stars, comment}    (stars 0 removes my rating)
@@ -17,6 +17,7 @@ import os
 import re
 from urllib.parse import parse_qs
 
+import device_edit
 import patch_api
 from library import DEFAULT_DB, Forbidden, Library, NotFound, Player
 
@@ -43,6 +44,14 @@ def _file(body: dict) -> bytes:
         raise ValueError("file must be base64") from None
 
 
+def breakdown(data: bytes, firmware: str = "4.0") -> dict:
+    """The file's breakdown, for any device the site reads (Ampero .prst, Zoom .zoom.json, POD Go .pgp)."""
+    device = device_edit.detect(data)
+    if device == "ampero":
+        return {**patch_api.describe(data, firmware), **patch_api.DEVICE_INFO}
+    return device_edit.describe(data, device)
+
+
 def handle(path: str, query: str, body: dict | None, key: str | None, name: str | None) -> tuple[int, dict]:
     try:
         player = Player(key, name) if key else None
@@ -64,12 +73,15 @@ def handle(path: str, query: str, body: dict | None, key: str | None, name: str 
         if path == "/api/library/save":
             data = _file(body)
             firmware = str(body.get("firmware", "4.0"))
-            info = patch_api.describe(data, firmware)  # validates the file
+            info = breakdown(data, firmware)  # validates the file
             recipe = body.get("recipe")
             if recipe is not None and not isinstance(recipe, dict):
                 raise ValueError("recipe must be an object")
-            guitar = body.get("guitar") or (recipe or {}).get("guitar", {}).get("profile")
-            return 200, lib().save(player, data, name=info["name"], firmware=firmware, summary=info["summary"],
+            made_for = info.get("made_for")
+            guitar = (body.get("guitar") or (recipe or {}).get("guitar", {}).get("profile")
+                      or (made_for.get("profile") if isinstance(made_for, dict) else made_for))
+            return 200, lib().save(player, data, name=info["name"], firmware=info.get("firmware") or "",
+                                   summary=info["summary"], device=info["device_id"],
                                    note=body.get("note") or "", recipe=recipe, title=body.get("title"),
                                    guitar=str(guitar) if guitar else None, token=body.get("token") or None)
         if not m or not m.group(2) or m.group(3):

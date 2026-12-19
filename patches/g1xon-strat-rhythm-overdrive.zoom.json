@@ -1,0 +1,79 @@
+{
+ "patch": {
+  "name": "StratRhy",
+  "effects": [
+   {
+    "model": "ZNR",
+    "on": true,
+    "values": {
+     "THRSH": 9,
+     "DETCT": "GtrIn",
+     "Level": 100
+    },
+    "block": "gate"
+   },
+   {
+    "model": "T Scream",
+    "on": true,
+    "values": {
+     "Gain": 20,
+     "Tone": 45,
+     "Level": 120
+    },
+    "block": "push"
+   },
+   {
+    "model": "MS CRUNCH",
+    "on": true,
+    "values": {
+     "Gain": 58,
+     "Tube": 50,
+     "Level": 105,
+     "Trebl": 52,
+     "Middl": 62,
+     "Bass": 42,
+     "Prese": 42,
+     "CAB": "HW STACK 4x12",
+     "OUT": "LINE"
+    },
+    "block": "amp"
+   },
+   {
+    "model": "GraphicEQ",
+    "on": true,
+    "values": {
+     "160Hz": 3,
+     "400Hz": -2,
+     "800Hz": 0,
+     "3.2kHz": -4,
+     "6.4kHz": -2,
+     "12kHz": 0,
+     "Level": 100
+    },
+    "block": "eq"
+   },
+   {
+    "model": "Room",
+    "on": true,
+    "values": {
+     "Decay": 8,
+     "Tone": 5,
+     "Mix": 12,
+     "PreD": 10,
+     "Level": 100,
+     "Tail": "OFF"
+    },
+    "block": "reverb"
+   }
+  ],
+  "level": 110,
+  "device": "g1xon"
+ },
+ "recipe": {
+  "guitar": {
+   "profile": "strat-mex-pickups",
+   "pickup": "bridge"
+  }
+ },
+ "tempo": 100
+}

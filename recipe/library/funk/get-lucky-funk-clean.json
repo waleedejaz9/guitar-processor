@@ -1,0 +1,66 @@
+{
+ "recipe_version": 1,
+ "name": "Get Lucky Funk Clean",
+ "description": "Nile Rodgers-style funk rhythm in the style of Daft Punk's 'Get Lucky': a squeaky-clean, tightly compressed single-coil chop with a glassy, bright upper-mid snap and almost no low end, recorded-dry with only a hint of room. Every 16th-note scratch is even and percussive.",
+ "intent": {
+  "styles": ["funk", "disco", "pop"],
+  "role": "rhythm",
+  "references": [
+   {"artist": "Daft Punk", "song": "Get Lucky", "aspect": "the clean, chopping funk rhythm guitar"}
+  ],
+  "dynamics": "Completely clean at any picking strength; the compressor evens out the 16th-note strums so the muted scratches and the chord stabs come out at the same level."
+ },
+ "guitar": {"profile": "squier-affinity-strat-jr-hss", "pickup": "neck+middle"},
+ "tempo": {"bpm": 116, "source": "song"},
+ "output": {"level": 64},
+ "chain": [
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "core",
+   "match": {"family": "dyna-comp"},
+   "settings": {"sustain": 55, "level": 50},
+   "why": "The heart of the funk sound: squashes every strum to the same level, so fast muted scratches and chord stabs sit evenly and snap. A Ross/Dyna-style comp gives the classic 'squeezed' funk attack."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"family": "fender-blackface", "group": "clean-american", "gain": 0, "voicing": ["headroom", "bright"]},
+   "settings": {"gain": 28, "bass": 30, "mid": 55, "treble": 62, "presence": 50, "master": 55, "bright": true},
+   "why": "A big, clean Fender-style amp with lots of headroom: no breakup at all, bass low so the chops stay out of the bass guitar's way, treble up for sparkle."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"group": "cab-american", "size": "2x12"},
+   "settings": {"mic": "condenser", "mic_position": "cap-edge", "low_cut_hz": 150, "high_cut_hz": 9000},
+   "why": "An open-back 2x12, with a high low cut: funk rhythm guitar lives in the upper mids, and the low end belongs to the bass."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "core",
+   "settings": {"bands": [
+    {"freq_hz": 125, "gain_db": -4, "shape": "low-shelf"},
+    {"freq_hz": 400, "gain_db": -2},
+    {"freq_hz": 2000, "gain_db": 2.5},
+    {"freq_hz": 4000, "gain_db": 1.5}
+   ]},
+   "why": "The 'Get Lucky' snap: low end off, less low-mid boxiness, and a lift at 2-4 kHz where the pick click and the glassy chord sparkle live."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "optional",
+   "match": {"family": "room"},
+   "settings": {"decay": 15, "mix": 8},
+   "why": "Just a hint of room so it isn't bone-dry. Funk rhythm is played tight and dry: any more and the 16ths blur."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-comp", "label": "Compressor", "input": "switch", "actions": [{"block": "compressor", "toggle": true}]}
+ ],
+ "notes": "Position 4 (neck + middle) for the glassy 'quack'; the middle pickup alone is a little punchier. Play 16th notes with a loose wrist and keep strumming even on the muted 'scratch' notes; fret the chords high on the neck (around the 9th-14th frets, Bm7, D, F#m7, E shapes) and let only the stabs ring. Light strings and a medium pick help."
+}

@@ -90,6 +90,16 @@ class Result:
         return "\n".join(lines)
 
 
+NAME_ABBR = {"rhythm": "Rhy", "ambient": "Amb", "overdrive": "OD", "distortion": "Dist", "clean": "Cln",
+             "delay": "Dly", "reverb": "Verb"}
+
+
+def patch_name(recipe: dict, limit: int = NAME_MAX) -> str:
+    """The name to store in the patch: the recipe's own short_name when it fits, else the name fitted."""
+    short = " ".join(re.sub(r"[^ -~]", "", str(recipe.get("short_name") or "")).split())
+    return short if short and len(short) <= limit else fit_name(recipe["name"], limit)
+
+
 def fit_name(name: str, limit: int = NAME_MAX) -> str:
     """Fit a name into the pedal's 10 characters: whole words, or the
     first word plus the others without vowels when that keeps more words
@@ -97,6 +107,14 @@ def fit_name(name: str, limit: int = NAME_MAX) -> str:
     name = " ".join(re.sub(r"[^ -~]", "", name).split())
     if len(name) <= limit:
         return name
+    # Cheap, readable steps first: drop a "(...)" note, then common abbreviations, then run the
+    # words together ('Gospel Jazz Clean' -> 'GospelJazzClean' on a 16-character Ampero).
+    bare = " ".join(re.sub(r"\([^)]*\)", " ", name).split()) or name
+    abbr = " ".join(NAME_ABBR.get(w.lower(), w) for w in bare.split())
+    for cand in (bare, abbr, bare.replace(" ", ""), abbr.replace(" ", "")):
+        if len(cand) <= limit:
+            return cand
+    name = bare
     words = name.split()
 
     def join(ws):
@@ -279,8 +297,25 @@ def _freq(name: str) -> float | None:
 
 
 # --- model choice -------------------------------------------------------------
-def pick(block: dict, device: str) -> tuple[dict | None, list[str], float, str | None]:
-    """Best sendable effect for a block, plus a PEDAL effect that would suit it better (G1Xon), if any."""
+DELAY_KIN = {"analog": "tape", "tape": "analog"}   # the closest sound when the asked-for family can't be used
+
+
+def _too_short(block: dict, m: dict, bpm: float) -> bool:
+    """A delay whose longest time can't reach the time the block asks for (repeats would miss the beat)."""
+    st = block.get("settings", {})
+    ms = delay_ms(st["division"], bpm) if "division" in st else st.get("time_ms")
+    if block["type"] != "delay" or not ms:
+        return False
+    params = {q["name"]: q for q in m.get("params", [])}
+    tp = first(list(params), "Time", "DELAY", "TimeL")
+    rng = numeric_range(params[tp]["range"]) if tp else None
+    return bool(rng) and ms > rng[1]
+
+
+def pick(block: dict, device: str, bpm: float = 120) -> tuple[dict | None, list[str], float, str | None]:
+    """Best sendable effect for a block, plus a PEDAL effect that would suit it better (G1Xon), if any.
+    A delay too short for the asked-for time loses 60 points, so one that reaches it wins (missed beats
+    are worse than the wrong flavour); then the nearest flavour, tape for analog, gets a small lead."""
     if block["type"] in EQ_TYPES:
         name = "GraphicEQ" if block["type"] == "graphic-eq" or block.get("settings", {}).get("bands") else "ParaEQ"
         return MODELS[name], ["type"], 100.0, None
@@ -291,6 +326,10 @@ def pick(block: dict, device: str) -> tuple[dict | None, list[str], float, str |
         s = score(block, m)
         if not s:
             continue
+        if _too_short(block, m, bpm):
+            s = (s[0] - 60, s[1])
+        elif block["type"] == "delay" and DELAY_KIN.get(block.get("match", {}).get("family")) == m.get("tags", {}).get("family"):
+            s = (s[0] + 10, s[1])
         if m["name"] not in SENDABLE:
             if pedal is None or s[0] > pedal[0]:
                 pedal = (s[0], m["name"])
@@ -335,7 +374,7 @@ def write(recipe: dict, device: str = "g1xon", pickup: str | None = None, out: s
     effects, choices = [], []
     amp_effect = None
     for b in fx:
-        model, matched, _, alt = pick(b, device)
+        model, matched, _, alt = pick(b, device, bpm)
         if alt:
             by_hand.append(f"{b['id']}: on the G1Xon, {alt} (moved by the expression pedal) suits this better than "
                            f"{model['name'] if model else 'what was sent'}; swap it in on the pedal (pedal effects "
@@ -385,7 +424,7 @@ def write(recipe: dict, device: str = "g1xon", pickup: str | None = None, out: s
                            f"G1on/G1Xon patches yet")
 
     level = level_value(recipe["output"]["level"]) if "output" in recipe else 100
-    name = fit_name(recipe["name"])
+    name = patch_name(recipe)
     return Result(ZoomPatch(name, effects, min(120, level), device), choices, dropped, by_hand, changes)
 
 

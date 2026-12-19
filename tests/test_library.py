@@ -136,6 +136,26 @@ def test_player_key_is_hashed_and_file_persists():
         del lib, again
 
 
+def test_zoom_and_pod_go_patches():
+    fresh()
+    zoom = (ROOT / "patches/g1xon-get-lucky-funk.zoom.json").read_bytes()
+    st, r = call("/api/library/save", {"file": base64.b64encode(zoom).decode(), "title": "Get Lucky"}, OWNER, "Owner")
+    assert st == 200, r
+    _, d = call(f"/api/library/p/{r['token']}", None, OWNER)
+    assert d["device"] == "zoom-g1x-on" and d["guitar"] == "squier-affinity-strat-jr-hss"
+    assert "FD COMBO" in d["latest"]["summary"] and not d["latest"]["firmware"]
+    _, v = call(f"/api/library/p/{r['token']}/v/1", None, OWNER)
+    assert base64.b64decode(v["file"]) == zoom
+    # an Ampero file can't become a version of a Zoom patch
+    st, err = call("/api/library/save", {"file": FILE, "token": r["token"]}, OWNER, "Owner")
+    assert st == 400 and "different device" in err["error"], err
+    pgp = next((ROOT / "patches").rglob("*.pgp"), None)
+    if pgp:
+        st, r = call("/api/library/save", {"file": base64.b64encode(pgp.read_bytes()).decode()}, OWNER, "Owner")
+        assert st == 200 and call(f"/api/library/p/{r['token']}", None, OWNER)[1]["device"] == "podgo", r
+    assert save()["token"]  # Ampero still works
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

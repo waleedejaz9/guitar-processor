@@ -536,7 +536,10 @@ function route() {
   const h = location.hash;
   const m = h.match(/^#p\/([A-Za-z0-9_-]{8,40})$/);
   if (m) { lib.current = m[1]; showView("library", h); }
-  else if (["#make", "#open", "#library", "#translate", "#irs"].includes(h)) showView(h.slice(1));
+  else if (["#make", "#open", "#library", "#translate", "#irs"].includes(h)) {
+    if (h === "#library") lib.current = null;
+    showView(h.slice(1));
+  }
   else showView("start");
 }
 
@@ -612,7 +615,7 @@ function useCases() {
       } },
     { title: "Share a tone with friends", art: Art.pedal("chorus", { on: true }),
       text: "Save patches to your library with every version, share a link; friends can copy, rate and remake it for their gear.",
-      go: () => showView("library") },
+      go: () => { lib.current = null; showView("library"); } },
     { title: "Make my cab sound real (IRs)", art: Art.cab("2x12"),
       text: "Find impulse responses for the cab in your patch, or convert IR files so your device can load them.",
       go: () => showView("irs") },
@@ -644,44 +647,154 @@ function renderStart() {
 }
 
 // --- library (#16) ----------------------------------------------------------------
-const lib = { list: [], current: null, detail: null };
+const lib = { list: [], current: null, detail: null, device: "", kind: "" };
 const when = (s) => new Date(s * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
 const starText = (avg) => avg == null ? "not rated" : "★".repeat(Math.round(avg)) + "☆".repeat(5 - Math.round(avg)) + ` ${avg.toFixed(1)}`;
 const guitarName = (id) => (make.guitars.find((g) => g.id === id) || {}).name || id || "";
+const libGuitar = (id) => guitarName(id).replace(/\s*\(.*\)\s*$/, "").replace(/^Squier Affinity /, "Squier ");
+const LIB_DEVICES = { ampero: ["Ampero", "prst"], "zoom-g1x-on": ["Zoom G1X On", "zoom.json"],
+  "zoom-g1-on": ["Zoom G1 On", "zoom.json"], podgo: ["POD Go", "pgp"] };
+const libDevice = (d) => (LIB_DEVICES[d] || [d || "Ampero"])[0];
+const libExt = (d) => (LIB_DEVICES[d] || [, "prst"])[1];
+const devKey = (d) => (d || "ampero").startsWith("zoom") ? "zoom" : d === "podgo" ? "podgo" : "ampero";
+const KINDS = ["Clean", "Edge of breakup", "Crunch", "High gain", "Ambient", "Acoustic"];
+const kindKey = (k) => (k || "other").toLowerCase().replace(/[^a-z]+/g, "-");
+// The chain as players name the blocks; cab, EQ and gate are left out to keep the card readable.
+const BLOCK_WORDS = { compressor: "Comp", overdrive: "Drive", distortion: "Dist", fuzz: "Fuzz", boost: "Boost",
+  amp: "Amp", chorus: "Chorus", flanger: "Flanger", phaser: "Phaser", tremolo: "Trem", vibrato: "Vibe", univibe: "Vibe",
+  rotary: "Rotary", delay: "Delay", reverb: "Reverb", "auto-swell": "Swell", volume: "Swell", wah: "Wah", pitch: "Pitch",
+  octave: "Octave", "acoustic-sim": "Acoustic", "acoustic-body": "Body" };
+const BLOCK_FAMILY = { Comp: "dyn", Swell: "dyn", Drive: "drive", Dist: "drive", Fuzz: "drive", Boost: "drive", Amp: "amp",
+  Acoustic: "amp", Body: "amp", Chorus: "mod", Flanger: "mod", Phaser: "mod", Trem: "mod", Vibe: "mod", Rotary: "mod",
+  Wah: "mod", Pitch: "mod", Octave: "mod", Delay: "time", Reverb: "time" };
+function chainPills(look, big = false) {
+  const seen = [];
+  for (const b of (look && look.chain) || []) {
+    const w = BLOCK_WORDS[b.type];
+    if (w && !seen.some((x) => x.w === w)) seen.push({ w, on: b.on !== false });
+  }
+  return el("div", { class: "pills" + (big ? " big" : "") }, seen.flatMap((x, i) => [
+    i ? el("span", { class: "pill-arrow", "aria-hidden": "true" }, "›") : null,
+    el("span", { class: `pill fam-${BLOCK_FAMILY[x.w] || "amp"}${x.on ? "" : " off"}`,
+                 title: x.on ? "" : "Off when the patch loads (a footswitch brings it in)" }, x.w)]));
+}
+function ago(s) {
+  const d = Date.now() / 1000 - s;
+  if (d < 90) return "just now";
+  if (d < 3600) return `${Math.round(d / 60)} min ago`;
+  if (d < 86400) return `${Math.round(d / 3600)} h ago`;
+  if (d < 86400 * 14) return `${Math.round(d / 86400)} days ago`;
+  return new Date(s * 1000).toLocaleDateString([], { dateStyle: "medium" });
+}
+const roleWord = (r) => ({ lead: "Lead", rhythm: "Rhythm", ambient: "", clean: "" })[r] ?? "";
 
 async function loadLibrary() {
   try {
-    lib.list = (await api("/api/library/mine?q=" + encodeURIComponent($("lib-filter").value.trim()))).patches;
+    lib.list = (await api("/api/library/mine")).patches;
   } catch (e) {
     return toast(e.message, true);
   }
+  renderLibFilters();
   renderLibList();
   if (lib.current) openLibPatch(lib.current);
+  else showLibBrowse();
+}
+
+function showLibBrowse() {
+  $("lib-browse").hidden = false;
+  $("lib-detail").hidden = true;
+}
+
+function libMatches(p, ignore = "") {
+  const q = $("lib-filter").value.trim().toLowerCase();
+  if (ignore !== "device" && lib.device && devKey(p.device) !== lib.device) return false;
+  if (ignore !== "kind" && lib.kind && kindKey(p.look && p.look.character) !== lib.kind) return false;
+  if ($("lib-guitar").value && p.guitar !== $("lib-guitar").value) return false;
+  if (!q) return true;
+  const hay = [p.title, guitarName(p.guitar), libDevice(p.device), p.look && p.look.character, p.look && p.look.role,
+    p.latest && p.latest.summary, p.owner_name].filter(Boolean).join(" ").toLowerCase();
+  return q.split(/\s+/).every((w) => hay.includes(w));
+}
+
+function renderLibFilters() {
+  const seg = (box, items, current, set, ignore) => box.replaceChildren(...items.map(([key, label, cls]) => {
+    const n = lib.list.filter((p) => libMatches(p, ignore) && (!key || (ignore === "device" ? devKey(p.device) : kindKey(p.look && p.look.character)) === key)).length;
+    return el("button", { type: "button", class: `seg-btn ${cls || ""}`, "aria-pressed": String(current === key),
+      disabled: key && !n && current !== key ? true : null,
+      onclick: () => { set(current === key ? "" : key); renderLibFilters(); renderLibList(); } },
+      label, el("span", { class: "seg-n" }, String(n)));
+  }));
+  const devs = [...new Set(lib.list.map((p) => devKey(p.device)))];
+  seg($("lib-devices"), [["", "All devices"], ...["ampero", "zoom", "podgo"].filter((d) => devs.includes(d))
+    .map((d) => [d, { ampero: "Ampero", zoom: "Zoom G1X On", podgo: "POD Go" }[d], `dev-${d}`])], lib.device, (v) => { lib.device = v; }, "device");
+  const kinds = KINDS.filter((k) => lib.list.some((p) => p.look && p.look.character === k));
+  seg($("lib-kinds"), [["", "Every sound"], ...kinds.map((k) => [kindKey(k), k, `kind-${kindKey(k)}`])], lib.kind, (v) => { lib.kind = v; }, "kind");
+  const gsel = $("lib-guitar"), had = gsel.value;
+  const gs = [...new Set(lib.list.map((p) => p.guitar).filter(Boolean))];
+  gsel.replaceChildren(el("option", { value: "" }, "All guitars"), ...gs.map((g) => el("option", { value: g }, libGuitar(g))));
+  gsel.value = gs.includes(had) ? had : "";
+}
+
+function libCard(p) {
+  const look = p.look || {}, kind = kindKey(look.character);
+  return el("button", { type: "button", class: `lib-card dev-${devKey(p.device)} kind-${kind}`,
+    "aria-label": `${p.title}, ${libDevice(p.device)}${look.character ? ", " + look.character : ""}`,
+    onclick: () => { lib.current = p.token; showView("library", `#p/${p.token}`); } },
+    el("div", { class: "lc-band", "aria-hidden": "true" }),
+    el("div", { class: "lc-top" },
+      el("span", { class: `dev-badge dev-${devKey(p.device)}` }, libDevice(p.device)),
+      look.character ? el("span", { class: `kind-tag kind-${kind}` }, look.character) : null,
+      roleWord(look.role) ? el("span", { class: "role-tag" }, roleWord(look.role)) : null,
+      p.shared ? el("span", { class: "badge on" }, "shared") : null),
+    el("div", { class: "lc-title" }, p.title),
+    el("div", { class: "lc-guitar" }, [libGuitar(p.guitar), look.pickup ? `${look.pickup} pickup` : ""].filter(Boolean).join(" · ") || " "),
+    chainPills(look),
+    el("div", { class: "lc-foot" },
+      el("span", {}, `v${p.versions}`),
+      el("span", { class: p.rating.average == null ? "muted" : "stars-static" }, p.rating.average == null ? "not rated" : starText(p.rating.average)),
+      el("span", { class: "muted" }, ago(p.updated))));
 }
 
 function renderLibList() {
-  $("lib-list").replaceChildren(...(lib.list.length ? lib.list.map((p) => el("button", {
-    type: "button", class: "lib-item", "aria-current": String(p.token === lib.current),
-    onclick: () => { lib.current = p.token; showView("library", `#p/${p.token}`); },
-  }, el("div", { class: "t" }, p.title, p.shared ? el("span", { class: "badge on" }, "shared") : null),
-     el("div", { class: "m" }, [`v${p.versions}`, guitarName(p.guitar), starText(p.rating.average), `updated ${when(p.updated)}`]
-       .filter(Boolean).join(" · "))))
-    : [el("p", { class: "muted small" }, $("lib-filter").value ? "Nothing matches." : "No saved patches yet.")]));
+  const sort = $("lib-sort").value;
+  const shown = lib.list.filter((p) => libMatches(p)).sort((a, b) =>
+    sort === "title" ? a.title.localeCompare(b.title)
+    : sort === "rating" ? ((b.rating.average ?? -1) - (a.rating.average ?? -1)) || b.updated - a.updated
+    : b.updated - a.updated);
+  const total = lib.list.length;
+  $("lib-count").textContent = !total ? "" : shown.length === total ? `${total} patch${total === 1 ? "" : "es"}`
+    : `${shown.length} of ${total} patches`;
+  if (!total) {
+    return $("lib-list").replaceChildren(el("article", { class: "card empty lib-empty" }, el("h2", {}, "No saved patches yet"),
+      el("p", { class: "muted" }, "Patches you save from Make a patch or the editor show up here, with every version kept. Share one to get a link for friends: they can download it, rate it and save a copy."),
+      el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"), " ",
+        el("a", { class: "button", href: "#open" }, "Open a patch file"))));
+  }
+  $("lib-list").replaceChildren(...(shown.length ? shown.map(libCard) : [el("article", { class: "card empty lib-empty" },
+    el("p", { class: "muted" }, "Nothing matches."),
+    el("p", {}, el("button", { type: "button", onclick: () => {
+      lib.device = lib.kind = ""; $("lib-filter").value = ""; $("lib-guitar").value = ""; renderLibFilters(); renderLibList();
+    } }, "Show all patches")))]));
 }
 
 async function openLibPatch(token) {
+  $("lib-browse").hidden = true;
+  $("lib-detail").hidden = false;
   try {
     lib.detail = await api(`/api/library/p/${token}`);
   } catch (e) {
     lib.detail = null;
-    $("lib-detail").replaceChildren(el("article", { class: "card empty" }, el("h2", {}, "Patch not found"),
+    $("lib-detail").replaceChildren(backLink(), el("article", { class: "card empty" }, el("h2", {}, "Patch not found"),
       el("p", { class: "muted" }, "The link may be wrong (check it was copied whole), or the owner stopped sharing it. Ask them to send it again."),
       el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"), " ",
         el("a", { class: "button", href: "#start" }, "Start page"))));
     return;
   }
   renderLibDetail();
-  renderLibList();
+}
+
+function backLink() {
+  return el("p", { class: "lib-back" }, el("a", { href: "#library", onclick: () => { lib.current = null; } }, "← All saved patches"));
 }
 
 function shareUrl(token) {
@@ -703,9 +816,10 @@ async function openVersion(n, alsoDownload = false) {
   const p = lib.detail;
   try {
     const v = await api(`/api/library/p/${p.token}/v/${n}`);
-    if (alsoDownload) return savePatch(v.file, v.name);
-    const breakdown = await api("/api/describe", { file: v.file, firmware: v.firmware });
-    openPatch(v.file, `${v.name}.prst`, breakdown, { token: p.token, mine: p.mine, version: n, title: p.title, owner: p.owner_name });
+    const ext = libExt(p.device);
+    if (alsoDownload) return savePatch(v.file, v.name, ext);
+    const breakdown = await api("/api/describe", { file: v.file, firmware: v.firmware || state.firmware });
+    openPatch(v.file, `${v.name}.${ext}`, breakdown, { token: p.token, mine: p.mine, version: n, title: p.title, owner: p.owner_name });
   } catch (e) {
     toast(e.message, true);
   }
@@ -726,7 +840,7 @@ function starPicker(current, onPick) {
 }
 
 function renderLibDetail() {
-  const p = lib.detail;
+  const p = lib.detail, look = p.look || {}, kind = kindKey(look.character), latest = p.history[0];
   const mineRating = p.ratings.find((r) => r.mine);
   let stars = mineRating ? mineRating.stars : 0;
   const comment = el("input", { class: "filter", maxlength: 500, placeholder: "A note for the owner (optional)",
@@ -735,17 +849,39 @@ function renderLibDetail() {
   const drawPicker = () => picker.replaceChildren(starPicker(stars, (i) => { stars = i; drawPicker(); }));
   drawPicker();
 
-  const head = el("article", { class: "card" },
-    p.mine
-      ? el("input", { class: "title-input", value: p.title, maxlength: 60, "aria-label": "Title",
-          onchange: async (ev) => { if (await libAction("update", { title: ev.target.value }, "Renamed.")) loadLibrary(); } })
-      : el("div", { class: "model big" }, p.title),
-    el("div", { class: "based" }, [p.mine ? "Yours" : `Shared by ${p.owner_name}`, guitarName(p.guitar),
-      `${p.versions} version${p.versions === 1 ? "" : "s"}`, p.copied_from ? "a copy of a friend's patch" : ""].filter(Boolean).join(" · "),
+  const facts = [
+    ["Device", libDevice(p.device)],
+    ["Guitar", libGuitar(p.guitar) || "any"],
+    look.pickup ? ["Pickup", look.pickup] : null,
+    look.bpm ? ["Tempo", `${look.bpm} BPM`] : null,
+    ["Versions", String(p.versions)],
+    ["Rating", p.rating.average == null ? "not rated" : `${starText(p.rating.average)} (${p.rating.count})`],
+  ].filter(Boolean);
+
+  const hero = el("article", { class: `card lib-hero dev-${devKey(p.device)} kind-${kind}` },
+    el("div", { class: "lc-band", "aria-hidden": "true" }),
+    el("div", { class: "lc-top" },
+      el("span", { class: `dev-badge dev-${devKey(p.device)}` }, libDevice(p.device)),
+      look.character ? el("span", { class: `kind-tag kind-${kind}` }, look.character) : null,
+      roleWord(look.role) ? el("span", { class: "role-tag" }, roleWord(look.role)) : null,
       el("span", { class: "badge" + (p.shared ? " on" : "") }, p.shared ? "shared" : "private")),
-    el("p", {}, el("span", { class: "stars-static" }, starText(p.rating.average)),
-      p.rating.count ? el("span", { class: "muted small" }, ` from ${p.rating.count} rating${p.rating.count > 1 ? "s" : ""}`) : null),
-    p.latest ? el("p", { class: "small" }, p.latest.summary) : null,
+    p.mine
+      ? el("input", { class: "title-input hero-title", value: p.title, maxlength: 60, "aria-label": "Title (click to rename)",
+          onchange: async (ev) => { if (await libAction("update", { title: ev.target.value }, "Renamed.")) openLibPatch(p.token); } })
+      : el("h1", { class: "hero-title" }, p.title),
+    el("p", { class: "muted small hero-by" }, p.mine ? `Yours · updated ${ago(p.updated)}` : `Shared by ${p.owner_name} · updated ${ago(p.updated)}`,
+      p.copied_from ? " · a copy of a friend's patch" : ""),
+    chainPills(look, true),
+    p.latest ? el("p", { class: "hero-summary" }, p.latest.summary) : null,
+    el("dl", { class: "facts" }, facts.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v)))),
+    el("div", { class: "hero-actions" },
+      el("button", { type: "button", class: "primary", onclick: () => openVersion(latest.number) }, "Open in editor"),
+      el("button", { type: "button", onclick: () => openVersion(latest.number, true) }, `Download .${libExt(p.device)}`),
+      latest.has_recipe ? el("button", { type: "button", class: "ghost", onclick: () => versionRecipe(latest.number) }, "Recipe") : null,
+      p.mine ? null : el("button", { type: "button", onclick: async () => {
+        const r = await libAction("copy", {}, "Saved a copy to your library.");
+        if (r) { lib.current = r.token; showView("library", `#p/${r.token}`); }
+      } }, "Save a copy to my library")),
     p.mine
       ? el("div", { class: "share-row" },
           el("label", { class: "small" }, el("input", { type: "checkbox", checked: p.shared,
@@ -754,22 +890,20 @@ function renderLibDetail() {
             " Share with a link"),
           p.shared ? el("input", { readonly: true, value: shareUrl(p.token), "aria-label": "Share link", onfocus: (ev) => ev.target.select() }) : null,
           p.shared ? el("button", { type: "button", onclick: () => navigator.clipboard.writeText(shareUrl(p.token)).then(() => toast("Link copied.")) }, "Copy link") : null,
-          el("button", { type: "button", class: "danger", onclick: async () => {
+          el("button", { type: "button", class: "danger ghost", onclick: async () => {
             if (!confirm(`Delete '${p.title}'${p.versions === 1 ? "" : ` and all ${p.versions} versions`}? This can't be undone; friends' copies stay.`)) return;
-            if (await libAction("delete", {}, "Deleted.")) { lib.current = null; showView("library"); resetLibDetail(); }
+            if (await libAction("delete", {}, "Deleted.")) { lib.current = null; showView("library"); }
           } }, "Delete"))
-      : el("div", { class: "share-row" }, el("button", { type: "button", class: "primary", onclick: async () => {
-          const r = await libAction("copy", {}, "Saved a copy to your library.");
-          if (r) { lib.current = r.token; showView("library", `#p/${r.token}`); }
-        } }, "Save a copy to my library")));
+      : null);
 
   const versions = el("article", { class: "card" }, el("h2", {}, "Versions"),
-    el("ol", { class: "versions" }, p.history.map((v) => el("li", {},
+    el("ol", { class: "versions timeline" }, p.history.map((v, i) => el("li", { class: i ? "" : "latest" },
       el("div", { class: "vhead" },
-        el("div", {}, el("span", { class: "vnum" }, `v${v.number}`), ` · ${v.name} · ${when(v.created)} · firmware ${v.firmware}`),
+        el("div", {}, el("span", { class: "vnum" }, `v${v.number}`), i ? null : el("span", { class: "badge on" }, "latest"),
+          el("span", { class: "muted small" }, ` ${v.name} · ${when(v.created)}${v.firmware ? ` · firmware ${v.firmware}` : ""}`)),
         el("div", { class: "vactions" },
+          el("button", { type: "button", onclick: () => openVersion(v.number) }, "Open"),
           el("button", { type: "button", onclick: () => openVersion(v.number, true) }, "Download"),
-          el("button", { type: "button", onclick: () => openVersion(v.number) }, "Open in editor"),
           v.has_recipe ? el("button", { type: "button", class: "ghost", onclick: () => versionRecipe(v.number) }, "Recipe") : null)),
       v.note ? el("p", { class: "vnote" }, v.note) : null))));
 
@@ -789,13 +923,7 @@ function renderLibDetail() {
           r.comment ? el("div", { class: "vnote" }, r.comment) : null)))
       : el("p", { class: "muted small" }, "No ratings yet."));
 
-  $("lib-detail").replaceChildren(head, versions, ratings);
-}
-
-function resetLibDetail() {
-  $("lib-detail").replaceChildren(el("article", { class: "card empty" }, el("h2", {}, "Your library"),
-    el("p", { class: "muted" }, "Pick one of your patches, or make a new one."),
-    el("p", { class: "empty-actions" }, el("a", { class: "button primary", href: "#make" }, "Make a patch"))));
+  $("lib-detail").replaceChildren(backLink(), hero, el("div", { class: "lib-detail-cols" }, versions, ratings));
 }
 
 async function saveFromEditor() {
@@ -816,14 +944,21 @@ async function saveFromEditor() {
   }
 }
 
+// The made patch's file for the device it was made for (a Zoom patch becomes a .zoom.json).
+function resultFile(r) {
+  if (r.zoom) return toBase64(new TextEncoder().encode(JSON.stringify(
+    { patch: r.zoom, recipe: { guitar: r.recipe.guitar }, tempo: (r.recipe.tempo || {}).bpm })));
+  return r.pgp || r.file;
+}
+
 async function saveFromMake() {
   const r = make.result;
   if (r.saved) return toast("Already in your library.");
   try {
-    const s = await api("/api/library/save", { file: r.file, firmware: r.breakdown.firmware, recipe: r.recipe,
+    const s = await api("/api/library/save", { file: resultFile(r), firmware: (r.breakdown || {}).firmware || state.firmware, recipe: r.recipe,
       title: r.recipe.name || r.name, note: r.report.notes.join("\n") });
     r.saved = { token: s.token, mine: true, version: 1, title: r.recipe.name || r.name, owner: playerName() };
-    $("r-save").textContent = "Saved ✓";
+    for (const b of document.querySelectorAll(".lib-save")) b.textContent = "Saved ✓";
     toast("Saved to your library.");
   } catch (e) {
     toast(e.message, true);
@@ -1056,7 +1191,7 @@ function renderResult() {
   const guitar = make.guitars.find((g) => g.id === (r.recipe.guitar || {}).profile);
   const zoom = Boolean(r.zoom), podgo = Boolean(r.pgp);
   $(r.translated ? "tr-empty" : "make-empty").hidden = true;
-  $("r-save").textContent = "Save to library";
+  for (const b of document.querySelectorAll(".lib-save")) b.textContent = "Save to library";
   $("make-result").hidden = false;
   $("r-name").textContent = r.name;
   const dev = (make.devices.find((d) => d.id === (r.device || "ampero")) || {}).name || "";
@@ -1538,9 +1673,18 @@ async function init() {
     deviceCards($("dev-cards"), $("device"));
     $("guitar").addEventListener("change", fillPickups);
     make.drawGuitar = guitarPicker($("gtr-pick"), $("guitar"), $("pickup"));
-    $("chips").replaceChildren(...meta.fixes.map((f) =>
-      el("button", { type: "button", class: "chip", title: f.what,
-                     onclick: () => { $("fix").value = f.example; $("fix").focus(); } }, f.example)));
+    // Grouped chips (Tone, Feel, Gain, Space, Volume). A click adds the words to the box, so
+    // several can be combined: "too clinky, too much reverb".
+    const addFix = (words) => {
+      const box = $("fix"), now = box.value.trim();
+      box.value = !now || now === words ? words : now.toLowerCase().includes(words) ? now : `${now}, ${words}`;
+      box.focus();
+    };
+    const groups = meta.fix_groups || [...new Set(meta.fixes.map((f) => f.group))];
+    $("chips").replaceChildren(...groups.map((g) => el("div", { class: "chip-group" },
+      el("span", { class: "chip-group-label" }, g),
+      el("div", { class: "chip-row" }, meta.fixes.filter((f) => (f.group || "Tone") === g).map((f) =>
+        el("button", { type: "button", class: "chip", title: f.what, onclick: () => addFix(f.example) }, f.example))))));
   } catch (e) {
     toast("Can't reach the server: " + e.message, true);
   }
@@ -1692,10 +1836,9 @@ async function init() {
     }
   };
   $("pg-edit").addEventListener("click", () => openResult(make.result.pgp, "pgp"));
-  $("z-edit").addEventListener("click", () => openResult(toBase64(new TextEncoder().encode(JSON.stringify(
-    { patch: make.result.zoom, recipe: { guitar: make.result.recipe.guitar }, tempo: (make.result.recipe.tempo || {}).bpm }))), "zoom.json"));
+  $("z-edit").addEventListener("click", () => openResult(resultFile(make.result), "zoom.json"));
   $("ed-send").addEventListener("click", editorSend);
-  $("r-save").addEventListener("click", saveFromMake);
+  for (const id of ["r-save", "z-save", "pg-save"]) $(id).addEventListener("click", saveFromMake);
   $("save-lib").addEventListener("click", saveFromEditor);
   $("player-name").value = playerName();
   $("player-name").addEventListener("change", (ev) => { localStorage.setItem("playerName", ev.target.value.trim()); toast("Name saved."); });
@@ -1709,11 +1852,11 @@ async function init() {
     $("player-key").value = k;
     $("key-import").value = "";
     lib.current = null;
-    resetLibDetail();
     loadLibrary();
   });
-  let filterTimer;
-  $("lib-filter").addEventListener("input", () => { clearTimeout(filterTimer); filterTimer = setTimeout(loadLibrary, 250); });
+  $("lib-filter").addEventListener("input", () => { renderLibFilters(); renderLibList(); });
+  $("lib-guitar").addEventListener("change", () => { renderLibFilters(); renderLibList(); });
+  $("lib-sort").addEventListener("change", renderLibList);
   renderStart();
   window.addEventListener("hashchange", route);
   // Reloading or closing the tab mid-edit would lose the changes without a word: let the browser ask.

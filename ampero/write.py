@@ -495,7 +495,7 @@ def write(recipe: dict, firmware: str = "4.0", pickup: str | None = None,
     choices, dropped = route(blocks, catalog, numbers, allow_tentative)
 
     patch = Patch.decode(template.read_bytes())
-    patch.name = re.sub(r"[^ -~]", "", recipe["name"])[:16].rstrip()
+    patch.name = _patch_name(recipe)
     for s in patch.slots:
         s.on = False
     not_written: list[str] = []
@@ -630,6 +630,18 @@ def apply_controls(patch: Patch, recipe: dict, choices: list[Choice]) -> tuple[l
             done.append("  If the built-in pedal acts as a volume pedal, press its toe switch to make it "
                         "an expression pedal (where the patch stores that mode isn't known yet).")
     return done, by_hand
+
+
+def _patch_name(recipe: dict, limit: int = 16) -> str:
+    """The recipe's short_name, or its name shortened readably (zoom/write.py's fit_name) to 16 characters."""
+    import importlib.util
+    mod = sys.modules.get("zoom_write_names")
+    if mod is None:
+        spec = importlib.util.spec_from_file_location("zoom_write_names", Path(__file__).parent.parent / "zoom" / "write.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["zoom_write_names"] = mod
+        spec.loader.exec_module(mod)
+    return mod.patch_name(recipe, limit)
 
 
 def main(args: list[str]) -> int:

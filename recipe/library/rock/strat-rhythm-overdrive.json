@@ -1,0 +1,70 @@
+{
+ "recipe_version": 1,
+ "name": "Strat Rhythm Overdrive",
+ "description": "A classic, all-purpose rock rhythm drive for a Strat: a Plexi-style amp at a medium crunch, tightened by a Tube Screamer used as a clean boost, so chords stay clear and every note in them can be heard. Thick enough for power chords and open-chord rock rhythm, but it cleans up when you roll the guitar volume back to 7.",
+ "intent": {
+  "styles": ["classic-rock", "blues-rock", "pop-rock"],
+  "role": "rhythm",
+  "references": [
+   {"artist": "classic rock players", "aspect": "a Strat into a cranked Plexi-style amp with a Tube Screamer in front"}
+  ],
+  "dynamics": "Responds to the guitar volume: full up is a thick rock crunch, volume at 7 is an edge-of-breakup clean for verses. Dig in for more bite."
+ },
+ "guitar": {"profile": "strat-mex-pickups", "pickup": "bridge"},
+ "tempo": {"bpm": 100, "source": "default"},
+ "output": {"level": 60},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {"threshold": 22},
+   "why": "Single-coil hum gets loud with drive; a light gate keeps the gaps quiet without cutting off chords as they ring out."
+  },
+  {
+   "id": "push",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 12, "tone": 45, "level": 70},
+   "why": "Used as a boost, not a distortion: low drive and high level tighten the low end and push the amp's mids, so chords sound focused instead of fizzy."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "Marshall 1959 Super Lead", "family": "marshall-plexi", "group": "crunch-british", "gain": 2, "voicing": ["mid-forward"]},
+   "settings": {"gain": 50, "bass": 42, "mid": 62, "treble": 52, "presence": 42, "master": 55},
+   "why": "The core of the sound: a Plexi-style amp at a medium crunch. Mids up so it cuts through a band; bass kept modest because the Tube Screamer and the 4x12 add their own."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"group": "cab-british", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 90, "high_cut_hz": 6500},
+   "why": "British 4x12 for a big, punchy rhythm sound; the high cut keeps the Strat bridge from getting fizzy."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 160, "gain_db": 1.5},
+    {"freq_hz": 400, "gain_db": -1.5},
+    {"freq_hz": 3200, "gain_db": -2},
+    {"freq_hz": 6400, "gain_db": -2.5}
+   ]},
+   "why": "Body for the thin Strat bridge pickup, a little less boxiness, and the harsh 3-6 kHz bite softened."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "optional",
+   "match": {"family": "room"},
+   "settings": {"decay": 25, "mix": 12, "pre_delay_ms": 10},
+   "why": "Just a small room so it sounds like an amp in a space; rhythm guitar stays tight and upfront."
+  }
+ ],
+ "notes": "Bridge pickup for the main rhythm; position 2 (bridge + middle) for a slightly glassier, funkier crunch. Roll the guitar volume to about 7 for verses and back to 10 for the chorus. If it's too fizzy on your amp or headphones, turn the guitar tone knob for the bridge down a little or switch to position 2."
+}

@@ -162,6 +162,17 @@ def test_server_route():
     assert status == 400
 
 
+def test_delay_long_enough_for_the_tempo():
+    """A quarter note at 90 BPM is 667 ms: CarbonDly stops at 581, so a delay that reaches it is used."""
+    from zoom import write as zw
+    blk = {"id": "delay", "type": "delay", "match": {"family": "analog"},
+           "settings": {"division": "1/4", "sync": True, "feedback": 30, "mix": 24}}
+    model, *_ = zw.pick(blk, "g1xon", 90)
+    assert model["name"] == "TapeEcho"
+    model, *_ = zw.pick(blk, "g1xon", 140)       # 429 ms: CarbonDly reaches it, the asked-for analog wins
+    assert model["name"] == "CarbonDly"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

@@ -155,7 +155,37 @@ def tone_checks(r: dict) -> tuple[list[str], list[str]]:
                     errors.append(f"{where}: setting action needs from and to")
             if c["input"] == "pedal" and a.get("toggle"):
                 warnings.append(f"{where}: a pedal usually moves a setting rather than toggling")
+    warnings += name_checks(r)
     return errors, warnings
+
+
+# Words in a patch name that promise an effect, and the block types (or families) that keep the promise.
+# "Chorus" in a name reads as the chorus effect, so a song's chorus section needs another word
+# ("Crunch Rhythm", "Big Rhythm").
+NAME_PROMISES = {
+    "chorus": {"chorus"}, "delay": {"delay"}, "echo": {"delay"}, "reverb": {"reverb"}, "verb": {"reverb"},
+    "shimmer": {"reverb"}, "tremolo": {"tremolo"}, "trem": {"tremolo"}, "phaser": {"phaser", "phaser-pan"},
+    "flanger": {"flanger", "flanger-tremolo"}, "wah": {"wah"}, "fuzz": {"fuzz"}, "vibe": {"univibe", "vibrato"},
+    "rotary": {"rotary"}, "octave": {"pitch", "octave"}, "swell": {"auto-swell", "volume"},
+    "overdrive": {"overdrive", "boost", "distortion", "fuzz"}, "drive": {"overdrive", "boost", "distortion", "fuzz"},
+    "distortion": {"distortion", "overdrive", "fuzz"}, "compressor": {"compressor"}, "comp": {"compressor"},
+}
+
+
+def name_checks(r: dict) -> list[str]:
+    """A name must describe what the chain does: a 'Chorus' patch needs a chorus block, and so on.
+    Drive words are also kept by a driven amp (gain 2 or more)."""
+    words = set(re.findall(r"[a-z]+", " ".join([r.get("name", ""), r.get("short_name", "")]).lower()))
+    have = {b["type"] for b in r.get("chain", [])} | {(b.get("match") or {}).get("family", "") for b in r.get("chain", [])}
+    driven_amp = any(b["type"] == "amp" and (b.get("match") or {}).get("gain", 0) >= 2 for b in r.get("chain", []))
+    out = []
+    for w in sorted(words & set(NAME_PROMISES)):
+        if have & NAME_PROMISES[w]:
+            continue
+        if driven_amp and w in ("overdrive", "drive", "distortion"):
+            continue
+        out.append(f"name: says {w!r} but the chain has no {w} block; rename it so the name matches the sound")
+    return out
 
 
 def delay_ms(division: str, bpm: float) -> float:

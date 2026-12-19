@@ -1,0 +1,82 @@
+{
+ "patch": {
+  "name": "SunRaIntro",
+  "effects": [
+   {
+    "model": "T Scream",
+    "on": true,
+    "values": {
+     "Gain": 40,
+     "Tone": 45,
+     "Level": 112
+    },
+    "block": "drive"
+   },
+   {
+    "model": "MS CRUNCH",
+    "on": true,
+    "values": {
+     "Gain": 60,
+     "Tube": 50,
+     "Level": 102,
+     "Trebl": 50,
+     "Middl": 66,
+     "Bass": 35,
+     "Prese": 40,
+     "CAB": "HW STACK 4x12",
+     "OUT": "LINE"
+    },
+    "block": "amp"
+   },
+   {
+    "model": "GraphicEQ",
+    "on": true,
+    "values": {
+     "160Hz": -3,
+     "400Hz": 0,
+     "800Hz": 2,
+     "3.2kHz": 1,
+     "6.4kHz": -2,
+     "12kHz": -3,
+     "Level": 100
+    },
+    "block": "eq"
+   },
+   {
+    "model": "TapeEcho",
+    "on": true,
+    "values": {
+     "Time": 667,
+     "F. B": 30,
+     "Mix": 24,
+     "HiDMP": 5,
+     "Level": 100,
+     "Tail": "ON"
+    },
+    "block": "delay"
+   },
+   {
+    "model": "HD Hall",
+    "on": true,
+    "values": {
+     "PreD": 30,
+     "Decay": 50,
+     "Mix": 22,
+     "LoDMP": 50,
+     "HiDMP": 50,
+     "Tail": "ON"
+    },
+    "block": "reverb"
+   }
+  ],
+  "level": 116,
+  "device": "g1xon"
+ },
+ "recipe": {
+  "guitar": {
+   "profile": "squier-affinity-strat-jr-hss",
+   "pickup": "neck"
+  }
+ },
+ "tempo": 90
+}

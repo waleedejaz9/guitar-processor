@@ -20,6 +20,13 @@
    "maxLength": 60,
    "description": "Human name; device writers shorten it to the device's limit."
   },
+  "short_name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 16,
+   "pattern": "^[ -~]+$",
+   "description": "Optional name for the unit's screen (Ampero 16 characters, Zoom 10, POD Go 16): used when it fits, otherwise the name is shortened."
+  },
   "description": {
    "type": "string"
   },

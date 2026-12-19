@@ -1,0 +1,186 @@
+{
+ "recipe_version": 1,
+ "name": "Sun Raha Hai Intro Lead",
+ "short_name": "SunRaIntro",
+ "description": "A singing, emotional lead in the style of the guitar intro of 'Sun Raha Hai Na Tu' (Aashiqui 2): a Tube Screamer pushing a Marshall-style amp to a smooth, medium-gain lead, mids forward so the melody cries, with a warm quarter-note delay and a hall behind it so every held note blooms.",
+ "intent": {
+  "styles": [
+   "bollywood",
+   "rock ballad",
+   "lead"
+  ],
+  "role": "lead",
+  "references": [
+   {
+    "artist": "Ankit Tiwari",
+    "song": "Sun Raha Hai Na Tu",
+    "aspect": "the emotional guitar melody in the intro"
+   }
+  ],
+  "dynamics": "Smooth and sustaining; play the melody with slow, wide vibrato on the held notes. Lighter picking gives a softer, more vocal sound."
+ },
+ "guitar": {
+  "profile": "squier-affinity-strat-jr-hss",
+  "pickup": "neck"
+ },
+ "tempo": {
+  "bpm": 90,
+  "source": "default"
+ },
+ "output": {
+  "level": 66
+ },
+ "chain": [
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "optional",
+   "match": {
+    "family": "dyna-comp"
+   },
+   "settings": {
+    "sustain": 35,
+    "level": 50
+   },
+   "why": "Holds the long melody notes up so they sing without needing more gain."
+  },
+  {
+   "id": "drive",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {
+    "family": "tube-screamer",
+    "gain": 1,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "settings": {
+    "gain": 30,
+    "tone": 45,
+    "level": 62
+   },
+   "why": "Mid-hump push: gives the melody its crying, vocal quality and tightens the low end."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "family": "marshall-plexi",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "mid-forward",
+     "warm"
+    ]
+   },
+   "settings": {
+    "gain": 50,
+    "bass": 35,
+    "mid": 66,
+    "treble": 50,
+    "presence": 40,
+    "master": 52
+   },
+   "why": "A Marshall-style amp at medium gain: smooth and warm, not metal. Bass low so neck-pickup notes stay clear, mids high so the melody sits above the strings and vocal."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {
+    "group": "cab-british",
+    "size": "4x12"
+   },
+   "settings": {
+    "mic": "dynamic",
+    "mic_position": "cap-edge",
+    "low_cut_hz": 110,
+    "high_cut_hz": 6500
+   },
+   "why": "British 4x12 for a full, round lead voice; low and high cuts keep it smooth and clear."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 250,
+      "gain_db": -2
+     },
+     {
+      "freq_hz": 1000,
+      "gain_db": 2
+     },
+     {
+      "freq_hz": 6000,
+      "gain_db": -3,
+      "shape": "high-shelf"
+     }
+    ]
+   },
+   "why": "Less low-mid mud from the neck humbucker, a push around 1 kHz for a singing tone, a soft top so it's never fizzy."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "core",
+   "match": {
+    "family": "analog"
+   },
+   "settings": {
+    "division": "1/4",
+    "sync": true,
+    "feedback": 30,
+    "mix": 24,
+    "trails": true
+   },
+   "why": "Warm quarter-note repeats on the song's tempo: the held notes echo softly under the next phrase, the big, emotional film-song sound."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {
+    "family": "hall"
+   },
+   "settings": {
+    "decay": 50,
+    "mix": 22,
+    "pre_delay_ms": 30,
+    "trails": true
+   },
+   "why": "A hall for size; the pre-delay keeps each note's start clear."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-delay",
+   "label": "Delay",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "delay",
+     "toggle": true
+    }
+   ]
+  },
+  {
+   "id": "exp-delay",
+   "label": "Delay swell",
+   "input": "pedal",
+   "actions": [
+    {
+     "block": "delay",
+     "setting": "mix",
+     "from": 15,
+     "to": 38
+    }
+   ]
+  }
+ ],
+ "notes": "Neck humbucker for the smooth intro melody (bridge humbucker if you want it to cut more). Set the tempo to the song's (on the Make page or the device's tap) so the delay follows it. Pair with 'Sun Raha Hai Chorus Rhythm' in the next patch slot."
+}

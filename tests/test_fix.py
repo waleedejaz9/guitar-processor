@@ -81,10 +81,40 @@ def test_everyday_bright_and_dark_words():
     from fix import parse
     cases = {"a bit dark": "dark", "too dark": "dark", "brighter": "dark", "not bright enough": "dark",
              "more sparkle": "dark", "darker": "harsh", "a bit darker": "harsh", "a bit bright": "harsh",
-             "warmer": "harsh", "not dark enough": "harsh", "less treble": "harsh"}
+             "warmer": "warm", "not dark enough": "harsh", "less treble": "harsh"}
     for text, want in cases.items():
         assert [f.id for f in parse(text)[0]] == [want], text
     assert parse("a bit dark")[1] == 0.5
+
+
+def test_warm_clinky_and_other_practical_words():
+    from fix import FIXES, GROUPS, parse
+    cases = {"make it warm": "warm", "warmer": "warm", "not warm enough": "warm", "sounds cold and digital": "warm",
+             "too warm": "dark", "too clinky": "clinky", "klinky": "clinky", "chain chain on the high strings": "clinky",
+             "it hurts my ears": "clinky", "high strings are too sharp": "clinky", "more sustain": "sustain_up",
+             "notes die too fast": "sustain_up", "loose palm mutes": "tight", "more punch": "punch",
+             "too much chorus": "mod_down", "seasick": "mod_down", "more chorus": "mod_up", "wider": "mod_up",
+             "dreamy": "reverb_up", "too much echo": "delay_down", "more echo": "delay_up", "cleaner": "gain_down",
+             "a bit patla": "thin", "thicker": "thin"}
+    for text, want in cases.items():
+        assert [f.id for f in parse(text)[0]] == [want], (text, [f.id for f in parse(text)[0]])
+    assert not parse("more chorus and too much chorus")[0]          # opposites cancel
+    # every fix has a chip: an example the fix itself understands, in a known group
+    for f in FIXES:
+        assert f.group in GROUPS and f.id in [x.id for x in parse(f.example)[0]], (f.id, f.example)
+
+
+def test_warm_moves_the_recipe_the_right_way():
+    import json
+    from fix import fix_recipe
+    r = json.loads((ROOT / "recipe/library/rock/strat-rhythm-overdrive.json").read_text(encoding="utf-8"))
+    new, changes, _ = fix_recipe(r, "too clinky")
+    amp = next(b for b in new["chain"] if b["type"] == "amp")["settings"]
+    assert amp["treble"] < 52 and amp["presence"] < 42
+    bands = {b["freq_hz"]: b["gain_db"] for b in next(b for b in new["chain"] if b["type"] == "graphic-eq")["settings"]["bands"]}
+    assert bands[2500] == -2.5 and bands[5000] == -3.0 and bands[3200] == -2
+    new, _, _ = fix_recipe(r, "make it warm")
+    assert next(b for b in new["chain"] if b["type"] == "amp")["settings"]["bass"] > 42
 
 
 if __name__ == "__main__":

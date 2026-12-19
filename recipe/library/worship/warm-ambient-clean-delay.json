@@ -1,0 +1,187 @@
+{
+ "recipe_version": 1,
+ "name": "Warm Ambient Clean Delay",
+ "description": "A warm, round clean Strat with a dotted-eighth tape echo that answers every note and a soft hall behind it. Unlike a pad, the notes are still played and heard: the pick attack stays, the repeats are warm and darker than the dry note, and they melt into the reverb instead of clattering. Good for slow melodies, arpeggios and the quiet parts of a song.",
+ "intent": {
+  "styles": [
+   "ambient",
+   "worship",
+   "post-rock",
+   "pop"
+  ],
+  "role": "clean",
+  "references": [
+   {
+    "artist": "modern worship and ambient players",
+    "aspect": "a warm clean guitar with dotted-eighth delay and a soft hall"
+   }
+  ],
+  "dynamics": "Clean at any picking strength; soft picking gives a round, warm note and harder picking just gets louder and a little brighter, never gritty."
+ },
+ "guitar": {
+  "profile": "strat-mex-pickups",
+  "pickup": "neck+middle"
+ },
+ "tempo": {
+  "bpm": 76,
+  "source": "default"
+ },
+ "output": {
+  "level": 62
+ },
+ "chain": [
+  {
+   "id": "compressor",
+   "type": "compressor",
+   "importance": "supporting",
+   "match": {
+    "family": "keeley-compressor"
+   },
+   "settings": {
+    "sustain": 40,
+    "attack": 60,
+    "level": 55
+   },
+   "why": "Gentle compression so single notes sustain into the delay and the quiet notes don't disappear, while the pick attack still comes through."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "family": "fender-blackface",
+    "group": "clean-american",
+    "gain": 0,
+    "voicing": [
+     "warm",
+     "headroom"
+    ]
+   },
+   "settings": {
+    "gain": 30,
+    "bass": 48,
+    "mid": 50,
+    "treble": 45,
+    "presence": 32,
+    "master": 55,
+    "bright": false
+   },
+   "why": "A warm Fender-style clean with plenty of headroom: full lows, treble and presence kept down so the Strat sounds round instead of glassy."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {
+    "group": "cab-american",
+    "size": "2x12"
+   },
+   "settings": {
+    "mic": "ribbon",
+    "mic_position": "edge",
+    "low_cut_hz": 100,
+    "high_cut_hz": 6000
+   },
+   "why": "Open-back 2x12 with a ribbon-style mic for a warm, soft top end; the high cut takes away the single-coil ice pick."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 250,
+      "gain_db": -1.5
+     },
+     {
+      "freq_hz": 600,
+      "gain_db": 1.5
+     },
+     {
+      "freq_hz": 3500,
+      "gain_db": -2.5,
+      "shape": "high-shelf"
+     }
+    ]
+   },
+   "why": "Less low-mid mud, a little body around 600 Hz and a softer top: warm without going dark."
+  },
+  {
+   "id": "chorus",
+   "type": "chorus",
+   "importance": "optional",
+   "match": {
+    "family": "boss-ce1"
+   },
+   "settings": {
+    "rate": 15,
+    "depth": 25,
+    "mix": 30
+   },
+   "why": "A slow, shallow chorus for a little width and shimmer. Starts off; CTRL turns it on for a verse or an intro; keep it gentle so it never warbles.",
+   "enabled": false
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "core",
+   "match": {
+    "family": "tape"
+   },
+   "settings": {
+    "division": "1/8.",
+    "sync": true,
+    "feedback": 38,
+    "mix": 30,
+    "high_damp": 65,
+    "modulation": 20,
+    "trails": true
+   },
+   "why": "The heart of the patch: a dotted-eighth tape echo that fills the gaps between notes. Tape repeats get darker and a little wobbly as they fade, which is what makes it sound warm and not digital."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "core",
+   "match": {
+    "family": "hall"
+   },
+   "settings": {
+    "decay": 65,
+    "mix": 32,
+    "pre_delay_ms": 40,
+    "high_damp": 55,
+    "trails": true
+   },
+   "why": "A soft hall behind the echoes; the pre-delay keeps the played note clear before the reverb blooms."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-chorus",
+   "label": "Chorus on/off",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "chorus",
+     "toggle": true
+    }
+   ]
+  },
+  {
+   "id": "exp-delay",
+   "label": "More echo",
+   "input": "pedal",
+   "actions": [
+    {
+     "block": "delay",
+     "setting": "mix",
+     "from": 20,
+     "to": 48
+    }
+   ]
+  }
+ ],
+ "notes": "Position 4 (neck + middle), guitar tone knob around 7. Tap the song's tempo: the dotted-eighth repeats should land in between your picked eighth notes (the classic 'galloping' echo). Play slow arpeggios and single-note melodies and let the echoes answer. Heel down keeps the echoes subtle; push the pedal for a bigger wash in the quiet parts."
+}

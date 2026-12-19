@@ -1,0 +1,81 @@
+{
+ "patch": {
+  "name": "WarmChorus",
+  "effects": [
+   {
+    "model": "Comp",
+    "on": true,
+    "values": {
+     "Sense": 4,
+     "Tone": 5,
+     "Level": 105,
+     "ATTCK": "Slow"
+    },
+    "block": "compressor"
+   },
+   {
+    "model": "FD COMBO",
+    "on": true,
+    "values": {
+     "Gain": 38,
+     "Tube": 50,
+     "Level": 105,
+     "Trebl": 42,
+     "Middl": 50,
+     "Bass": 46,
+     "Prese": 30,
+     "CAB": "FD COMBO 2x12",
+     "OUT": "LINE"
+    },
+    "block": "amp"
+   },
+   {
+    "model": "StereoCho",
+    "on": true,
+    "values": {
+     "Depth": 50,
+     "Rate": 12,
+     "Mix": 50,
+     "Tone": 4,
+     "Level": 100
+    },
+    "block": "chorus"
+   },
+   {
+    "model": "TapeEcho",
+    "on": true,
+    "values": {
+     "Time": 789,
+     "F. B": 35,
+     "Mix": 28,
+     "HiDMP": 7,
+     "Level": 100,
+     "Tail": "ON"
+    },
+    "block": "delay"
+   },
+   {
+    "model": "HD Hall",
+    "on": true,
+    "values": {
+     "PreD": 35,
+     "Decay": 60,
+     "Mix": 30,
+     "LoDMP": 50,
+     "HiDMP": 55,
+     "Tail": "ON"
+    },
+    "block": "reverb"
+   }
+  ],
+  "level": 112,
+  "device": "g1xon"
+ },
+ "recipe": {
+  "guitar": {
+   "profile": "squier-affinity-strat-jr-hss",
+   "pickup": "neck"
+  }
+ },
+ "tempo": 76
+}

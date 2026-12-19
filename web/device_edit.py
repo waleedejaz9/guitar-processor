@@ -25,12 +25,11 @@ ROOT = Path(__file__).resolve().parent.parent
 for d in ("recipe",):
     sys.path.insert(0, str(ROOT / d))
 sys.path.insert(0, str(ROOT))
-from fix import TYPE_CLASS, merge_changes, parse  # noqa: E402
+from fix import TYPE_CLASS, known_words, merge_changes, parse  # noqa: E402
 from tempo import check_bpm, delay_ms, nearest_division  # noqa: E402
 
 # The words the quick fix knows, for its "doesn't understand" message (as in make_api.FIX_WORDS).
-FIX_WORDS = ("harsh or brighter/darker, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
-             "noisy, squashed, too loud, too quiet")
+FIX_WORDS = known_words()
 
 def _bpm_number(v) -> float:
     """The tempo as a number, with a plain message for text like 'abc' (not Python's own)."""
@@ -106,7 +105,7 @@ ZOOM_KEYS = {"gain": ["Gain", "Drive", "GAIN", "DRIVE", "Dist", "Fuzz", "Boost"]
              "mid": ["Middl", "MIDDL"], "bass": ["Bass", "BASS"], "presence": ["Prese"],
              "tone": ["Tone", "TONE", "EQ"], "mix": ["Mix", "MIX"], "decay": ["Decay", "DWELL"],
              "feedback": ["F. B", "REGEN", "Feedback"], "sustain": ["Sense", "Sustn", "SUSTN"],
-             "threshold": ["THRSH"]}
+             "threshold": ["THRSH"], "depth": ["Depth", "DEPTH"], "rate": ["Rate", "RATE"]}
 
 
 def _zoom_load(data: bytes) -> tuple[dict, dict]:
@@ -411,6 +410,8 @@ def _zoom_role(m: dict) -> str | None:
     t = m.get("tags", {}).get("type", "")
     if TYPE_CLASS.get(t) == "drive" or t == "boost":
         return "drive"
+    if TYPE_CLASS.get(t) == "modulation":
+        return "mod"
     return {"compressor": "comp", "noise-gate": "gate", "delay": "delay", "reverb": "reverb"}.get(t)
 
 
@@ -970,6 +971,8 @@ def podgo_fix(doc: dict, complaint: str) -> tuple[list[str], list[str]]:
         t = m.get("tags", {}).get("type", "")
         if TYPE_CLASS.get(t) == "drive" or t == "boost":
             return "drive"
+        if TYPE_CLASS.get(t) == "modulation":
+            return "mod"
         return {"compressor": "comp", "noise-gate": "gate", "delay": "delay", "reverb": "reverb"}.get(t)
 
     def nudge(i, b, m, key, delta) -> bool:

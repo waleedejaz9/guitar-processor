@@ -37,28 +37,44 @@ class Fix:
     what: str                    # what the fix does, in a few words
     actions: list[tuple]         # see apply_actions
     next_step: str               # what to try if it's still not right
+    example: str = ""            # what a player would type (shown as a chip in the editor)
+    group: str = "Tone"          # chip group in the editor: Tone, Feel, Gain, Space, Volume
 
 
 # Actions:
-#   ("knob", target, setting, delta)   target: amp / drive / comp / gate / delay / reverb
+#   ("knob", target, setting, delta)   target: amp / drive / comp / gate / delay / reverb / mod
 #   ("eq", freq_hz, gain_db)           add to the EQ (one is inserted after the cab if missing)
 #   ("cab", setting, delta, default)   cab low/high cut; default = assumed value when unset
 #   ("level", delta)                   patch output level
 #   ("gate", threshold)                add a noise gate if there is none
 FIXES = [
     Fix("harsh", r"harsh|shrill|ice ?pick|piercing|brittle|too bright|spiky|painful|(?<!not )(?<!not too )\bbright\b(?! enough)"
-        r"|\bdarker\b|\bwarmer\b|smoother|less (bright|treble|top|highs?|sparkle)|not dark enough|tame the (top|highs?|treble)",
+        r"|\bdarker\b|smoother|less (bright|treble|top|highs?|sparkle)|not dark enough|tame the (top|highs?|treble)",
         "less upper-mid bite and top end",
         [("knob", "amp", "treble", -10), ("knob", "amp", "presence", -10), ("knob", "drive", "tone", -10),
          ("eq", 3500, -2.0), ("cab", "high_cut_hz", -1500, 9000)],
         "Still harsh: try the neck pickup or roll the guitar's tone knob back a little."),
+    Fix("warm", r"(?<!too )(?<!very )\bwarm(er|th)?\b|\bcold\b|sterile|clinical|digital|plastic|too clean and bright|needs? (more )?warmth",
+        "warmer: rounder top, a little more body",
+        [("knob", "amp", "treble", -8), ("knob", "amp", "presence", -10), ("knob", "amp", "bass", 5),
+         ("knob", "drive", "tone", -8), ("eq", 250, 1.5), ("eq", 4500, -2.5), ("cab", "high_cut_hz", -1500, 9000)],
+        "Want it warmer still: the neck pickup and the guitar's tone knob at 6-7 are the warmest moves of all.",
+        "make it warm"),
+    Fix("clinky", r"clink|klink|clank|plink|tink|chain[- ]?chain|ching|hurts? (my )?(ears?|head)|ear ?fatigue|headache|hammer"
+        r"|stabb|high strings? (are |is )?(too )?(loud|sharp|harsh|bright|piercing)|sharp (highs?|top|notes?)|painfully bright|ear[- ]?piercing",
+        "softer pick attack on the high strings",
+        [("knob", "amp", "treble", -10), ("knob", "amp", "presence", -15), ("knob", "drive", "tone", -8),
+         ("knob", "comp", "attack", -15), ("eq", 2500, -2.5), ("eq", 5000, -3.0), ("cab", "high_cut_hz", -2000, 9000)],
+        "Still clinky: pick a little softer or angle the pick, use the neck or neck+middle pickup, "
+        "and roll the guitar's tone knob to 6-7. Lighter, older strings are less clinky than brand-new ones.",
+        "too clinky"),
     Fix("fizzy", r"fizz|buzzy|bees|sizzl",
         "less high-gain fizz",
         [("eq", 6000, -3.0), ("cab", "high_cut_hz", -2000, 9000), ("knob", "amp", "presence", -10),
          ("knob", "amp", "gain", -5)],
         "Still fizzy: lower the amp gain further; fizz grows fast above about 70."),
     Fix("dark", r"dull|too dark|muffled|lifeless tone|not bright enough|needs? (more )?(sparkle|brightness|treble|clarity)"
-        r"|(?<!not )(?<!not too )\bdark\b(?! enough)|\bbrighter\b|crisper|more (treble|top|highs?|sparkle|clarity|presence|brightness)",
+        r"|(?<!not )(?<!not too )\bdark\b(?! enough)|too warm|\bbrighter\b|crisper|more (treble|top|highs?|sparkle|clarity|presence|brightness)",
         "more brightness and clarity",
         [("knob", "amp", "treble", 10), ("knob", "amp", "presence", 10), ("eq", 3000, 2.0),
          ("cab", "high_cut_hz", 1500, 7000)],
@@ -71,7 +87,7 @@ FIXES = [
         "less low-mid mud",
         [("knob", "amp", "bass", -5), ("eq", 300, -2.5), ("cab", "low_cut_hz", 20, 80)],
         "Still muddy: less gain helps chords most, and a lighter reverb clears the low mids."),
-    Fix("thin", r"\bthin\b|weak (bottom|low end)|no (low end|bass)|not enough bass|needs? more (bass|body|low end)",
+    Fix("thin", r"\bthin\b|patl[ia]\b|fuller|thicker|fatter|weak (bottom|low end)|no (low end|bass)|not enough bass|needs? more (bass|body|low end)",
         "more body",
         [("knob", "amp", "bass", 10), ("eq", 200, 2.0), ("cab", "low_cut_hz", -20, 80)],
         "Still thin: try the neck or middle pickup."),
@@ -83,7 +99,7 @@ FIXES = [
         "more mids to cut through a band",
         [("knob", "amp", "mid", 10), ("eq", 800, 2.0)],
         "Still lost in the mix: a little more volume and less reverb usually help more than EQ."),
-    Fix("gain_down", r"too much (gain|distortion|drive|dirt|fuzz)|too (distorted|dirty|fuzzy|saturated|hairy)|less (gain|distortion|drive|dirt)",
+    Fix("gain_down", r"too much (gain|distortion|drive|dirt|fuzz)|too (distorted|dirty|fuzzy|saturated|hairy|crunchy)|less (gain|distortion|drive|dirt)|cleaner|breaks? up too (much|early|soon)",
         "less gain, same loudness",
         [("knob", "amp", "gain", -10), ("knob", "drive", "gain", -10), ("knob", "amp", "master", 3)],
         "Still too much: the guitar's volume knob at 7-8 cleans it up without changing the patch."),
@@ -95,18 +111,44 @@ FIXES = [
         "less reverb",
         [("knob", "reverb", "mix", -8), ("knob", "reverb", "decay", -10)],
         "Still washy: in a big room, the room adds its own reverb; go lower live than at home."),
-    Fix("reverb_up", r"(more|not enough) (reverb|verb|space|ambience)|too dry",
+    Fix("reverb_up", r"(more|not enough) (reverb|verb|space|ambience|room)|too dry|dreamy|dreamier|spacious|bigger space|more ambient",
         "more reverb",
         [("knob", "reverb", "mix", 8), ("knob", "reverb", "decay", 5)],
         "Want more space: longer decay before more mix keeps the attack clear."),
-    Fix("delay_down", r"too much delay|delay (is )?too (loud|much)|less delay|repeats? (are )?too (loud|many)|cluttered",
+    Fix("delay_down", r"too much (delay|echo)|(delay|echo) (is |are )?too (loud|much)|less (delay|echo)|repeats? (are )?too (loud|many)|cluttered",
         "quieter, fewer repeats",
         [("knob", "delay", "mix", -8), ("knob", "delay", "feedback", -10)],
         "Still cluttered: check the delay is on the song's tempo (recipe/tempo.py)."),
-    Fix("delay_up", r"(more|not enough) delay|delay (is )?too quiet|can'?t hear the delay",
+    Fix("delay_up", r"(more|not enough) (delay|echo)|(delay|echo) (is )?too quiet|can'?t hear the (delay|echo)",
         "louder delay",
         [("knob", "delay", "mix", 8)],
         "Want more: raise feedback for longer tails."),
+    Fix("sustain_up", r"(more|no|not enough|needs?) sustain|notes? (die|dies|fade|fades|decay|decays) (too )?(fast|quick|soon)|doesn'?t sustain|short notes",
+        "notes ring longer",
+        [("knob", "comp", "sustain", 12), ("knob", "drive", "gain", 5), ("knob", "amp", "gain", 3)],
+        "Want more: a compressor first in the chain, or the neck pickup, gives the longest notes.",
+        "more sustain"),
+    Fix("tight", r"\bloose\b|flabby|sloppy|not tight|tighter|palm mutes? (are |sound )?(muddy|loose|flubby|messy)|chug",
+        "tighter low end for fast riffs and palm mutes",
+        [("eq", 100, -2.0), ("cab", "low_cut_hz", 40, 80), ("knob", "drive", "gain", -5), ("knob", "drive", "level", 8),
+         ("knob", "gate", "threshold", 5)],
+        "Still loose: a Tube Screamer in front (low gain, high level) tightens high-gain amps the most.",
+        "tighter"),
+    Fix("punch", r"no punch|more punch|punchier|not punchy|needs? punch|weak attack|soft attack|no attack|no impact",
+        "more punch and pick attack",
+        [("knob", "comp", "attack", 15), ("eq", 150, 1.0), ("eq", 1000, 1.5), ("knob", "amp", "mid", 5)],
+        "Want more punch: less reverb and a little less gain let the attack through.",
+        "more punch"),
+    Fix("mod_down", r"too much (chorus|modulation|wobble|vibrato|phaser|flanger|shimmer)|seasick|wobbly|warbl|less (chorus|modulation|wobble)",
+        "gentler chorus / modulation",
+        [("knob", "mod", "depth", -15), ("knob", "mod", "mix", -10), ("knob", "mod", "rate", -5)],
+        "Still too much: turn the chorus off for strummed chords and keep it for single notes.",
+        "too much chorus"),
+    Fix("mod_up", r"(more|not enough) (chorus|modulation|movement|width|lush)|wider|not wide|too narrow|lusher|more lush",
+        "more chorus / width",
+        [("knob", "mod", "depth", 12), ("knob", "mod", "mix", 10)],
+        "Want more width: a stereo chorus into two speakers or headphones spreads furthest.",
+        "more chorus"),
     Fix("noisy", r"nois|\bhum\b|hiss|\bbuzz\b",
         "less noise",
         [("gate", 35), ("knob", "gate", "threshold", 10), ("knob", "amp", "gain", -5)],
@@ -125,6 +167,29 @@ FIXES = [
         "Match patches against each other at the volume you play live."),
 ]
 
+# What a player would type for each fix, and where its chip goes in the editor.
+_CHIPS = {
+    "warm": ("make it warm", "Tone"), "clinky": ("too clinky", "Tone"), "harsh": ("too harsh", "Tone"),
+    "fizzy": ("fizzy", "Tone"), "dark": ("too dark", "Tone"), "boomy": ("too boomy", "Tone"),
+    "muddy": ("muddy", "Tone"), "thin": ("too thin", "Tone"), "honky": ("honky / boxy", "Tone"),
+    "scooped": ("lost in the mix", "Tone"),
+    "sustain_up": ("more sustain", "Feel"), "tight": ("tighter", "Feel"), "punch": ("more punch", "Feel"),
+    "squashed": ("too squashed", "Feel"), "noisy": ("too noisy", "Feel"),
+    "gain_down": ("too much gain", "Gain"), "gain_up": ("more gain", "Gain"),
+    "reverb_down": ("too much reverb", "Space"), "reverb_up": ("more reverb", "Space"),
+    "delay_down": ("too much delay", "Space"), "delay_up": ("more delay", "Space"),
+    "mod_down": ("too much chorus", "Space"), "mod_up": ("more chorus", "Space"),
+    "loud": ("too loud", "Volume"), "quiet": ("too quiet", "Volume"),
+}
+for _f in FIXES:
+    _f.example, _f.group = _CHIPS.get(_f.id, (_f.example or _f.id.replace("_", " "), _f.group))
+GROUPS = ["Tone", "Feel", "Gain", "Space", "Volume"]
+
+
+def known_words() -> str:
+    """The quick fix's words, for a 'doesn't understand' message."""
+    return ", ".join(f.example for f in FIXES)
+
 
 def parse(complaint: str) -> tuple[list[Fix], float]:
     text = complaint.lower()
@@ -137,7 +202,7 @@ def parse(complaint: str) -> tuple[list[Fix], float]:
     # Opposites in one complaint ("more gain ... too much gain") cancel: keep neither.
     ids = {f.id for f in found}
     for a, b in (("gain_up", "gain_down"), ("reverb_up", "reverb_down"), ("delay_up", "delay_down"),
-                 ("loud", "quiet"), ("harsh", "dark")):
+                 ("loud", "quiet"), ("harsh", "dark"), ("mod_up", "mod_down"), ("warm", "dark")):
         if a in ids and b in ids:
             found = [f for f in found if f.id not in (a, b)]
     return found, scale
@@ -177,7 +242,8 @@ def _targets(chain: list[dict], target: str) -> list[dict]:
                 "comp": t == "compressor",
                 "gate": t == "noise-gate",
                 "delay": t == "delay",
-                "reverb": t == "reverb"}[target]
+                "reverb": t == "reverb",
+                "mod": TYPE_CLASS.get(t) == "modulation"}[target]
     # A disabled drive (e.g. a solo boost) is part of a different sound; leave it.
     return [b for b in chain if is_(b) and (target == "amp" or b.get("enabled", True))]
 
@@ -279,6 +345,8 @@ def fix_patch(data: bytes, complaint: str, firmware: str = "4.0") -> tuple[bytes
         if name == "AMP":
             return "amp"
         if name in ("FX1", "FX2", "FX3"):
+            if TYPE_CLASS.get(t) == "modulation":
+                return "mod"
             return "drive" if TYPE_CLASS.get(t) == "drive" or t == "boost" else ("comp" if t == "compressor" else None)
         return {"NR": "gate", "DLY": "delay", "RVB": "reverb"}.get(name)
 

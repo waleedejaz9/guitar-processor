@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 for d in ("ampero", "recipe", "guitars", "web"):
     sys.path.insert(0, str(ROOT / d))
 import patch_api  # noqa: E402
-from fix import fix_recipe  # noqa: E402
+from fix import fix_recipe, known_words  # noqa: E402
 from profile import PROFILES, REFERENCE, adapt, closest_position, describe_position, move  # noqa: E402
 from tempo import check_bpm, retempo  # noqa: E402
 
@@ -130,8 +130,7 @@ def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -
         raise ValueError("Couldn't reach Claude; check the internet connection.") from None
 
 
-FIX_WORDS = ("harsh or brighter/darker, fizzy, dark, boomy, muddy, thin, honky, scooped, more/less gain, reverb or delay, "
-             "noisy, squashed, too loud, too quiet")
+FIX_WORDS = known_words()
 
 
 def quick_fix(recipe: dict, complaint: str) -> tuple[dict, list[str]]:
@@ -385,8 +384,9 @@ def _plain_report(rep: dict) -> None:
 
 
 def _build_one(dev: dict, recipe: dict, notes: list[str], pickup: str | None, spec: dict, firmware: str) -> dict:
-    if not spec.get("name") and "zoom" not in dev and "podgo" not in dev and len(recipe.get("name", "")) > patch_api.NAME_MAX:
-        spec = {**spec, "name": zoom_write.fit_name(recipe["name"], patch_api.NAME_MAX)}   # not cut mid-word
+    if not spec.get("name") and "zoom" not in dev and "podgo" not in dev and (
+            len(recipe.get("name", "")) > patch_api.NAME_MAX or recipe.get("short_name")):
+        spec = {**spec, "name": zoom_write.patch_name(recipe, patch_api.NAME_MAX)}   # not cut mid-word
     if spec.get("name"):
         name = str(spec["name"]).strip()
         limit = zoom_write.NAME_MAX if "zoom" in dev else pgp.NAME_MAX if "podgo" in dev else patch_api.NAME_MAX

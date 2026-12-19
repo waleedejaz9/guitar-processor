@@ -1,0 +1,152 @@
+{
+ "recipe_version": 1,
+ "name": "Sun Raha Hai Crunch Rhythm",
+ "short_name": "SunRaCrnch",
+ "description": "Crunch rhythm for the chorus section of 'Sun Raha Hai Na Tu' (Aashiqui 2): big, warm rock-ballad crunch for full strums and open power chords, a Marshall-style amp pushed by a low-gain Tube Screamer, mids in so the chords stay full under the vocal, with a short plate.",
+ "intent": {
+  "styles": [
+   "bollywood",
+   "rock ballad",
+   "rock"
+  ],
+  "role": "rhythm",
+  "references": [
+   {
+    "artist": "Ankit Tiwari",
+    "song": "Sun Raha Hai Na Tu",
+    "aspect": "the driven rhythm guitar when the chorus comes in"
+   }
+  ],
+  "dynamics": "Thick when you strum hard; roll the guitar volume to 7 for the verses and it cleans up."
+ },
+ "guitar": {
+  "profile": "squier-affinity-strat-jr-hss",
+  "pickup": "bridge"
+ },
+ "tempo": {
+  "bpm": 90,
+  "source": "default"
+ },
+ "output": {
+  "level": 68
+ },
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "supporting",
+   "settings": {
+    "threshold": 25
+   },
+   "why": "Quiet in the gaps, set low so strummed chords ring out naturally."
+  },
+  {
+   "id": "push",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {
+    "family": "tube-screamer",
+    "gain": 1,
+    "voicing": [
+     "mid-forward",
+     "tight"
+    ]
+   },
+   "settings": {
+    "gain": 15,
+    "tone": 50,
+    "level": 68
+   },
+   "why": "A low-gain push that tightens the low end and thickens the chords without adding fizz."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {
+    "gear": "Marshall JCM800",
+    "family": "marshall-plexi",
+    "group": "crunch-british",
+    "gain": 2,
+    "voicing": [
+     "mid-forward"
+    ]
+   },
+   "settings": {
+    "gain": 55,
+    "bass": 45,
+    "mid": 62,
+    "treble": 55,
+    "presence": 48,
+    "master": 55
+   },
+   "why": "British crunch just past halfway: full and warm for strummed chords, not heavy metal. Mids up so the chords stay big in the mix."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {
+    "group": "cab-british",
+    "size": "4x12"
+   },
+   "settings": {
+    "mic": "dynamic",
+    "mic_position": "cap-edge",
+    "low_cut_hz": 95,
+    "high_cut_hz": 7000
+   },
+   "why": "A British 4x12 for weight; the low cut keeps strums from booming, the high cut removes fizz."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 125,
+      "gain_db": 1
+     },
+     {
+      "freq_hz": 400,
+      "gain_db": -2
+     },
+     {
+      "freq_hz": 1600,
+      "gain_db": 1
+     }
+    ]
+   },
+   "why": "A little chest, less boxiness at 400 Hz, a touch of bite so the strums cut through."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "optional",
+   "match": {
+    "family": "plate"
+   },
+   "settings": {
+    "decay": 30,
+    "mix": 14,
+    "pre_delay_ms": 20
+   },
+   "why": "A short plate for size without washing out the strums."
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctrl-push",
+   "label": "Verse / Chorus",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "push",
+     "toggle": true
+    }
+   ]
+  }
+ ],
+ "notes": "Bridge humbucker. Loads in chorus mode (push on); press CTRL (Ampero) to drop the push for the verses. Strum full chords and open power chords with a medium pick and let them ring."
+}

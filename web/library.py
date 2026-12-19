@@ -95,6 +95,58 @@ def clean_text(s, limit: int) -> str:
     return s[:limit]
 
 
+# For the library's cards: what kind of sound a patch is, and its chain, from the saved recipe
+# (device-neutral block types) or, for patches without one, from the summary's "(type)" words.
+_SUMMARY_TYPES = re.compile(r"\(([a-z][a-z -]+)\)")
+_DRIVE = {"overdrive", "distortion", "fuzz", "boost"}
+
+
+def _character(chain: list[dict], role: str, summary: str, name: str = "") -> str:
+    s, n = summary.lower(), name.lower()
+    types = {b["type"] for b in chain if b.get("on", True)}
+    gain = max((b.get("gain", 0) for b in chain if b["type"] == "amp"), default=None)
+    if "acoustic-body" in types or "acoustic-sim" in types or "acoustic" in s or "acoustic" in n:
+        return "Acoustic"
+    if role == "ambient" or "auto-swell" in types or re.search(r"ambient|\bpad\b|swell", n):
+        return "Ambient"
+    if gain is not None:
+        if gain >= 3:
+            return "High gain"
+        if gain == 2 or types & _DRIVE:
+            return "Crunch"
+        return "Edge of breakup" if gain == 1 else "Clean"
+    for word, label in (("extreme high-gain", "High gain"), ("high-gain", "High gain"), ("edge-of-breakup", "Edge of breakup"),
+                        ("crunch", "Crunch"), ("clean", "Clean")):
+        if word in s:
+            return label
+    return ""
+
+
+def brief(recipe_json: str | None, summary: str = "") -> dict:
+    """{character, chain: [{type, on}], role, pickup, bpm} for a library card."""
+    try:
+        r = json.loads(recipe_json) if recipe_json else None
+    except ValueError:
+        r = None
+    if isinstance(r, dict) and isinstance(r.get("chain"), list):
+        chain = [{"type": str(b.get("type", "")), "on": b.get("enabled", True) is not False,
+                  **({"gain": (b.get("match") or {}).get("gain", 0)} if b.get("type") == "amp" else {})}
+                 for b in r["chain"] if isinstance(b, dict) and b.get("type")]
+        role = str((r.get("intent") or {}).get("role", ""))
+        g = r.get("guitar") or {}
+        bpm = (r.get("tempo") or {}).get("bpm")
+    else:
+        types = _SUMMARY_TYPES.findall(summary or "")
+        chain = [{"type": "amp"}] if re.search(r"\bamp\b|tone from", summary or "", re.I) else []
+        chain += [{"type": t.replace(" ", "-"), "on": True} for t in types if t != "amp"]
+        role, g, bpm, r = "", {}, None, {}
+    for b in chain:
+        b.setdefault("on", True)
+    return {"character": _character(chain, role, summary or "", str(r.get("name", ""))), "role": role,
+            "chain": [{k: v for k, v in b.items() if k != "gain"} for b in chain],
+            "pickup": g.get("pickup"), "bpm": bpm}
+
+
 class Library:
     def __init__(self, path: Path | str = DEFAULT_DB):
         self.path = str(path)
@@ -140,14 +192,16 @@ class Library:
         return {"count": r["n"], "average": round(r["avg"], 2) if r["avg"] is not None else None}
 
     def _card(self, db, row, player: Player | None) -> dict:
-        latest = db.execute("SELECT number, name, firmware, summary, created FROM versions WHERE patch_id = ? "
+        latest = db.execute("SELECT number, name, firmware, summary, created, recipe FROM versions WHERE patch_id = ? "
                             "ORDER BY number DESC LIMIT 1", (row["id"],)).fetchone()
+        look = brief(latest["recipe"] if latest else None, latest["summary"] if latest else "")
+        latest = {k: latest[k] for k in latest.keys() if k != "recipe"} if latest else None
         return {"token": row["token"], "title": row["title"], "device": row["device"], "guitar": row["guitar"],
                 "owner_name": row["owner_name"], "mine": player is not None and row["owner"] == player.id,
                 "shared": bool(row["shared"]), "copied_from": row["copied_from"],
                 "created": row["created"], "updated": row["updated"],
                 "versions": latest["number"] if latest else 0,
-                "latest": dict(latest) if latest else None, "rating": self._rating(db, row["id"])}
+                "latest": latest, "rating": self._rating(db, row["id"]), "look": look}
 
     def mine(self, player: Player, query: str = "") -> list[dict]:
         with self._db() as db:
@@ -198,6 +252,9 @@ class Library:
         with self._db() as db:
             if token:
                 row = self._own(db, token, player)
+                if row["device"] != device:
+                    raise ValueError(f"that file is for a different device than '{row['title']}': "
+                                     "save it as a new patch instead")
                 n = db.execute("SELECT MAX(number) FROM versions WHERE patch_id = ?", (row["id"],)).fetchone()[0] or 0
                 if n >= MAX_VERSIONS:
                     raise ValueError(f"a patch keeps at most {MAX_VERSIONS} versions")

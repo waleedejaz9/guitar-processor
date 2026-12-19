@@ -1,0 +1,67 @@
+{
+ "patch": {
+  "name": "GetLucky",
+  "effects": [
+   {
+    "model": "Comp",
+    "on": true,
+    "values": {
+     "Sense": 6,
+     "Tone": 5,
+     "Level": 100,
+     "ATTCK": "Slow"
+    },
+    "block": "compressor"
+   },
+   {
+    "model": "FD COMBO",
+    "on": true,
+    "values": {
+     "Gain": 40,
+     "Tube": 50,
+     "Level": 105,
+     "Trebl": 62,
+     "Middl": 55,
+     "Bass": 30,
+     "Prese": 50,
+     "CAB": "FD COMBO 2x12",
+     "OUT": "LINE"
+    },
+    "block": "amp"
+   },
+   {
+    "model": "GraphicEQ",
+    "on": true,
+    "values": {
+     "160Hz": -1,
+     "400Hz": -2,
+     "800Hz": 1,
+     "3.2kHz": 4,
+     "6.4kHz": 0,
+     "12kHz": 0,
+     "Level": 100
+    },
+    "block": "eq"
+   },
+   {
+    "model": "Room",
+    "on": true,
+    "values": {
+     "Decay": 5,
+     "Tone": 5,
+     "Mix": 8,
+     "PreD": 50,
+     "Level": 100,
+     "Tail": "OFF"
+    },
+    "block": "reverb"
+   }
+  ],
+  "level": 114,
+  "device": "g1xon"
+ },
+ "recipe": {
+  "guitar": "squier-affinity-strat-jr-hss"
+ },
+ "tempo": 116
+}
