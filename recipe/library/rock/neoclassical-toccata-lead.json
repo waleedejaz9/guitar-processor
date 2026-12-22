@@ -114,7 +114,8 @@
     "low_cut_hz": 90,
     "high_cut_hz": 6500
    },
-   "why": "A high-gain 4x12 for weight; low cut keeps it tight, high cut removes the fizz that makes high gain on single-coils sound buzzy."
+   "why": "Starts OFF. With the polyphonic octave on, the cab pushes the Ampero past its processing limit ('system overloaded'), and the tone without it is close to the video. The EQ below does the cab's main job instead. If you play the plain lead without the octave, you can switch the cab on for a slightly darker, boxier sound; switch it off again before using the octave.",
+   "enabled": false
   },
   {
    "id": "eq",
@@ -123,29 +124,40 @@
    "settings": {
     "bands": [
      {
+      "freq_hz": 31,
+      "gain_db": -8
+     },
+     {
+      "freq_hz": 63,
+      "gain_db": -2
+     },
+     {
       "freq_hz": 125,
       "gain_db": 1.5
      },
      {
-      "freq_hz": 400,
+      "freq_hz": 500,
       "gain_db": -1
      },
      {
-      "freq_hz": 800,
+      "freq_hz": 1000,
       "gain_db": 2
      },
      {
-      "freq_hz": 3200,
-      "gain_db": -2.5
+      "freq_hz": 4000,
+      "gain_db": -3
      },
      {
-      "freq_hz": 6000,
-      "gain_db": -3,
-      "shape": "high-shelf"
+      "freq_hz": 8000,
+      "gain_db": -7
+     },
+     {
+      "freq_hz": 16000,
+      "gain_db": -10
      }
     ]
    },
-   "why": "Adds body the Tele lacks at 125 Hz, a singing push at 800 Hz, and takes off the Tele bridge's ice-pick around 3.2 kHz and the fizz above 6 kHz."
+   "why": "Also does the cab's job, since the cab is off: cuts the sub-bass rumble (31 Hz) and the harsh fizz a high-gain amp has without a speaker (8 and 16 kHz). Keeps the body at 125 Hz, the singing push around 1 kHz, and takes the Tele bridge's ice-pick off at 4 kHz. If it's too dark, raise 8 kHz; if it's fizzy, lower it more."
   },
   {
    "id": "delay",
@@ -191,5 +203,5 @@
    ]
   }
  ],
- "notes": "CTRL switches the organ/synth sound (octaves) on and off; off is the plain neoclassical lead. Set the octave knobs by hand (the recipe format has no octave-level setting): Clean Octa Low Oct 60, High Oct 40, Dry 70; more Low Oct is more 'organ pedal', more High Oct is more 'synth'. Play the octave parts cleanly and one or two notes at a time: polyphonic octaves under gain get muddy with full chords.Bridge pickup for the fast runs. For the slower, organ-like opening, the neck pickup with the guitar volume at 8 gives a rounder, more vocal sound. If the Tele hums too much, raise the gate threshold a little before lowering gain. Built from the video titles and a screenshot of the Freqlux ('003 Organ Split', key C major), not from the audio: the exact Freqlux voices and the amp in the video are guesses. The Freqlux's three independent voices and key-locked harmonies go further than the Ampero's octave block. Version 2: the detune was swapped for a light chorus because two pitch shifters (octave + detune) with a high-gain amp and a 4x12 cab overloaded the Ampero's DSP ('system overloaded'). The gate is lower so held notes keep their sustain. Version 3: it still overloaded, so the patch is lighter again: no chorus, a plain digital delay instead of the modulated analog one, and a room instead of a hall. The polyphonic octave is the heaviest effect on the Ampero and there's no lighter octave, so everything around it is kept simple. If it still overloads, switch the delay off."
+ "notes": "CTRL switches the organ/synth sound (octaves) on and off; off is the plain neoclassical lead. Set the octave knobs by hand (the recipe format has no octave-level setting): Clean Octa Low Oct 60, High Oct 40, Dry 70; more Low Oct is more 'organ pedal', more High Oct is more 'synth'. Play the octave parts cleanly and one or two notes at a time: polyphonic octaves under gain get muddy with full chords.Bridge pickup for the fast runs. For the slower, organ-like opening, the neck pickup with the guitar volume at 8 gives a rounder, more vocal sound. If the Tele hums too much, raise the gate threshold a little before lowering gain. Built from the video titles and a screenshot of the Freqlux ('003 Organ Split', key C major), not from the audio: the exact Freqlux voices and the amp in the video are guesses. The Freqlux's three independent voices and key-locked harmonies go further than the Ampero's octave block. Version 2: the detune was swapped for a light chorus because two pitch shifters (octave + detune) with a high-gain amp and a 4x12 cab overloaded the Ampero's DSP ('system overloaded'). The gate is lower so held notes keep their sustain. Version 3: it still overloaded, so the patch is lighter again: no chorus, a plain digital delay instead of the modulated analog one, and a room instead of a hall. The polyphonic octave is the heaviest effect on the Ampero and there's no lighter octave, so everything around it is kept simple. If it still overloads, switch the delay off. Version 4: the cab starts off. With the cab on, the octave overloads the Ampero; with it off, the tone is close to the video, so the EQ now does the cab's job (sub-bass and fizz cuts) at no extra processing cost. If you send the Ampero into a real guitar amp's effects return or a guitar cab, cab off is the right setting anyway."
 }
