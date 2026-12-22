@@ -1063,18 +1063,8 @@ function resultOrigin(r) {
   return t ? `Made from the saved tone '${t.name}'${gpart}` : `Made here: '${r.recipe.name || r.name}'${gpart}`;
 }
 
-// Saved tones (#14): a grid of small picture tiles with role chips; only the picked tone shows
-// its full description, so the list stays short instead of scrolling.
+// Saved tones (#14): role chips and a search narrow the pedalboard below.
 const toneView = { role: "all" };
-
-function toneFamily(t) {
-  const words = `${t.name} ${t.styles.join(" ")}`.toLowerCase();
-  if (t.role === "ambient") return /shimmer|swell/.test(words) ? "pitch" : "reverb";
-  if (t.role === "lead") return "delay";
-  if (t.role === "heavy" || /metal/.test(words)) return "dist";
-  if (/clean|chime|jazz/.test(words)) return /chime/.test(words) ? "chorus" : "comp";
-  return "drive";
-}
 
 function renderToneChips() {
   const roles = [...new Set(make.tones.map((t) => t.role))].sort();
@@ -1085,18 +1075,63 @@ function renderToneChips() {
   }, `${r === "all" ? "All" : r[0].toUpperCase() + r.slice(1)} `, el("span", { class: "tone-chip-n" }, String(count(r))))));
 }
 
+// The saved tones as a pedalboard: one shelf per kind of sound (a preset bank), each tone a
+// stompbox with its name on a strip of tape. Shelves scroll sideways, so the page stays short;
+// the picked pedal lights up and the amp screen below shows what's in it.
+const TB_SHELVES = [
+  { key: "clean", label: "Clean & acoustic", has: (c) => c === "Clean" || c === "Acoustic" || c === "Edge of breakup" },
+  { key: "crunch", label: "Crunch", has: (c) => c === "Crunch" },
+  { key: "high-gain", label: "High gain", has: (c) => c === "High gain" },
+  { key: "ambient", label: "Ambient", has: (c) => c === "Ambient" },
+];
+const TB_WORDS = { compressor: "CMP", overdrive: "OD", distortion: "DIST", fuzz: "FUZZ", boost: "BST", amp: "AMP", cab: "CAB",
+  eq: "EQ", chorus: "CHO", delay: "DLY", reverb: "REV", gate: "GATE", tremolo: "TREM", phaser: "PHAS", flanger: "FLNG",
+  wah: "WAH", octave: "OCT", "pitch-shift": "PITCH", "auto-swell": "SWELL", vibe: "VIBE", "acoustic-sim": "ACOU", "acoustic-body": "BODY",
+  "noise-gate": "GATE", detune: "DTUN" };
+
+function tbShelf(t) {
+  return TB_SHELVES.find((s) => s.has(t.character)) || TB_SHELVES[1];
+}
+
+function tbPedal(t, slot, chosen) {
+  const role = { lead: "LEAD", rhythm: "RHYTHM", ambient: "PAD", clean: "CLEAN", heavy: "HEAVY" }[t.role] || (t.role || "").toUpperCase();
+  return el("label", { class: `tb-pedal kind-${t.character.toLowerCase().replace(/\s+/g, "-") || "other"}`, title: t.description },
+    el("input", { type: "radio", name: "tone", value: t.id, checked: t.id === chosen, onchange: () => { renderToneDetail(); tbStomp(); } }),
+    el("span", { class: "tb-top" }, el("span", { class: "tb-slot" }, slot), el("span", { class: "tb-led" })),
+    el("span", { class: "tb-tape" }, t.name),
+    el("span", { class: "tb-role" }, role),
+    el("span", { class: "tb-switch" }));
+}
+
+// A little press when a pedal is picked.
+function tbStomp() {
+  const p = document.querySelector(".tb-pedal:has(input:checked)");
+  if (!p) return;
+  p.classList.remove("stomp");
+  void p.offsetWidth;
+  p.classList.add("stomp");
+}
+
 function renderTones() {
   const q = $("tone-filter").value.trim().toLowerCase();
   const chosen = document.querySelector('input[name="tone"]:checked')?.value;
   const shown = make.tones.filter((t) => (toneView.role === "all" || t.role === toneView.role) && (!q ||
-    [t.name, t.description, t.role, t.written_for || "", ...t.styles].join(" ").toLowerCase().includes(q)));
-  $("tones").replaceChildren(...(shown.length ? shown.map((t) => el("label", { class: "tone", title: t.description },
-    el("input", { type: "radio", name: "tone", value: t.id, checked: t.id === chosen, onchange: renderToneDetail }),
-    el("span", { class: "tone-art" }, Art.el(Art.pedal(toneFamily(t), { on: true }))),
-    el("span", { class: "tone-text" },
-      el("span", { class: "tone-name" }, t.name),
-      el("span", { class: "tone-meta" }, [t.role, t.styles.slice(0, 2).join(", ")].filter(Boolean).join(" · ")))))
-    : [el("p", { class: "muted small" }, "No saved tone matches.")]));
+    [t.name, t.description, t.role, t.character, t.written_for || "", ...t.styles].join(" ").toLowerCase().includes(q)));
+  const shelves = TB_SHELVES.map((s, i) => {
+    const items = shown.filter((t) => tbShelf(t) === s);
+    if (!items.length) return null;
+    const bank = "ABCDEFGH"[i];
+    return el("div", { class: `tb-shelf kind-${s.key}` },
+      el("div", { class: "tb-label" }, el("span", { class: "tb-bank" }, bank), s.label, el("span", { class: "tb-n" }, String(items.length))),
+      el("div", { class: "tb-rail" }, ...items.map((t, n) => tbPedal(t, `${bank}${n + 1}`, chosen))));
+  }).filter(Boolean);
+  $("tones").replaceChildren(...(shelves.length ? shelves : [el("p", { class: "muted small" }, "No saved tone matches.")]));
+  document.querySelectorAll(".tb-rail").forEach((r) => {
+    const mark = () => { r.classList.toggle("more", r.scrollWidth > r.clientWidth + 2);
+      r.classList.toggle("end", r.scrollLeft + r.clientWidth >= r.scrollWidth - 4); };
+    r.addEventListener("scroll", mark, { passive: true });
+    requestAnimationFrame(mark);
+  });
   renderToneDetail();
 }
 
@@ -1104,11 +1139,22 @@ function renderToneDetail() {
   const id = document.querySelector('input[name="tone"]:checked')?.value;
   const t = make.tones.find((x) => x.id === id);
   const box = $("tone-detail");
-  box.hidden = !t;
-  if (!t) return;
+  box.hidden = false;
+  if (!t) {
+    box.replaceChildren(el("div", { class: "tb-screen idle" },
+      el("div", { class: "tb-screen-name" }, "STOMP A PEDAL", el("span", { class: "tb-cursor" }, "_")),
+      el("div", { class: "tb-screen-line" }, `${make.tones.length} tones on the board`)));
+    return;
+  }
+  const chain = (t.chain || []).filter((b) => b.type !== "cab" && !/eq$/.test(b.type));
   box.replaceChildren(
-    el("div", { class: "tone-detail-name" }, t.name),
-    el("div", { class: "tone-meta" }, [t.role, t.styles.join(", "), t.pickup && `${t.pickup} pickup`].filter(Boolean).join(" · ")),
+    el("div", { class: `tb-screen kind-${t.character.toLowerCase().replace(/\s+/g, "-") || "other"}` },
+      el("div", { class: "tb-screen-name" }, t.name),
+      el("div", { class: "tb-screen-line" }, [t.character, t.role, t.pickup && `${t.pickup} pickup`, t.bpm && `${t.bpm} bpm`]
+        .filter(Boolean).join("  ·  ").toUpperCase()),
+      chain.length ? el("div", { class: "tb-chain" }, ...chain.flatMap((b, i) => [
+        i ? el("span", { class: "tb-arrow" }, "›") : "",
+        el("span", { class: b.on === false ? "tb-fx off" : "tb-fx" }, TB_WORDS[b.type] || b.type.slice(0, 4).toUpperCase())])) : ""),
     el("p", { class: "tone-desc" }, t.description),
     t.written_for ? el("p", { class: "muted small" }, `Written for: ${t.written_for}. It's adjusted to the guitar you picked above.`) : "");
 }

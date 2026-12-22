@@ -182,22 +182,66 @@ select.model-pick { width: 100%; padding: .4rem; border-radius: 7px; border: 1px
 .tone-chip:hover { border-color: var(--muted); }
 .tone-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tone-chip-n { opacity: .7; font-size: .72rem; }
-/* Every saved tone shows (no scroll box inside the page); the chips and search narrow the list. */
-.tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .4rem; margin-top: .55rem; padding: 2px; }
-.tone { position: relative; display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 10px;
-  padding: .4rem .5rem; cursor: pointer; background: var(--card); min-height: 56px; }
-.tone:hover { border-color: var(--muted); }
-.tone:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
-.tone input { position: absolute; opacity: 0; pointer-events: none; }
-.tone:has(input:focus-visible) { outline: 2px solid var(--accent); }
-.tone-art { flex: 0 0 auto; width: 30px; display: flex; }
-.tone-art svg { width: 30px; height: 42px; pointer-events: none; }
+/* Saved tones as a pedalboard: shelves (preset banks) of stompboxes, coloured by the kind of sound (--kind). */
+.tones { display: flex; flex-direction: column; gap: .2rem; margin-top: .6rem; padding: .55rem .5rem .4rem; border-radius: 14px;
+  background: linear-gradient(180deg, #2b2724, #1c1917); box-shadow: inset 0 2px 0 #3a3532, inset 0 -3px 0 #0c0a09, 0 10px 24px -14px #000; }
+.tones > p { color: #d6d3d1; margin: .5rem; }
+.tb-shelf { --kind: #78716c; }
+.tb-label { display: flex; align-items: center; gap: .45rem; color: #e7e5e4; font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .15rem .25rem .3rem; }
+.tb-bank { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 5px; background: var(--kind); color: #fff; font-size: .68rem; }
+.tb-n { color: #a8a29e; font-weight: 500; }
+.tb-rail { display: flex; gap: .55rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .1rem .25rem .7rem;
+  /* a velcro rail under the pedals */
+  background: repeating-linear-gradient(90deg, #121010 0 3px, #1a1716 3px 6px) left bottom / 100% 9px no-repeat;
+  scrollbar-width: thin; scrollbar-color: #57534e transparent; }
+/* Shelves with more pedals than fit fade at the right edge, so it's clear they scroll. */
+.tb-rail.more { mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.tb-rail.more.end { mask-image: none; }
+.tb-pedal { position: relative; flex: 0 0 94px; height: 122px; scroll-snap-align: start; cursor: pointer; border-radius: 9px 9px 11px 11px;
+  display: flex; flex-direction: column; align-items: center; padding: .35rem .35rem .3rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--kind) 82%, #fff) 0%, var(--kind) 45%, color-mix(in srgb, var(--kind) 70%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -3px 0 rgb(0 0 0 / .25), 0 5px 0 color-mix(in srgb, var(--kind) 45%, #000), 0 8px 12px -4px #000;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s; }
+.tb-pedal:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.tb-pedal input { position: absolute; opacity: 0; pointer-events: none; }
+.tb-pedal:has(input:focus-visible) { outline: 2px solid #fde68a; outline-offset: 3px; }
+.tb-top { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+.tb-slot { font: 700 .62rem/1 ui-monospace, Consolas, monospace; color: rgb(255 255 255 / .85); }
+.tb-led { width: 9px; height: 9px; border-radius: 50%; background: #450a0a; box-shadow: inset 0 1px 2px #000; }
+.tb-tape { margin-top: .3rem; width: 100%; min-height: 3.7em; padding: .2rem .25rem; background: #f5efdc; color: #292524; transform: rotate(-1.5deg);
+  font: 600 .62rem/1.18 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; text-align: center; box-shadow: 0 1px 2px rgb(0 0 0 / .35);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.tb-pedal:nth-child(even) .tb-tape { transform: rotate(1.2deg); }
+.tb-role { margin-top: auto; font: 800 .55rem/1 system-ui, sans-serif; letter-spacing: .12em; color: rgb(255 255 255 / .8); }
+.tb-switch { margin-top: .25rem; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5f5f4, #a8a29e 45%, #57534e 80%);
+  box-shadow: 0 2px 0 #1c1917, 0 0 0 3px rgb(0 0 0 / .25); }
+.tb-pedal:has(input:checked) { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 2px 0 color-mix(in srgb, var(--kind) 45%, #000),
+  0 0 0 2px #fde68a, 0 0 22px -2px color-mix(in srgb, var(--kind) 80%, #fff); }
+.tb-pedal:has(input:checked) .tb-led { background: #ef4444; box-shadow: 0 0 6px 2px #f87171, 0 0 14px 4px rgb(239 68 68 / .5); }
+.tb-pedal:has(input:checked) .tb-switch { box-shadow: 0 0 0 #1c1917, 0 0 0 3px rgb(0 0 0 / .25); }
+.tb-pedal.stomp { animation: tb-stomp .22s ease; }
+@keyframes tb-stomp { 0% { transform: translateY(0); } 45% { transform: translateY(6px) scale(.97); } 100% { transform: translateY(3px); } }
+
+/* The amp screen that shows the picked tone. */
+.tb-screen { --kind: #4ade80; border-radius: 10px; padding: .65rem .8rem; background: radial-gradient(120% 140% at 20% 0%, #0f2a1c, #05110b 70%);
+  border: 3px solid #292524; box-shadow: inset 0 0 18px rgb(0 0 0 / .8), 0 1px 0 #57534e; color: #86efac; font-family: ui-monospace, Consolas, monospace;
+  text-shadow: 0 0 6px rgb(74 222 128 / .55); }
+.tb-screen-name { font-size: 1rem; font-weight: 700; letter-spacing: .03em; }
+.tb-screen-line { font-size: .7rem; color: #4ade80; opacity: .85; margin-top: .2rem; letter-spacing: .04em; }
+.tb-cursor { animation: tb-blink 1s steps(1) infinite; margin-left: .15rem; }
+@keyframes tb-blink { 50% { opacity: 0; } }
+.tb-chain { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-top: .5rem; }
+.tb-fx { font-size: .66rem; font-weight: 700; padding: .1rem .35rem; border: 1px solid rgb(74 222 128 / .6); border-radius: 4px; }
+.tb-fx.off { border-style: dashed; opacity: .55; }
+.tb-arrow { opacity: .6; font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .tb-pedal, .tb-pedal.stomp, .tb-cursor { animation: none; transition: none; } }
 .tone-text { display: flex; flex-direction: column; min-width: 0; }
 .tone-name { font-weight: 600; font-size: .85rem; line-height: 1.2; }
 .tone-meta { font-size: .72rem; color: var(--muted); margin-top: .1rem; }
 .tone-desc { font-size: .82rem; color: var(--ink); margin: .35rem 0 .2rem; line-height: 1.45; }
-.tone-detail { margin-top: .55rem; border-left: 3px solid var(--accent); padding: .45rem .7rem; background: color-mix(in srgb, var(--accent) 6%, var(--card));
-  border-radius: 0 8px 8px 0; }
+.tone-detail { margin-top: .55rem; }
+.tone-detail > p { padding: 0 .2rem; }
 .tone-detail-name { font-weight: 700; }
 .tone-detail p { margin: .3rem 0 0; }
 .ed-device { display: flex; align-items: center; gap: .9rem; padding: .6rem .9rem; margin-bottom: .7rem; border: 1px solid var(--line);

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 for d in ("ampero", "recipe", "guitars", "web"):
     sys.path.insert(0, str(ROOT / d))
 import patch_api  # noqa: E402
+from library import brief  # noqa: E402
 from fix import fix_recipe, known_words  # noqa: E402
 from profile import PROFILES, REFERENCE, adapt, closest_position, describe_position, move  # noqa: E402
 from tempo import check_bpm, retempo  # noqa: E402
@@ -77,7 +78,9 @@ def library() -> list[dict]:
     items = []
     for key, (f, r) in _library().items():
         g = r.get("guitar", {})
-        items.append({"id": key, "name": r["name"], "description": r.get("description", ""),
+        look = brief(json.dumps(r))
+        items.append({"character": look.get("character") or "", "chain": look.get("chain", []), "bpm": look.get("bpm"),
+"id": key, "name": r["name"], "description": r.get("description", ""),
                       "styles": r.get("intent", {}).get("styles", []), "role": r.get("intent", {}).get("role"),
                       "pickup": g.get("pickup"),
                       "written_for": PROFILES["guitars"].get(g.get("profile"), {}).get("name"),
