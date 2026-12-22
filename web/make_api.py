@@ -106,20 +106,73 @@ def guitars() -> list[dict]:
             for k, v in PROFILES["guitars"].items()]
 
 
-def claude_ready() -> bool:
-    from generate import load_env
+# Claude Code on this computer stands in for the API when no key is set, but only while the
+# server listens on this computer alone: it runs on the owner's own Claude login, which is for
+# their own use, not for serving other people. server.py sets this from --host.
+LOCAL_SERVER = True
+
+
+def claude_backend() -> str | None:
+    """'claude-code' (CLI on this machine, local server only), 'api' (key in .env) or None."""
+    from generate import claude_code_path, load_env
     load_env()
-    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    has_key = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    local_cli = LOCAL_SERVER and claude_code_path()
+    # On a local server Claude Code comes first (no API credit needed); PATCHLAB_CLAUDE=api picks the key.
+    if local_cli and os.environ.get("PATCHLAB_CLAUDE", "").lower() != "api":
+        return "claude-code"
+    return "api" if has_key else None
+
+
+def claude_ready() -> bool:
+    return claude_backend() is not None
+
+
+YOUTUBE = re.compile(r"https?://(?:www\.|m\.|music\.)?(?:youtube\.com/(?:watch\?[^\s]*v=|shorts/|live/)|youtu\.be/)[\w-]{6,}[^\s]*")
+
+
+def youtube_title(url: str) -> tuple[str, str]:
+    """(title, channel) of a YouTube video from YouTube's public oEmbed endpoint. No audio or video is fetched."""
+    from urllib.parse import quote
+    from urllib.request import Request, urlopen
+    req = Request("https://www.youtube.com/oembed?format=json&url=" + quote(url, safe=""),
+                  headers={"User-Agent": "PatchLab/1.0"})
+    data = None
+    for wait in (12, 20):  # one retry: the first connection is sometimes slow
+        try:
+            with urlopen(req, timeout=wait) as r:
+                data = json.loads(r.read(200_000).decode("utf-8"))
+            break
+        except Exception:
+            continue
+    if not isinstance(data, dict):
+        raise ValueError("Couldn't read that YouTube link (is the video public?). "
+                         "Name the song and artist in words instead.") from None
+    clean = lambda v: re.sub(r"[\x00-\x1f]", " ", str(v or "")).strip()[:200]
+    return clean(data.get("title")), clean(data.get("author_name"))
+
+
+def expand_links(request: str) -> tuple[str, list[str]]:
+    """Swap YouTube links in a request for the video's title and channel."""
+    notes = []
+    def swap(m):
+        title, channel = youtube_title(m.group(0))
+        notes.append(f"YouTube: '{title}' from {channel}")
+        return f'the YouTube video "{title}" (channel: {channel})'
+    return YOUTUBE.sub(swap, request), notes
 
 
 def _from_claude(request: str, guitar: str, pickup: str | None, firmware: str) -> tuple[dict, list[str]]:
     import anthropic
-    from generate import generate
-    if not claude_ready():
-        raise ValueError("Describing a tone in words needs a Claude API key, and none is set up. "
-                         "Pick a saved tone instead.")
+    from generate import ClaudeCodeError, generate
+    backend = claude_backend()
+    if not backend:
+        raise ValueError("Describing a tone in words needs Claude: set up an API key, or install Claude Code "
+                         "on the computer running this site. Pick a saved tone instead.")
     try:
-        return generate(request, guitar, pickup, firmware, log=lambda *a: None)
+        return generate(request, guitar, pickup, firmware, log=lambda *a: None, backend=backend)
+    except ClaudeCodeError as e:
+        raise ValueError(str(e)) from None
     except anthropic.AuthenticationError:
         raise ValueError("Claude rejected the API key; check it in .env.") from None
     except anthropic.RateLimitError:
@@ -183,8 +236,10 @@ def make(spec: dict) -> dict:
         request = tone["request"].strip()
         if len(request) > MAX_REQUEST:
             raise ValueError(f"keep the description under {MAX_REQUEST} characters")
-        recipe, warnings = _from_claude(request, guitar, pickup, firmware)
+        asked, link_notes = expand_links(request)
+        recipe, warnings = _from_claude(asked, guitar, pickup, firmware)
         notes.append(f"Made by Claude from: {request}")
+        notes += link_notes
         notes += [f"Claude's recipe: {w}" for w in warnings]
     else:
         raise ValueError("pick a saved tone or describe the tone you want")
@@ -692,4 +747,4 @@ def zoom_summary(res) -> str:
 
 
 def meta() -> dict:
-    return {"devices": DEVICES, "sources": SOURCES, "guitars": guitars(), "claude": claude_ready()}
+    return {"devices": DEVICES, "sources": SOURCES, "guitars": guitars(), "claude": claude_ready(), "claude_via": claude_backend()}

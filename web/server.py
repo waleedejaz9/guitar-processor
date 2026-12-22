@@ -187,6 +187,7 @@ def main(args: list[str]) -> int:
         os.environ["PATCH_LIBRARY_DB"] = args[args.index("--db") + 1]
     port = int(args[args.index("--port") + 1]) if "--port" in args else 8000
     host = args[args.index("--host") + 1] if "--host" in args else "127.0.0.1"
+    make_api.LOCAL_SERVER = host in ("127.0.0.1", "localhost", "::1")
     srv = ThreadingHTTPServer((host, port), Handler)
     print(f"Patch tools on http://{host}:{port}  (Ctrl+C to stop)")
     try:

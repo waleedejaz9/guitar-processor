@@ -3,13 +3,15 @@
 Usage:
   python recipe/generate.py "U2 chime for my Strat, delay at 128 bpm"
          [--guitar strat-mex-pickups] [--pickup bridge] [--firmware 4.0]
-         [-o recipe.json] [--prst] [--effort medium] [--bpm 72]
+         [-o recipe.json] [--prst] [--effort medium] [--bpm 72] [--backend api|claude-code]
 
   --prst   also write the Ampero patch (ampero/write.py) next to the recipe.
   --bpm    song tempo; overrides whatever tempo Claude picked (recipe/tempo.py).
 
 Credentials: ANTHROPIC_API_KEY from the environment, or from a .env file in the
-project root (git-ignored), or an `ant auth login` profile.
+project root (git-ignored), or an `ant auth login` profile. With none of those,
+--backend claude-code runs the request through the Claude Code CLI on this machine
+(its own login, e.g. a Claude subscription; for your own use, not for serving others).
 
 How it works: one Messages API call with structured output (the recipe schema,
 minus the constraints the API doesn't accept) returns a recipe. The recipe is then
@@ -24,7 +26,10 @@ import copy
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,14 +145,88 @@ def _text(response) -> str:
     return next(b.text for b in response.content if b.type == "text")
 
 
-def generate(request: str, guitar: str | None = None, pickup: str | None = None,
-             firmware: str = "4.0", effort: str = "medium", log=print) -> tuple[dict, list[str]]:
-    """Returns (recipe, warnings). Raises if no valid recipe after the repair rounds."""
-    import anthropic
+def claude_code_path() -> str | None:
+    """The Claude Code CLI, if it's installed on this machine."""
+    return shutil.which("claude")
 
+
+class ClaudeCodeError(RuntimeError):
+    pass
+
+
+def _ask_claude_code(system: str, prompt: str, effort: str, timeout: int = 420) -> dict:
+    """One headless Claude Code call with no tools and structured output; returns the parsed recipe.
+
+    Runs in an empty temporary folder with the generator's own system prompt and no settings,
+    so no project files, memory or tools are involved: the request text can only produce a recipe.
+    """
+    exe = claude_code_path()
+    if not exe:
+        raise ClaudeCodeError("Claude Code isn't installed on this computer")
+    with tempfile.TemporaryDirectory() as d:
+        sp = Path(d) / "system.txt"
+        sp.write_text(system, encoding="utf-8")
+        cmd = [exe, "-p", "--output-format", "json", "--json-schema", json.dumps(output_schema()),
+               "--tools", "", "--no-session-persistence", "--setting-sources", "",
+               "--system-prompt-file", str(sp), "--effort", effort]
+        try:
+            p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                               timeout=timeout, cwd=d)
+        except subprocess.TimeoutExpired:
+            raise ClaudeCodeError("Claude Code took too long; try again or describe the tone more simply") from None
+    try:
+        out = json.loads(p.stdout)
+    except ValueError:
+        detail = (p.stderr or p.stdout or "").strip().splitlines()
+        raise ClaudeCodeError("Claude Code didn't answer" + (f": {detail[-1][:200]}" if detail else "")) from None
+    if out.get("is_error") or out.get("subtype") != "success":
+        raise ClaudeCodeError(f"Claude Code: {str(out.get('result') or out.get('subtype') or 'error')[:300]}")
+    recipe = out.get("structured_output")
+    if not isinstance(recipe, dict):
+        try:
+            recipe = json.loads(out.get("result") or "")
+        except ValueError:
+            raise ClaudeCodeError("Claude Code's answer wasn't a recipe") from None
+    return recipe
+
+
+def _checked(recipe: dict, guitar: str | None, pickup: str | None) -> tuple[list[str], list[str]]:
+    if guitar:  # the caller's choice wins over Claude's
+        recipe.setdefault("guitar", {})["profile"] = guitar
+        if pickup:
+            recipe["guitar"]["pickup"] = pickup
+    errors = schema_errors(recipe, SCHEMA)
+    warnings: list[str] = []
+    if not errors:
+        errors, warnings = tone_checks(recipe)
+    return errors, warnings
+
+
+def generate(request: str, guitar: str | None = None, pickup: str | None = None,
+             firmware: str = "4.0", effort: str = "medium", log=print,
+             backend: str = "api") -> tuple[dict, list[str]]:
+    """Returns (recipe, warnings). Raises if no valid recipe after the repair rounds.
+
+    backend "api": the Messages API (API key or `ant` login). "claude-code": the Claude Code CLI.
+    """
     load_env()
     if guitar and guitar not in PROFILES["guitars"]:
         raise ValueError(f"unknown guitar {guitar!r}; known: {', '.join(PROFILES['guitars'])}")
+    if backend == "claude-code":
+        system, prompt = system_prompt(firmware), user_prompt(request, guitar, pickup)
+        ask = prompt
+        for attempt in range(MAX_REPAIRS + 1):
+            recipe = _ask_claude_code(system, ask, effort)
+            log(f"  Claude Code call {attempt + 1}")
+            errors, warnings = _checked(recipe, guitar, pickup)
+            if not errors:
+                return recipe, warnings
+            log(f"  recipe has {len(errors)} problem(s); asking for a fix")
+            ask = (prompt + "\n\nYour previous recipe:\n" + json.dumps(recipe, ensure_ascii=False)
+                   + "\n\nIt failed validation:\n- " + "\n- ".join(errors) + "\nReturn the corrected recipe.")
+        raise ValueError("no valid recipe after repairs:\n  " + "\n  ".join(errors))
+
+    import anthropic
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user_prompt(request, guitar, pickup)}]
     params = dict(
@@ -166,14 +245,7 @@ def generate(request: str, guitar: str | None = None, pickup: str | None = None,
             f"{u.output_tokens} out")
         text = _text(response)
         recipe = json.loads(text)
-        if guitar:  # the caller's choice wins over Claude's
-            recipe.setdefault("guitar", {})["profile"] = guitar
-            if pickup:
-                recipe["guitar"]["pickup"] = pickup
-        errors = schema_errors(recipe, SCHEMA)
-        warnings: list[str] = []
-        if not errors:
-            errors, warnings = tone_checks(recipe)
+        errors, warnings = _checked(recipe, guitar, pickup)
         if not errors:
             return recipe, warnings
         log(f"  recipe has {len(errors)} problem(s); asking for a fix")
@@ -204,6 +276,7 @@ def main(args: list[str]) -> int:
     args = [a for a in args if a != "--prst"]
     guitar, pickup, out = opt("--guitar"), opt("--pickup"), opt("-o")
     firmware, effort = opt("--firmware", "4.0"), opt("--effort", "medium")
+    backend = opt("--backend", "api")
     bpm = opt("--bpm")
     if bpm:
         from tempo import check_bpm
@@ -217,7 +290,10 @@ def main(args: list[str]) -> int:
         return 2
     print("asking Claude for a recipe...")
     try:
-        recipe, warnings = generate(args[0], guitar, pickup, firmware, effort)
+        recipe, warnings = generate(args[0], guitar, pickup, firmware, effort, backend=backend)
+    except ClaudeCodeError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     except anthropic.AuthenticationError:
         print("error: the API key was rejected; check ANTHROPIC_API_KEY or .env", file=sys.stderr)
         return 1

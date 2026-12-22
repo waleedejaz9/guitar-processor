@@ -1709,9 +1709,10 @@ async function init() {
     const saved = localStorage.getItem("guitar");
     $("guitar").replaceChildren(...meta.guitars.map((g) => el("option", { value: g.id, selected: g.id === saved }, g.name)));
     fillPickups();
-    $("claude-status").textContent = meta.claude
-      ? "Claude designs the tone from your words, then it's built for your guitar. Name songs, artists or how it should feel."
-      : "Needs a Claude API key (not set up on this server). Saved tones work without it.";
+    $("claude-status").textContent = !meta.claude
+      ? "Needs Claude: an API key, or Claude Code installed on the computer running this site. Saved tones work without it."
+      : "Claude designs the tone from your words or a YouTube link, then it's built for your guitar. Name songs, artists or how it should feel."
+        + (meta.claude_via === "claude-code" ? " Uses Claude Code on this computer (your Claude login, no API credit); takes about a minute." : "");
     $("claude-status").classList.toggle("status-warn", !meta.claude);
     make.tones = (await api("/api/tones")).tones;
     renderToneChips();
