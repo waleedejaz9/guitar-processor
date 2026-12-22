@@ -1,0 +1,99 @@
+{
+ "recipe_version": 1,
+ "name": "Neoclassical Toccata Lead",
+ "description": "A modern neoclassical shred lead in the style of Kfir Ochaion's guitar arrangement of Bach's Toccata and Fugue, played through a Hotone Freqlux pitch pedal ('Organ Split' preset): polyphonic octaves down and up plus a touch of detune give an organ/synth voice, on CTRL. Underneath, a smooth, saturated lead where fast runs and sweeps stay articulate: a Tube Screamer used as a clean boost into a Mesa Mark IIC+ lead channel, mids forward, tight gate, a short dark delay and a modest hall so the notes sound big without smearing.",
+ "intent": {
+  "styles": ["neoclassical", "shred", "instrumental", "metal"],
+  "role": "lead",
+  "references": [
+   {"artist": "Kfir Ochaion", "song": "Toccata and Fugue (Bach)", "aspect": "smooth, saturated, sustaining neoclassical lead with clear fast runs"},
+   {"artist": "Yngwie Malmsteen", "aspect": "singing neoclassical lead, mid-forward"}
+  ],
+  "dynamics": "Saturated enough for legato and sweeps to flow with little effort, but tight so alternate-picked runs stay note-for-note clear. Rolling the guitar volume to 7 cleans it to a crunch for the slower organ-like chords."
+ },
+ "guitar": {"profile": "squier-tele-affinity", "pickup": "bridge"},
+ "tempo": {"bpm": 120, "source": "default"},
+ "output": {"level": 70},
+ "chain": [
+  {
+   "id": "gate",
+   "type": "noise-gate",
+   "importance": "core",
+   "settings": {"threshold": 45},
+   "why": "High gain plus single-coil pickups means hum and hiss; the gate cuts it in the gaps between fast phrases."
+  },
+  {
+   "id": "octave",
+   "type": "octave",
+   "importance": "core",
+   "match": {"family": "poly-octave"},
+   "settings": {},
+   "why": "The organ/synth sound: a polyphonic octave down and octave up stacked on the dry note, like the Freqlux 'Organ Split' preset in the video. Placed before the gain so the amp saturates all three voices together into one synth-like note."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {"gear": "Ibanez TS808 Tube Screamer", "family": "tube-screamer", "gain": 1, "voicing": ["mid-forward", "tight"]},
+   "settings": {"gain": 8, "tone": 50, "level": 80},
+   "why": "Almost no drive and the level up: tightens the low end so fast runs don't blur, and pushes the mids the Tele's thin pickups lack."
+  },
+  {
+   "id": "amp",
+   "type": "amp",
+   "importance": "core",
+   "match": {"gear": "Mesa/Boogie Mark II C+", "family": "mesa-mark", "group": "hot-rod", "gain": 3, "voicing": ["tight", "mid-forward", "saturated"]},
+   "settings": {"gain": 68, "bass": 40, "mid": 65, "treble": 55, "presence": 45, "master": 60},
+   "why": "The Mark IIC+ lead channel: the classic smooth, singing neoclassical lead. Bass kept down for tight fast picking, mids up for a vocal tone."
+  },
+  {
+   "id": "cab",
+   "type": "cab",
+   "importance": "core",
+   "match": {"group": "cab-high-gain", "size": "4x12"},
+   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 90, "high_cut_hz": 6500},
+   "why": "A high-gain 4x12 for weight; low cut keeps it tight, high cut removes the fizz that makes high gain on single-coils sound buzzy."
+  },
+  {
+   "id": "eq",
+   "type": "graphic-eq",
+   "importance": "supporting",
+   "settings": {"bands": [
+    {"freq_hz": 125, "gain_db": 1.5},
+    {"freq_hz": 400, "gain_db": -1},
+    {"freq_hz": 800, "gain_db": 2},
+    {"freq_hz": 3200, "gain_db": -2.5},
+    {"freq_hz": 6000, "gain_db": -3, "shape": "high-shelf"}
+   ]},
+   "why": "Adds body the Tele lacks at 125 Hz, a singing push at 800 Hz, and takes off the Tele bridge's ice-pick around 3.2 kHz and the fizz above 6 kHz."
+  },
+  {
+   "id": "detune",
+   "type": "detune",
+   "importance": "supporting",
+   "match": {"family": "detune"},
+   "settings": {"mix": 30},
+   "why": "A slightly pitch-shifted copy for the wide, chorused shimmer of an organ or synth pad; the Freqlux does the same with its Detune voices."
+  },
+  {
+   "id": "delay",
+   "type": "delay",
+   "importance": "supporting",
+   "match": {"family": "analog"},
+   "settings": {"time_ms": 380, "feedback": 20, "mix": 15, "high_damp": 55, "modulation": 10, "trails": true},
+   "why": "Low and dark so fast runs stay clean; it just thickens held notes at the end of phrases."
+  },
+  {
+   "id": "reverb",
+   "type": "reverb",
+   "importance": "supporting",
+   "match": {"family": "hall"},
+   "settings": {"decay": 55, "mix": 18, "pre_delay_ms": 40, "high_damp": 50, "trails": true},
+   "why": "A hall for the big 'cathedral' feel of the Bach piece; the pre-delay keeps the attack of each fast note in front of the reverb."
+  }
+ ],
+ "controls": [
+  {"id": "ctrl-organ", "label": "Organ/synth", "input": "switch", "actions": [{"block": "octave", "toggle": true}, {"block": "detune", "toggle": true}]}
+ ],
+ "notes": "CTRL switches the organ/synth sound (octaves + detune) on and off; off is the plain neoclassical lead. Set the octave knobs by hand (the recipe format has no octave-level setting): Clean Octa Low Oct 60, High Oct 40, Dry 70; more Low Oct is more 'organ pedal', more High Oct is more 'synth'. Detune Range about +10 cents. Play the octave parts cleanly and one or two notes at a time: polyphonic octaves under gain get muddy with full chords.Bridge pickup for the fast runs. For the slower, organ-like opening, the neck pickup with the guitar volume at 8 gives a rounder, more vocal sound. If the Tele hums too much, raise the gate threshold a little before lowering gain. Built from the video titles and a screenshot of the Freqlux ('003 Organ Split', key C major), not from the audio: the exact Freqlux voices and the amp in the video are guesses. The Freqlux's three independent voices and key-locked harmonies go further than the Ampero's octave block."
+}
