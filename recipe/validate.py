@@ -98,6 +98,10 @@ def known_families() -> set[str]:
     return fams
 
 
+# Pitch blocks use the most processing power on a modelling pedal.
+PITCH_TYPES = {"octave", "detune", "pitch-shift", "harmonizer", "whammy"}
+
+
 def tone_checks(r: dict) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     families = known_families()
@@ -156,6 +160,10 @@ def tone_checks(r: dict) -> tuple[list[str], list[str]]:
             if c["input"] == "pedal" and a.get("toggle"):
                 warnings.append(f"{where}: a pedal usually moves a setting rather than toggling")
     warnings += name_checks(r)
+    pitch = [b["id"] for b in r["chain"] if b["type"] in PITCH_TYPES]
+    if len(pitch) > 1:
+        warnings.append(f"chain: {len(pitch)} pitch shifters ({', '.join(pitch)}); on the Ampero, two pitch blocks with a high-gain "
+                        "amp and a cab can overload the DSP ('system overloaded'). Keep one; a chorus gives a similar shimmer")
     return errors, warnings
 
 

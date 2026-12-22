@@ -1,94 +1,224 @@
 {
  "recipe_version": 1,
  "name": "Mark IIC+ Studio Lead",
+ "short_name": "MarkIIC Studio",
  "description": "A polished studio lead in the style of Jon Dretto's Neural DSP video: a Mesa/Boogie Mark IIC+ lead channel with its 5-band graphic EQ, then studio processing after the amp, as he does in the DAW: an LA-3A-style compressor to even out and sustain the notes and a Hitsville-style mastering EQ for polish. Smooth, thick and singing, with fast runs staying clear.",
  "intent": {
-  "styles": ["rock", "shred", "instrumental", "studio"],
+  "styles": [
+   "rock",
+   "shred",
+   "instrumental",
+   "studio"
+  ],
   "role": "lead",
   "references": [
-   {"artist": "Jon Dretto", "aspect": "Neural DSP Mark IIC+ Suite lead, LA-3A and Hitsville EQ after the amp"}
+   {
+    "artist": "Jon Dretto",
+    "aspect": "Neural DSP Mark IIC+ Suite lead, LA-3A and Hitsville EQ after the amp"
+   }
   ],
-  "dynamics": "The post-amp compressor makes every note come out even and sustain longer without adding gain, so pick attack stays clear. Lighter picking still cleans up a little."
+  "dynamics": "The Tube Screamer push and the compressor after the amp give long, singing sustain; the low gate lets notes ring all the way out. Pick attack stays clear, and lighter picking still cleans up a little."
  },
- "guitar": {"profile": "squier-tele-affinity", "pickup": "bridge"},
- "tempo": {"bpm": 120, "source": "default"},
- "output": {"level": 70},
+ "guitar": {
+  "profile": "squier-tele-affinity",
+  "pickup": "bridge"
+ },
+ "tempo": {
+  "bpm": 120,
+  "source": "default"
+ },
+ "output": {
+  "level": 70
+ },
  "chain": [
   {
    "id": "gate",
    "type": "noise-gate",
    "importance": "supporting",
-   "settings": {"threshold": 40},
-   "why": "High gain on single-coils hums; the gate keeps the gaps between phrases quiet."
+   "settings": {
+    "threshold": 20
+   },
+   "why": "High gain on single-coils hums, but a high threshold chokes the end of every held note. Set low so it only shuts the hiss in real silence and lets notes ring out to the end; raise it a little only if the Tele hums in the gaps."
+  },
+  {
+   "id": "boost",
+   "type": "overdrive",
+   "importance": "core",
+   "match": {
+    "gear": "Ibanez TS808 Tube Screamer",
+    "family": "tube-screamer",
+    "gain": 1,
+    "voicing": [
+     "mid-forward",
+     "tight"
+    ]
+   },
+   "settings": {
+    "gain": 10,
+    "tone": 55,
+    "level": 78
+   },
+   "why": "The classic Mark lead trick: a Tube Screamer with almost no drive and the level up. It hits the amp harder, so notes sustain and sing longer, and it tightens the low end so fast runs stay clear."
   },
   {
    "id": "amp",
    "type": "amp",
    "importance": "core",
-   "match": {"gear": "Mesa/Boogie Mark II C+", "family": "mesa-mark", "group": "hot-rod", "gain": 3, "voicing": ["tight", "mid-forward", "saturated"]},
-   "settings": {"gain": 70, "bass": 30, "mid": 55, "treble": 65, "presence": 50, "master": 60},
-   "why": "The amp in his video (Neural DSP Mark IIC+ Suite): the Mark IIC+ lead channel. Bass low, as on a real Mark, so the lead stays tight; the graphic EQ below does the shaping."
+   "match": {
+    "gear": "Mesa/Boogie Mark II C+",
+    "family": "mesa-mark",
+    "group": "hot-rod",
+    "gain": 3,
+    "voicing": [
+     "tight",
+     "mid-forward",
+     "saturated"
+    ]
+   },
+   "settings": {
+    "gain": 74,
+    "bass": 30,
+    "mid": 55,
+    "treble": 62,
+    "presence": 58,
+    "master": 60
+   },
+   "why": "The amp in his video (Neural DSP Mark IIC+ Suite): the Mark IIC+ lead channel. Bass low, as on a real Mark, so the lead stays tight; the graphic EQ below does the shaping. Gain up a touch and presence up for more sustain and detail; treble eased so the extra presence doesn't turn harsh."
   },
   {
    "id": "cab",
    "type": "cab",
    "importance": "core",
-   "match": {"gear": "Mesa/Boogie Rectifier 4x12", "group": "cab-high-gain", "size": "4x12"},
-   "settings": {"mic": "dynamic", "mic_position": "cap-edge", "low_cut_hz": 90, "high_cut_hz": 7000},
-   "why": "A Mesa 4x12 like the Suite's cabinets; cuts keep the low end tight and the top free of fizz."
+   "match": {
+    "gear": "Mesa/Boogie Rectifier 4x12",
+    "group": "cab-high-gain",
+    "size": "4x12"
+   },
+   "settings": {
+    "mic": "dynamic",
+    "mic_position": "cap-edge",
+    "low_cut_hz": 90,
+    "high_cut_hz": 8500
+   },
+   "why": "A Mesa 4x12 like the Suite's cabinets. The high cut sits at 8.5 kHz to keep the pick detail and air while still taking off the fizz; the low cut keeps the low end tight."
   },
   {
    "id": "mark-eq",
    "type": "graphic-eq",
    "importance": "core",
-   "match": {"gear": "Mesa/Boogie 5-band EQ module", "family": "mesa-5-band"},
-   "settings": {"bands": [
-    {"freq_hz": 80, "gain_db": 1.5},
-    {"freq_hz": 240, "gain_db": 0},
-    {"freq_hz": 750, "gain_db": -2},
-    {"freq_hz": 2200, "gain_db": 1},
-    {"freq_hz": 6600, "gain_db": 2}
-   ]},
-   "why": "The Mark's famous 5-band graphic EQ in a gentle 'V' for leads: a little low end and air, a small dip at 750 Hz. A deep V scoops a lead out of the mix, so it's kept shallow."
+   "match": {
+    "gear": "Mesa/Boogie 5-band EQ module",
+    "family": "mesa-5-band"
+   },
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 80,
+      "gain_db": 1.5
+     },
+     {
+      "freq_hz": 240,
+      "gain_db": 1
+     },
+     {
+      "freq_hz": 750,
+      "gain_db": -1
+     },
+     {
+      "freq_hz": 2200,
+      "gain_db": 1.5
+     },
+     {
+      "freq_hz": 6600,
+      "gain_db": 2
+     }
+    ]
+   },
+   "why": "The Mark's 5-band graphic EQ in a gentle 'V' for leads, now shallower: a little body at 240 Hz and only a small dip at 750 Hz give the notes more depth, and 2.2 kHz adds definition so every note in a run is heard."
   },
   {
    "id": "compressor",
    "type": "compressor",
    "importance": "core",
-   "match": {"family": "studio-compressor"},
-   "settings": {"threshold": 45, "sustain": 35, "attack": 40, "level": 55, "mix": 100},
-   "why": "Stands in for the UAD LA-3A after the amp: 3-4 dB of gentle compression evens out every note and adds sustain without more gain."
+   "match": {
+    "family": "studio-compressor"
+   },
+   "settings": {
+    "threshold": 45,
+    "sustain": 55,
+    "attack": 50,
+    "level": 58,
+    "mix": 100
+   },
+   "why": "Stands in for the UAD LA-3A after the amp. More sustain than before so held notes stay up longer, with a slower attack so each pick attack still comes through before the compressor grabs it."
   },
   {
    "id": "hitsville-eq",
    "type": "graphic-eq",
    "importance": "supporting",
-   "settings": {"bands": [
-    {"freq_hz": 100, "gain_db": -1},
-    {"freq_hz": 2200, "gain_db": 1},
-    {"freq_hz": 6600, "gain_db": -1}
-   ]},
+   "settings": {
+    "bands": [
+     {
+      "freq_hz": 100,
+      "gain_db": -1
+     },
+     {
+      "freq_hz": 2200,
+      "gain_db": 1
+     },
+     {
+      "freq_hz": 6600,
+      "gain_db": -1
+     }
+    ]
+   },
    "why": "Stands in for the UAD Hitsville mastering EQ: small polish moves (a little less low rumble, a touch of presence, a softer top). The Ampero has one EQ slot, so these are folded into the Mark EQ above."
   },
   {
    "id": "delay",
    "type": "delay",
    "importance": "optional",
-   "match": {"family": "analog"},
-   "settings": {"time_ms": 400, "feedback": 22, "mix": 15, "high_damp": 55, "trails": true},
-   "why": "Not in the screenshots: a low, dark delay to sit the lead in a mix on its own. Turn it off to hear it exactly like the video's dry chain."
+   "match": {
+    "family": "analog"
+   },
+   "settings": {
+    "time_ms": 420,
+    "feedback": 25,
+    "mix": 18,
+    "high_damp": 55,
+    "trails": true
+   },
+   "why": "A low, dark delay that gives the lead depth behind it and stretches held notes. Turn it off with CTRL for the video's dry chain."
   },
   {
    "id": "reverb",
    "type": "reverb",
    "importance": "optional",
-   "match": {"family": "hall"},
-   "settings": {"decay": 45, "mix": 15, "pre_delay_ms": 35, "high_damp": 50, "trails": true},
-   "why": "Not in the screenshots either: a small hall for space when playing alone."
+   "match": {
+    "family": "hall"
+   },
+   "settings": {
+    "decay": 55,
+    "mix": 20,
+    "pre_delay_ms": 45,
+    "high_damp": 50,
+    "trails": true
+   },
+   "why": "A hall for depth. The longer pre-delay keeps each note's attack in front and puts the space behind it, so it sounds deep without washing out fast runs."
   }
  ],
  "controls": [
-  {"id": "ctrl-delay", "label": "Delay", "input": "switch", "actions": [{"block": "delay", "toggle": true}]}
+  {
+   "id": "ctrl-delay",
+   "label": "Delay",
+   "input": "switch",
+   "actions": [
+    {
+     "block": "delay",
+     "toggle": true
+    }
+   ]
+  }
  ],
- "notes": "Built from two screenshots of Jon Dretto's video (Neural DSP Mark IIC+ Suite, UAD LA-3A, UAD Hitsville EQ), not from the audio: the knob values aren't readable in the screenshots, so the amp and EQ settings are typical Mark IIC+ lead settings, and the delay and reverb are additions. Ampero stand-ins: Messe IIC+ for the amp, V-EQ (Mesa's 5-band EQ) for the graphic EQ plus the Hitsville moves, Squeezer for the LA-3A. Bridge pickup for leads; neck pickup for a rounder, more vocal tone."
+ "notes": "Built from two screenshots of Jon Dretto's video (Neural DSP Mark IIC+ Suite, UAD LA-3A, UAD Hitsville EQ), not from the audio: the knob values aren't readable in the screenshots, so the amp and EQ settings are typical Mark IIC+ lead settings, and the delay and reverb are additions. Ampero stand-ins: Messe IIC+ for the amp, V-EQ (Mesa's 5-band EQ) for the graphic EQ plus the Hitsville moves, Squeezer for the LA-3A. Bridge pickup for leads; neck pickup for a rounder, more vocal tone. Version 2: more sustain (TS push before the amp, more compressor sustain, a much lower gate) and more detail and depth (presence up, cab high cut opened to 8.5 kHz, a shallower mid dip, a little more delay and hall with a longer pre-delay)."
 }
