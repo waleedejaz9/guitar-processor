@@ -132,9 +132,10 @@
       "freq_hz": 6600,
       "gain_db": 2
      }
-    ]
+    ],
+    "level": 68
    },
-   "why": "The Mark's 5-band graphic EQ in a gentle 'V' for leads, now shallower: a little body at 240 Hz and only a small dip at 750 Hz give the notes more depth, and 2.2 kHz adds definition so every note in a run is heard."
+   "why": "The Mark's 5-band graphic EQ in a gentle 'V' for leads, now shallower: a little body at 240 Hz and only a small dip at 750 Hz give the notes more depth, and 2.2 kHz adds definition so every note in a run is heard. Its volume is set above unity (68) to make the patch louder after the amp, so the amp's gain and character stay exactly the same."
   },
   {
    "id": "compressor",
@@ -147,10 +148,10 @@
     "threshold": 45,
     "sustain": 55,
     "attack": 50,
-    "level": 58,
+    "level": 70,
     "mix": 100
    },
-   "why": "Stands in for the UAD LA-3A after the amp. More sustain than before so held notes stay up longer, with a slower attack so each pick attack still comes through before the compressor grabs it."
+   "why": "Stands in for the UAD LA-3A after the amp. More sustain than before so held notes stay up longer, with a slower attack so each pick attack still comes through before the compressor grabs it. Output raised to 70 for a louder patch; it sits after the amp, so it adds volume without adding gain."
   },
   {
    "id": "hitsville-eq",
@@ -220,5 +221,5 @@
    ]
   }
  ],
- "notes": "Built from two screenshots of Jon Dretto's video (Neural DSP Mark IIC+ Suite, UAD LA-3A, UAD Hitsville EQ), not from the audio: the knob values aren't readable in the screenshots, so the amp and EQ settings are typical Mark IIC+ lead settings, and the delay and reverb are additions. Ampero stand-ins: Messe IIC+ for the amp, V-EQ (Mesa's 5-band EQ) for the graphic EQ plus the Hitsville moves, Squeezer for the LA-3A. Bridge pickup for leads; neck pickup for a rounder, more vocal tone. Version 2: more sustain (TS push before the amp, more compressor sustain, a much lower gate) and more detail and depth (presence up, cab high cut opened to 8.5 kHz, a shallower mid dip, a little more delay and hall with a longer pre-delay)."
+ "notes": "Built from two screenshots of Jon Dretto's video (Neural DSP Mark IIC+ Suite, UAD LA-3A, UAD Hitsville EQ), not from the audio: the knob values aren't readable in the screenshots, so the amp and EQ settings are typical Mark IIC+ lead settings, and the delay and reverb are additions. Ampero stand-ins: Messe IIC+ for the amp, V-EQ (Mesa's 5-band EQ) for the graphic EQ plus the Hitsville moves, Squeezer for the LA-3A. Bridge pickup for leads; neck pickup for a rounder, more vocal tone. Version 2: more sustain (TS push before the amp, more compressor sustain, a much lower gate) and more detail and depth (presence up, cab high cut opened to 8.5 kHz, a shallower mid dip, a little more delay and hall with a longer pre-delay). Version 3: louder. Only the blocks after the amp were raised (compressor output 58 to 70, EQ volume 50 to 68), so the tone doesn't change. The patch volume (the Ampero's own patch level) isn't written by this generator yet: set it on the pedal."
 }

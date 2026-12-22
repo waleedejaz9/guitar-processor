@@ -2,7 +2,7 @@
  "recipe_version": 1,
  "name": "Neoclassical Toccata Lead",
  "short_name": "Toccata Organ",
- "description": "A modern neoclassical shred lead in the style of Kfir Ochaion's guitar arrangement of Bach's Toccata and Fugue, played through a Hotone Freqlux pitch pedal ('Organ Split' preset): polyphonic octaves down and up plus a light chorus shimmer give an organ/synth voice, on CTRL. Underneath, a smooth, saturated lead where fast runs and sweeps stay articulate: a Tube Screamer used as a clean boost into a Mesa Mark IIC+ lead channel, mids forward, tight gate, a short dark delay and a modest hall so the notes sound big without smearing.",
+ "description": "A modern neoclassical shred lead in the style of Kfir Ochaion's guitar arrangement of Bach's Toccata and Fugue, played through a Hotone Freqlux pitch pedal ('Organ Split' preset): polyphonic octaves down and up give an organ/synth voice, on CTRL. Underneath, a smooth, saturated lead where fast runs and sweeps stay articulate: a Tube Screamer used as a clean boost into a Mesa Mark IIC+ lead channel, mids forward, tight gate, a short dark delay and a modest hall so the notes sound big without smearing.",
  "intent": {
   "styles": [
    "neoclassical",
@@ -148,70 +148,48 @@
    "why": "Adds body the Tele lacks at 125 Hz, a singing push at 800 Hz, and takes off the Tele bridge's ice-pick around 3.2 kHz and the fizz above 6 kHz."
   },
   {
-   "id": "shimmer",
-   "type": "chorus",
-   "importance": "supporting",
-   "match": {
-    "family": "boss-ce1"
-   },
-   "settings": {
-    "rate": 18,
-    "depth": 35,
-    "mix": 30,
-    "tone": 45
-   },
-   "why": "The organ/synth shimmer that the detune used to give: a slow, light chorus. A chorus needs far less of the Ampero's processing power than a second pitch shifter, so the patch no longer overloads (the octave is already one pitch shifter)."
-  },
-  {
    "id": "delay",
    "type": "delay",
    "importance": "supporting",
    "match": {
-    "family": "analog"
+    "family": "digital"
    },
    "settings": {
     "time_ms": 380,
-    "feedback": 20,
-    "mix": 15,
-    "high_damp": 55,
-    "modulation": 10,
+    "feedback": 18,
+    "mix": 13,
     "trails": true
    },
-   "why": "Low and dark so fast runs stay clean; it just thickens held notes at the end of phrases."
+   "why": "A plain digital delay, low in the mix, so it thickens held notes at the end of phrases. A plain delay uses less of the Ampero's processing power than a modulated analog one, leaving room for the octave."
   },
   {
    "id": "reverb",
    "type": "reverb",
    "importance": "supporting",
    "match": {
-    "family": "hall"
+    "family": "room"
    },
    "settings": {
-    "decay": 55,
-    "mix": 18,
-    "pre_delay_ms": 40,
-    "high_damp": 50,
+    "decay": 60,
+    "mix": 20,
+    "pre_delay_ms": 35,
     "trails": true
    },
-   "why": "A hall for the big 'cathedral' feel of the Bach piece; the pre-delay keeps the attack of each fast note in front of the reverb."
+   "why": "A large room instead of a hall: still gives the notes space, but it's lighter on the Ampero's processor, so the polyphonic octave fits. The pre-delay keeps the attack of each fast note in front."
   }
  ],
  "controls": [
   {
    "id": "ctrl-organ",
-   "label": "Organ/synth",
+   "label": "Organ (octaves)",
    "input": "switch",
    "actions": [
     {
      "block": "octave",
      "toggle": true
-    },
-    {
-     "block": "shimmer",
-     "toggle": true
     }
    ]
   }
  ],
- "notes": "CTRL switches the organ/synth sound (octaves + chorus shimmer) on and off; off is the plain neoclassical lead. Set the octave knobs by hand (the recipe format has no octave-level setting): Clean Octa Low Oct 60, High Oct 40, Dry 70; more Low Oct is more 'organ pedal', more High Oct is more 'synth'. Play the octave parts cleanly and one or two notes at a time: polyphonic octaves under gain get muddy with full chords.Bridge pickup for the fast runs. For the slower, organ-like opening, the neck pickup with the guitar volume at 8 gives a rounder, more vocal sound. If the Tele hums too much, raise the gate threshold a little before lowering gain. Built from the video titles and a screenshot of the Freqlux ('003 Organ Split', key C major), not from the audio: the exact Freqlux voices and the amp in the video are guesses. The Freqlux's three independent voices and key-locked harmonies go further than the Ampero's octave block. Version 2: the detune was swapped for a light chorus because two pitch shifters (octave + detune) with a high-gain amp and a 4x12 cab overloaded the Ampero's DSP ('system overloaded'). The gate is lower so held notes keep their sustain."
+ "notes": "CTRL switches the organ/synth sound (octaves) on and off; off is the plain neoclassical lead. Set the octave knobs by hand (the recipe format has no octave-level setting): Clean Octa Low Oct 60, High Oct 40, Dry 70; more Low Oct is more 'organ pedal', more High Oct is more 'synth'. Play the octave parts cleanly and one or two notes at a time: polyphonic octaves under gain get muddy with full chords.Bridge pickup for the fast runs. For the slower, organ-like opening, the neck pickup with the guitar volume at 8 gives a rounder, more vocal sound. If the Tele hums too much, raise the gate threshold a little before lowering gain. Built from the video titles and a screenshot of the Freqlux ('003 Organ Split', key C major), not from the audio: the exact Freqlux voices and the amp in the video are guesses. The Freqlux's three independent voices and key-locked harmonies go further than the Ampero's octave block. Version 2: the detune was swapped for a light chorus because two pitch shifters (octave + detune) with a high-gain amp and a 4x12 cab overloaded the Ampero's DSP ('system overloaded'). The gate is lower so held notes keep their sustain. Version 3: it still overloaded, so the patch is lighter again: no chorus, a plain digital delay instead of the modulated analog one, and a room instead of a hall. The polyphonic octave is the heaviest effect on the Ampero and there's no lighter octave, so everything around it is kept simple. If it still overloads, switch the delay off."
 }
